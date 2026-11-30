@@ -7,46 +7,68 @@ import { pageMetadata } from "@/lib/site";
 
 const faqs = [
   {
-    question: "What types of businesses do you work with for Google Ads?",
+    question: "Which sectors do you work with?",
     answer:
-      "DFY works with B2B and service businesses where lead quality, follow-up speed, and sales outcomes matter. The page is built for businesses that want qualified enquiries, not just more clicks.",
+      "DFY supports B2B and service businesses. We focus on sectors where there is importance placed upon lead quality, prompt lead follow-up and sales success. Our landing pages are designed for businesses wishing to boost quality lead generation rather than simply increase click-through rate.",
   },
   {
-    question: "Do you only handle Google Ads?",
+    question: "Is your remit limited to Google Ads?",
     answer:
-      "No. DFY can connect Google Ads with landing pages, CRM tracking, nurture flows, reporting, and sales feedback so the full acquisition system improves together.",
+      "No. In addition to managing Google Ads, we can also integrate this with landing pages, CRM monitoring, nurturing and sales intelligence. This enables the whole client acquisition function to be refined in a joined-up way.",
   },
   {
-    question: "What budget do we need?",
+    question: "What level of investment is required?",
     answer:
-      "Budget depends on the market, service value, search volume, and sales process. The audit reviews whether your current or planned budget can produce useful learning before scaling.",
+      "This is influenced by factors including market, service value, search interest and sales flow. During audit we analyse whether existing or intended investment can effectively be used to generate valuable intelligence, before increasing investment.",
   },
   {
-    question: "How do you measure success?",
+    question: "How is success assessed?",
     answer:
-      "We look beyond clicks and form fills. Useful measures include qualified leads, booked calls, pipeline signal, customer acquisition cost visibility, and sales feedback quality.",
+      "In addition to analysing click and form completion data, we evaluate quality leads, appointments, funnel intelligence, understanding of client acquisition costs and the quality of sales intelligence.",
   },
   {
-    question: "Do you help with landing pages?",
+    question: "Do you provide landing page support?",
     answer:
-      "Yes. Search intent and landing page message match are part of the Google Ads system. If the page leaks intent, we recommend and implement conversion improvements.",
+      "Yes. Search interest and landing page messaging alignment is an integral element of Google Ads. Should a landing page not correctly reflect search interest then we will advise and carry out conversion enhancements.",
   },
   {
-    question: "How long before we see results?",
+    question: "How soon can we expect to see impact?",
     answer:
-      "Early signal usually appears once tracking, campaign structure, and landing pages are clean enough to learn from. DFY does not promise guaranteed timelines or outcomes.",
+      "Generally, sufficient clarity for intelligence gathering is achieved once an account, landing pages and monitoring are suitably refined. However, DFY does not guarantee specific timescales or impact.",
   },
   {
-    question: "Do you work on lead quality, not just lead volume?",
+    question: "Do you focus on improving lead quality?",
     answer:
-      "Yes. Lead quality is central to the DFY approach. We use qualification, CRM feedback, tracking, and sales notes to improve what the campaigns optimize toward.",
+      "Yes. This is a core area for DFY. We utilise quality lead, CRM, monitoring and sales intelligence to continually refine optimisation targets.",
   },
   {
-    question: "What happens during onboarding?",
+    question: "What is involved in on-boarding?",
     answer:
-      "Onboarding starts with an account and funnel review, conversion tracking check, sales process review, keyword and search term analysis, and an agreed testing roadmap.",
+      "Initial on-boarding includes account and funnel analysis, confirmation of monitoring suitability, sales flow evaluation, keyword and search interest analysis and definition of a refinement programme.",
   },
 ];
+
+const guideCopy = {
+  eyebrow: "Planning resources",
+  linkLabel: "Access the resource →",
+  cards: {
+    "broad-phrase-exact-match-google-ads": {
+      title: "Google Ads Broad, Phrase and Exact Match – A Guide to Lead Generation",
+      description:
+        "Analyse how Google Ads broad, phrase and exact match influence lead generation. Consider the impact of search interest and Smart Bidding along with negative matching and quality conversion monitoring in your refinement programme.",
+    },
+    "google-ads-search-terms-clinics": {
+      title: "Google Ads Search Terms for Clinics – Identify Appointment Search Interest and Minimise Unwanted Clicks",
+      description:
+        "Analyse Google Ads search terms for clinics by service type, geographical area and appointment search interest. Apply a dental search interest worksheet, together with negative match and appointment outcome examples.",
+    },
+    "qualified-leads-vs-cost-per-lead-b2b": {
+      title: "Understanding CPL, Quality Lead Cost and CAC for B2B",
+      description:
+        "Gain clear understanding of Cost Per Lead (CPL), quality lead cost and client acquisition cost (CAC). This resource contains easy to understand formulae, a rupee-based example and a hands-on quality lead reporting tool for B2B businesses.",
+    },
+  },
+};
 
 const googleAdsFaqPageSchema = {
   "@context": "https://schema.org",
@@ -144,11 +166,11 @@ export default function GoogleAdsPage() {
       <JsonLd data={faqSchema(faqs)} />
       <JsonLd data={googleAdsFaqPageSchema} />
       <GoogleAdsServicePage faqs={faqs} planningGuides={
-        <PlanningGuides title="Connect search intent to qualified outcomes." slugs={[
-          "broad-phrase-exact-match-google-ads",
-          "google-ads-search-terms-clinics",
-          "qualified-leads-vs-cost-per-lead-b2b",
-        ]} />
+        <PlanningGuides
+          title="Link search interest to impactful lead generation."
+          slugs={Object.keys(guideCopy.cards)}
+          copy={guideCopy}
+        />
       } />
     </>
   );
