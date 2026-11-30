@@ -11,8 +11,9 @@ export type ArticleBylineDisplay = {
   author: string;
   role?: string;
   publishedDate: string;
-  updatedDate: string;
-  updatedLabel: string;
+  publishedLabel?: string;
+  updatedDate?: string;
+  updatedLabel?: string;
 };
 
 type ArticleBylineProps = {
@@ -31,7 +32,7 @@ export function ArticleByline({ published, updated, display }: ArticleBylineProp
       <span>{display?.role ?? "Founder, Done For You"}</span>
       <span aria-hidden="true">·</span>
       <span>
-        Published <time dateTime={published}>{display?.publishedDate ?? formatDate(published)}</time>
+        {display?.publishedLabel ?? "Published"} <time dateTime={published}>{display?.publishedDate ?? formatDate(published)}</time>
       </span>
       {showUpdated && (
         <>

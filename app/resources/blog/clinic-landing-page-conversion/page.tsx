@@ -7,104 +7,198 @@ import { FAQ } from "@/components/FAQ";
 import { pageMetadata } from "@/lib/site";
 
 const path = "/resources/blog/clinic-landing-page-conversion";
-const title = "Clinic Landing Pages: How to Turn Ad Clicks into Booked Consultations";
-const description = "Build a clinic landing page around service intent, verified doctor information and easy appointment requests. Measure conversion, bookings and attendance together.";
+const title = "Clinic – Landing pages";
+const description = "Ensure your clinic landing pages reflect the service and can facilitate appointments. Combine validation, booking and attendance evaluation.";
 const published = "2026-10-19";
-const updated = published;
+
 export const metadata: Metadata = pageMetadata({ title, description, path });
-const contents = [{"id": "service-match", "label": "Does your clinic landing page match the service and search intent?"}, {"id": "patient-information", "label": "What information helps someone choose a clinic?"}, {"id": "page-wireframe", "label": "What should a clinic appointment page contain?"}, {"id": "booking-options", "label": "How should calls and appointment requests work together?"}, {"id": "appointment-form", "label": "What belongs in a clinic appointment-request form?"}, {"id": "conversion-measurement", "label": "How should you measure conversion and appointment quality?"}, {"id": "test-priorities", "label": "What should you improve or test first?"}, {"id": "faqs", "label": "Frequently asked questions"}, {"id": "sources", "label": "Sources and further reading"}];
-const faqs = [{"question": "What is a good clinic landing-page conversion rate?", "answer": "There is no universal rate that proves success. Define valid enquiries and eligible sessions, compare similar traffic, and examine bookings and attendance from the same enquiry cohort. A higher form rate can be unhelpful if fewer suitable appointments result."}, {"question": "Should a clinic landing page have a form or a phone number?", "answer": "It can have both when the clinic can operate both routes. Show staffed call hours, keep the request form short and explain whether reception must confirm the appointment. Track duplicate contacts as one enquiry."}, {"question": "Should symptoms be requested on an advertising landing page?", "answer": "A public appointment-request form should collect only what is needed for contact and scheduling. Handle sensitive clinical information through an appropriate separate intake process, and keep it out of ad-platform tracking."}, {"question": "Can a clinic use Google-hosted lead forms instead of a website page?", "answer": "Google’s hosted lead form asset policy disallows healthcare-related advertisements. A request form on the clinic’s own website is a separate mechanism and still needs appropriate privacy and advertising-policy review."}, {"question": "Should we shorten the page to improve conversion?", "answer": "Remove repetition and friction, but keep the information a prospective patient needs to decide. Service relevance, verified doctor details, fees, location and a clear booking process can matter more than page length."}];
-const sources = [{"label": "Google Ads Help: Optimise your ads and landing pages", "href": "https://support.google.com/google-ads/answer/6238826?hl=en-GB"}, {"label": "Google Advertising Policies: Lead form requirements", "href": "https://support.google.com/adspolicy/answer/9472930?hl=en"}, {"label": "Google Ads Help: Transition from call ads to call assets", "href": "https://support.google.com/google-ads/answer/15453681"}, {"label": "Google Advertising Policies: Personalised advertising", "href": "https://support.google.com/adspolicy/answer/143465?hl=en"}];
+
+const contents = [
+  { id: "service-match", label: "Does your landing page suit the service and search intention?" },
+  { id: "patient-information", label: "What influences clinic selection?" },
+  { id: "page-wireframe", label: "What should a clinic appointment page contain?" },
+  { id: "booking-options", label: "How should phone and appointment functionality interact?" },
+  { id: "appointment-form", label: "What data should be gathered by an appointment form?" },
+  { id: "conversion-measurement", label: "How to evaluate enquiry to booking quality?" },
+  { id: "test-priorities", label: "What should be evaluated or trialled?" },
+  { id: "faqs", label: "FAQs" },
+  { id: "sources", label: "References and additional resources" },
+];
+
+const faqs = [
+  {
+    question: "What makes a good clinic landing page enquiry conversion rate?",
+    answer: "There is no single conversion rate that guarantees success. Establish how to recognise valid enquiries and suitable sessions. Then analyse like traffic, and compare the related booking and attendance rates. An increased form conversion rate can be detrimental if this is not translating into a comparable level of suitable appointments.",
+  },
+  {
+    question: "Should a clinic landing page include a form as well as a phone number?",
+    answer: "Yes, if your clinic can support both. Display team phone hours of operation. Keep the appointment request form succinct and advise whether or not reception must validate appointments. Monitor dual contact attempts and categorise these as one enquiry.",
+  },
+  {
+    question: "Is it appropriate to gather symptom, issue and/or medical history data on an advertising landing page?",
+    answer: "Only contact and appointment data should be gathered by a public appointment request form. Confidential clinical information should be processed by an appropriate separate clinical data gathering procedure. Such data must not be sent to advertising platforms for evaluation.",
+  },
+  {
+    question: "Can a clinic replace its website landing page with a Google hosted lead form?",
+    answer: "As Google does not permit healthcare advertising within its hosted lead form asset type, this is not an option. Even if a clinic utilises a lead form on its own website, this still needs to be appropriately assessed for both privacy and advertising policy compliance.",
+  },
+  {
+    question: "Should we optimise our page to boost conversion?",
+    answer: "Whilst optimising, avoid superfluous information and complications. However, ensure that essential decision making data – such as service alignment, verified doctor data, charge, location and booking functionality – continues to be provided.",
+  },
+];
+
+const sources = [
+  { label: "Google Ads Help – Optimise your advertising and landing pages", href: "https://support.google.com/google-ads/answer/6238826?hl=en-GB" },
+  { label: "Google Advertising Policies – Lead form policy", href: "https://support.google.com/adspolicy/answer/9472930?hl=en" },
+  { label: "Google Ads Help – Migrating from call advertising to call assets", href: "https://support.google.com/google-ads/answer/15453681" },
+  { label: "Google Advertising Policies – Personalised advertising", href: "https://support.google.com/adspolicy/answer/143465?hl=en" },
+];
+
+const layoutRows = [
+  ["Home Page", "Service, location and/or doctor, and request/phone functionality", "Have I found the right clinic for my appointment?"],
+  ["Appointment Details", "Appointment scope, validated charges and appointment availability", "What am I booking and what can I expect?"],
+  ["Doctor and clinic validation", "Doctor credentials, clinic images and relevant patient reviews", "Who will I be seeing and where?"],
+  ["Booking functionality", "Appointment request form, phone facility and validation information", "How can I book an appointment?"],
+  ["Common queries and site footers", "Directions, booking, contact and privacy links", "What key information should I have before contacting a clinic?"],
+];
+
+const formRows = [
+  ["Name", "To enable reception to identify an enquiry.", "Request only essential contact identification."],
+  ["Telephone number", "For reception to phone and book appointments.", "Validate number format but do not prevent entry of legitimately formatted numbers."],
+  ["Preferred location/time", "To assist with both location and appointment scheduling.", "Provide only genuine choices and denote preference information as indicative."],
+  ["Permissions and privacy", "To clarify how contact and data will be managed.", "Clearly indicate any optional marketing permissions."],
+  ["Symptoms, issues and medical history", "Part of a different clinical data gathering process.", "Avoid including confidential clinical data within a public-facing marketing form."],
+];
+
 const articleLink = "font-medium text-[#164E50] underline decoration-[#CDEECD] underline-offset-4 transition hover:text-[#103D3F]";
+const articleList = "list-disc space-y-3 pl-6 marker:text-[#164E50]";
 
 export default function ArticlePage() {
   return (
-    <BlogArticle path={path} title={title} description={description} category={"Clinic marketing"} published={published} updated={updated}
-      summary={"A clinic landing page should match the advertised service and location, answer practical appointment questions and make calling or requesting a booking easy on mobile. Improve the page using valid enquiries, confirmed bookings and attended consultations together. More form submissions alone do not establish that the clinic is getting suitable appointments."} contents={contents} faqs={faqs}
-      ctaTitle={"Review your clinic’s booking page and enquiry journey"} ctaText={"DFY can review the connection between your ads, search terms, appointment page and reception follow-up. Bring the page and your enquiry-to-attendance numbers so the review starts with the actual bottleneck."}>
-      <BlogSection id="service-match" title={"Does your clinic landing page match the service and search intent?"}>
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li><strong>Start with one appointment goal.</strong> A dental consultation page should explain that consultation. A general list of every clinic service can leave someone unsure whether they have reached the right place.</li>
-          <li><strong>Carry the promise through.</strong> Keep the service, location and next step consistent across the search query, ad and page. Do not advertise a specific doctor if that doctor does not take those appointments.</li>
-          <li><strong>Make geography concrete.</strong> Give the real clinic address, locality and directions. Mention parking or public transport only when verified; avoid inventing a branch to match a keyword.</li>
-          <li><strong>Choose an honest next step.</strong> “Request an appointment” is appropriate when reception must confirm availability. “Book a confirmed slot” requires a booking system that actually reserves that slot.</li>
+    <BlogArticle
+      path={path}
+      title={title}
+      description={description}
+      category="Clinic marketing"
+      published={published}
+      updated={published}
+      summary={"Ensure your clinic landing page reflects the service and location. Include solutions to common appointment queries and allow for easy phone and appointment requests. Evaluate and enhance your page based on validated enquiries, bookings and attendance. Simply increasing form completion doesn’t necessarily mean your clinic is successfully placing suitable appointments."}
+      contents={contents}
+      faqs={faqs}
+      labels={{
+        quickAnswer: "In short",
+        contents: "Read on",
+        exploreGuide: null,
+        byline: {
+          author: "Radhesh Agrawal",
+          role: "Founder – Done For You",
+          publishedLabel: "Published:",
+          publishedDate: "19th October 2026",
+        },
+      }}
+      ctaTitle={null}
+    >
+      <BlogSection id={contents[0].id} title={"Does your clinic landing page suit the service and search intention?"}>
+        <ul className={articleList}>
+          <li><strong>Focus on one appointment type.</strong> For example, a dental appointment should describe the appointment type. Listing all clinic services can cause confusion over whether a user has arrived at the relevant clinic. Ensure that the service, location and action remain aligned between search, advertising and landing page. Never promote a doctor at your clinic if they don’t conduct the relevant appointments.</li>
+          <li><strong>Demonstrate precise location.</strong> Set out and give directions for the true clinic address. Mention parking and/or public transport provision where this is verified. Don’t fabricate a clinic branch to attempt to match a keyword.</li>
+          <li><strong>Provide genuine subsequent action.</strong> If appointment availability needs to be validated by reception then “Request a dental consultation” is suitable. However, “Book a confirmed slot” necessitates a booking system with true appointment validation functionality.</li>
         </ul>
-        <p><Cite href={sources[0].href}>Google recommends matching the landing page to the ad and keywords, with useful content and easy navigation</Cite>. Our clinic-specific framework applies those principles to the decision a prospective patient needs to make. Start with the <Link className={articleLink} href="/resources/blog/google-ads-vs-meta-ads-clinics-india">clinic Google Ads vs Meta Ads guide</Link> if channel choice is still open.</p>
+        <p><Cite href={sources[0].href}>Google advises that landing pages should correspond with both advertising and keywords</Cite>. Content should be relevant and site navigation simple. We apply these principles to the patient’s decision-making within our clinic-focused structure. Refer to our <Link className={articleLink} href="/resources/blog/google-ads-vs-meta-ads-clinics-india">clinic Google Ads versus Meta Ads resource</Link> if your preferred advertising channel is still undetermined.</p>
       </BlogSection>
-      <BlogSection id="patient-information" title={"What information helps someone choose a clinic?"}>
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li><strong>Who provides the consultation:</strong> the doctor’s correct name, relevant qualifications and registration information where appropriate. Confirm credentials with the clinic before publishing.</li>
-          <li><strong>What the clinic provides:</strong> the service being advertised, what an initial consultation covers and any limits on availability. Explain the process without promising a treatment outcome.</li>
-          <li><strong>Where and when:</strong> address, opening hours and actual appointment availability. Keep holiday and doctor schedules consistent with what reception can offer.</li>
-          <li><strong>What it costs:</strong> verified consultation fees, what is included and when further costs are discussed. Do not imply that a consultation fee is a complete treatment price.</li>
-          <li><strong>What supports trust:</strong> genuine clinic photographs, accurate doctor profiles and patient feedback used with the necessary permissions. A stock photograph should not be presented as the treating doctor.</li>
-          <li><strong>What happens next:</strong> explain who will contact the person, through which channel and how the appointment is confirmed. Publish a response commitment only if the team can meet it.</li>
+
+      <BlogSection id={contents[1].id} title={"What influences clinic selection?"}>
+        <ul className={articleList}>
+          <li><strong>Doctors</strong> – accurately named and qualified (and registered where appropriate). Always validate this information with your clinic.</li>
+          <li><strong>Services</strong> – the promoted service and initial appointment scope. Also advise on appointment availability. Avoid making assumptions about treatment outcomes.</li>
+          <li><strong>Location and times</strong> – address and clinic hours of operation. Appointment availability should also align with this and with doctors’ availability – as can be offered by reception.</li>
+          <li><strong>Price</strong> – validated appointment charges, and what is and isn’t included in this. Again, don’t suggest that appointment charge equates to total treatment cost.</li>
+          <li><strong>Evidence of reliability</strong> – authentic clinic images and doctor profiles. Patient reviews can also be included, provided that the correct permissions are obtained. Never use generic images of a doctor looking after patients.</li>
+          <li><strong>Later action</strong> – advise who, by what method and how an appointment will be validated. Only publish a stated timescale for responding if your team can adhere to this.</li>
         </ul>
-        <p>Keep the page focused, but retain useful access to doctor information, contact details and privacy information. Someone checking the clinic should not have to submit a form to find basic appointment facts.</p>
+        <p>Whilst maintaining a concise page, ensure easy access to doctor and contact details along with privacy information. People researching a clinic should not need to complete a form to obtain essential appointment information.</p>
       </BlogSection>
-      <BlogSection id="page-wireframe" title={"What should a clinic appointment page contain?"}>
-        <p>This is an illustrative page outline, not a measured conversion template or a claim about a particular clinic. Adapt it to the service, booking system and information the clinic can verify.</p>
-        <BlogComparisonTable caption={"Illustrative clinic landing-page layout"} headers={["Page area", "What to include", "Question it answers"]} rows={[["First screen", "Service and locality, doctor or clinic identity, request or call button", "Have I reached a clinic that provides this appointment?"], ["Appointment details", "Consultation process, verified fee and availability information", "What am I requesting and what should I expect?"], ["Doctor and clinic proof", "Verified credentials, real clinic photos, relevant patient feedback", "Who will see me and where will I go?"], ["Booking route", "Short request form, staffed call option and confirmation explanation", "How do I arrange the appointment?"], ["Practical FAQs and footer", "Directions, scheduling questions, contact and privacy links", "What do I need to know before I contact the clinic?"]]} />
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li>Use a clear action label such as “Request a dental consultation” instead of an unexplained “Submit”.</li>
-          <li>Keep phone and booking actions reachable on mobile. A fixed action bar must not cover form fields, consent text or the footer.</li>
-          <li>Use readable type, labelled inputs, visible focus states and helpful error messages. Check the page on an actual phone connection as well as a desktop.</li>
-          <li>After a successful request, show an acknowledgement that explains the next step. Do not display a confirmed appointment unless one has been reserved.</li>
-        </ul>
-      </BlogSection>
-      <BlogSection id="booking-options" title={"How should calls and appointment requests work together?"}>
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li><strong>Offer a call when staff can answer.</strong> Show working hours and a usable mobile phone link. An unanswered phone number is a reception problem as well as a page problem.</li>
-          <li><strong>Offer a request form for people who cannot call.</strong> Route it to a named team or queue and retain a record of receipt. Test delivery instead of assuming that a success screen means the team received the enquiry.</li>
-          <li><strong>Use a booking calendar only when schedules are reliable.</strong> Confirm the doctor, location, duration and status of the selected slot. Handle rescheduling clearly.</li>
-          <li><strong>Avoid duplicate counting.</strong> One person may submit a request and then call. Record one unique enquiry and its later stages rather than counting every interaction as another patient.</li>
-          <li><strong>Make urgent-care limitations clear where relevant.</strong> Do not present a routine appointment-request form as an emergency response route. Only advertise emergency availability that the clinic can actually provide.</li>
-        </ul>
-        <p>For new Google Search plans, <Cite href={sources[2].href}>Google’s transition guidance points to responsive Search ads with call assets</Cite>. A clinic’s website form is different from a Google-hosted lead form asset: <Cite href={sources[1].href}>Google disallows healthcare-related advertisements in its hosted lead form assets</Cite>.</p>
-      </BlogSection>
-      <BlogSection id="appointment-form" title={"What belongs in a clinic appointment-request form?"}>
-        <BlogComparisonTable caption={"Clinic appointment form field decisions"} headers={["Field", "Why it may help", "Design decision"]} rows={[["Name", "Helps reception address the enquiry", "Ask only for the identity needed to arrange contact"], ["Contact number", "Enables a call to arrange the appointment", "Validate format without making legitimate numbers impossible to enter"], ["Preferred location or time", "Helps route and schedule the request", "Include only real options and label preferences as unconfirmed"], ["Permission and privacy information", "Explains the requested contact and data handling", "Make any optional marketing permission clear and separate"], ["Symptoms, reports or medical history", "Belongs to a different clinical intake process", "Keep sensitive clinical details out of a public marketing form"]]} />
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li>Do not collect every possible qualification detail just because the form builder supports another field. Add a question only when the answer changes scheduling or routing.</li>
-          <li>Keep clinical intake separate from advertising analytics. Do not send symptoms, treatment details or free-text medical information to ad platforms through URLs, event names or form payloads.</li>
-          <li>Review permitted measurement for the actual healthcare service. <Cite href={sources[3].href}>Google restricts personalised advertising involving sensitive health interests</Cite>; a clinic interaction does not automatically justify an advertising audience.</li>
-          <li>Check form validation, failed submission handling, confirmation messages and reception delivery before buying more traffic.</li>
+
+      <BlogSection id={contents[2].id} title={"What should a clinic appointment page contain?"}>
+        <p>This is a sample structure and not a conversion-focused model. It should be personalised according to your clinic service, booking system and verifiable data.</p>
+        <BlogComparisonTable
+          caption={"Sample clinic landing page sections"}
+          headers={["Section", "Content", "Information provided"]}
+          rows={layoutRows}
+        />
+        <ul className={articleList}>
+          <li>Use a descriptive call to action such as ‘Request dental appointment’.</li>
+          <li>Ensure phone and booking functionality is accessible on mobile. A static navigation bar must not obscure form, permission and footer information.</li>
+          <li>Employ easily legible fonts, and ensure that form elements are labelled. Indicate user interaction and produce supportive error alerts. Assess both desktop and real mobile phone connectivity.</li>
+          <li>Following a form request, display information regarding subsequent action. Do not display validated appointments until they have been successfully booked.</li>
         </ul>
       </BlogSection>
-      <BlogSection id="conversion-measurement" title={"How should you measure conversion and appointment quality?"}>
-        <h3>Define each stage before comparing pages</h3>
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li><strong>Enquiry conversion rate:</strong> unique valid enquiries attributed to the page ÷ eligible page sessions × 100. State which channels and time period are included and use the same session definition in both versions.</li>
-          <li><strong>Booking rate:</strong> confirmed bookings from that enquiry cohort ÷ unique valid enquiries × 100. A request is not a confirmed booking.</li>
-          <li><strong>Attendance rate:</strong> attended consultations ÷ confirmed bookings whose appointment date has passed × 100. Exclude future appointments from this denominator.</li>
-          <li><strong>Media cost per attended consultation:</strong> attributed ad spend ÷ attended consultations from that cohort. This excludes agency fees, software and clinic operating costs unless you explicitly add them.</li>
+
+      <BlogSection id={contents[3].id} title={"How should phone and appointment request functionality interact?"}>
+        <ul className={articleList}>
+          <li><strong>Provide a phone facility for when members of your team can speak to people.</strong> Display phone hours of operation and a mobile phone number. Failure to answer the clinic phone is both a reception and page issue.</li>
+          <li><strong>Supply a request form for those unable to phone.</strong> Ensure that this is directed to either a specific team or waiting list. Maintain a log of form completions. Rather than presuming that the team have received a form simply because there was a form success message, test this.</li>
+          <li><strong>Only use a booking calendar if appointment availability can be trusted.</strong> Validate that the selected appointment includes the correct doctor, location and appointment length, and ascertain the appointment’s status. Clearly manage amendment of appointments.</li>
+          <li><strong>Don’t double count.</strong> Individuals may both request an appointment and then phone. Log one distinct enquiry and its progression, rather than considering all patient interactions as separate enquiries.</li>
+          <li><strong>Also, make explicit any restrictions of urgent care provision.</strong> Never utilise standard appointment request functionality as an urgent care response mechanism. Only promote the ability to provide emergency appointments if this is indeed available.</li>
         </ul>
-        <h3>Read the whole appointment journey</h3>
-        <p>Hypothetical example, not a DFY result: a campaign spends ₹30,000 and produces 1,000 eligible page sessions, 50 valid enquiries, 30 confirmed bookings and 24 attended consultations. Assume all 30 appointment dates have passed and the follow-up window is complete.</p>
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li>Enquiry conversion is 50 ÷ 1,000 = <strong>5%</strong>.</li>
-          <li>Booking rate is 30 ÷ 50 = <strong>60%</strong>.</li>
-          <li>Attendance rate is 24 ÷ 30 = <strong>80%</strong>.</li>
-          <li>Media cost per attended consultation is ₹30,000 ÷ 24 = <strong>₹1,250</strong>.</li>
-          <li>If a denominator is zero, report the metric as not yet calculable. Do not call zero attended consultations a zero acquisition cost.</li>
-        </ul>
-        <p>Compare similar services, geographies, devices and follow-up windows. Check appointment fit through the clinic’s appropriate process; advertising metrics do not establish clinical suitability. The <Link className={articleLink} href="/resources/blog/landing-page-conversion-rate-service-businesses">general landing-page conversion guide</Link> provides a broader measurement discussion.</p>
+        <p>With new Google Search functionality, <Cite href={sources[2].href}>Google’s migration guidance</Cite> highlights the value of responsive Search ads with integrated phone functionality. Although a clinic can have both a lead form function on its website and a Google hosted lead form asset, <Cite href={sources[1].href}>Google does not permit healthcare advertising within this latter asset type</Cite>.</p>
       </BlogSection>
-      <BlogSection id="test-priorities" title={"What should you improve or test first?"}>
+
+      <BlogSection id={contents[4].id} title={"What data should be gathered by a clinic appointment request form?"}>
+        <BlogComparisonTable
+          caption={"Clinic appointment request form elements"}
+          headers={["Element", "Reason for inclusion", "Design guidance"]}
+          rows={formRows}
+        />
+        <ul className={articleList}>
+          <li>Even if a form builder permits additional data fields, don’t simply include all possible qualification data. Only introduce an extra question if it affects scheduling or routing.</li>
+          <li>Separate clinical data gathering from advertising data evaluation. Never pass clinical data such as symptoms, treatments and free text medical data to advertising platforms via URL, event or form data transmission.</li>
+          <li>Confirm the permissible data evaluation for the actual healthcare service. Given the sensitivity of some health related interests, <Cite href={sources[3].href}>Google does not permit highly personalised advertising</Cite>. Thus even if a clinic engages with people, this does not automatically justify defining an advertising audience. Please see our <Link className={articleLink} href="#conversion-measurement">clinic conversion resource</Link> for further details on how to assess advertising effectiveness.</li>
+          <li>Establish form validation, error management, success messages and team form reception prior to investing in extra traffic.</li>
+        </ul>
+      </BlogSection>
+
+      <BlogSection id={contents[5].id} title={"How to evaluate enquiry to appointment quality?"}>
+        <h3>Before evaluating pages, define metrics</h3>
+        <ul className={articleList}>
+          <li><strong>Enquiry conversion</strong> – number of validated enquiries linked to the page divided by number of suitable page sessions x 100. Specify the channels and timescale covered. Ensure that both versions of a page share the same definition of sessions.</li>
+          <li><strong>Booking conversion</strong> – number of validated bookings from the enquiry group divided by number of validated enquiries x 100. Requests are not equivalent to bookings.</li>
+          <li><strong>Attendance conversion</strong> – number of attended appointments divided by number of validated bookings for appointments in the past. Future appointments should not be included within the denominator.</li>
+          <li><strong>Cost per attended appointment</strong> – the amount of advertising spend allocated to a group divided by the number of attended appointments for this group. Note that this does not incorporate agency, software or clinic running expenses – unless you specifically wish to include these.</li>
+        </ul>
+        <h3>Analyse the full appointment pathway</h3>
+        <p>Note: This is purely an example and not a DFY outcome. Say that a campaign costs ₹30,000 and results in 1,000 suitable sessions for a clinic page. There are 50 validated enquiries, 30 validated bookings and 24 attended appointments. Assume that all 30 appointments fall in the past and that the post-enquiry period has now ended.</p>
+        <ul className={articleList}>
+          <li>Enquiry conversion = 50 / 1000 = 5%</li>
+          <li>Booking conversion = 30 / 50 = 60%</li>
+          <li>Attendance conversion = 24 / 30 = 80%</li>
+          <li>Cost per attended appointment = 30,000 / 24 = ₹1,250.</li>
+          <li>If a metric denominator is zero then state that it is currently non-calculable. However, do not treat zero attended appointments as indicating zero acquisition cost.</li>
+        </ul>
+        <p>Evaluate against similar services, locations, devices and post-enquiry periods. Assess appointment suitability via your clinic’s suitable procedure. Advertising metrics cannot determine clinical suitability. Please also refer to our <Link className={articleLink} href="/resources/blog/landing-page-conversion-rate-service-businesses">general landing page conversion resource</Link> for further information on evaluation.</p>
+      </BlogSection>
+
+      <BlogSection id={contents[6].id} title={"What should be evaluated or trialled?"}>
         <ol className="list-decimal space-y-3 pl-6 marker:text-[#164E50]">
-          <li><strong>Repair broken actions:</strong> confirm phone links, form delivery and booking availability. A broken contact route takes priority over a headline experiment.</li>
-          <li><strong>Correct intent mismatches:</strong> send the advertised service to the matching destination and remove claims the clinic cannot fulfil. Review the <Link className={articleLink} href="/resources/blog/google-ads-search-terms-clinics">clinic search-term worksheet</Link> alongside the page.</li>
-          <li><strong>Clarify missing decision information:</strong> add verified fee, location, doctor and confirmation details where they answer real reception questions.</li>
-          <li><strong>Reduce unnecessary friction:</strong> test a shorter form or clearer action while checking validity and bookings. Fewer fields are not automatically better for every workflow.</li>
-          <li><strong>Evaluate one substantial hypothesis:</strong> hold traffic and measurement as consistent as practical. Allow enough enquiry follow-up and appointment time before judging attendance. With too little data, document uncertainty instead of declaring a winner.</li>
+          <li><strong>Fix functionality issues.</strong> Assess and resolve phone, form and booking functionality. Priority should always be given to fixing contact functionality even if there are other headline trialling opportunities.</li>
+          <li><strong>Address search intention misalignment.</strong> Ensure that the relevant service is sent to the right location. Remove references to services that your clinic is unable to provide. Cross-reference your <Link className={articleLink} href="/resources/blog/google-ads-search-terms-clinics">clinic search term sheet</Link> alongside your landing page.</li>
+          <li><strong>Supply absent decision-making information.</strong> Supply verified data concerning charges, location, doctors and validation so that this can effectively inform reception-based decision making.</li>
+          <li><strong>Minimise complications.</strong> Alongside validating and analysing booking functionality, trial ways to simplify both form and action. However, fewer form fields are not always ideal.</li>
+          <li><strong>Assess one major theory.</strong> Wherever practicable, maintain stable traffic and evaluation information. Allow sufficient time for both post-enquiry and appointment processing before evaluating attendance. If data volumes are insufficient, record areas of uncertainty rather than deciding upon a victor.</li>
         </ol>
-        <p>For implementation support, see <Link className={articleLink} href="/services/clinic-lead-generation">clinic lead generation</Link> and <Link className={articleLink} href="/services/landing-page-cro">landing-page CRO</Link>. Choose the next change from the weakest measured stage, rather than from a universal conversion-rate target.</p>
+        <p>For further information on implementation, please consult our <Link className={articleLink} href="/services/clinic-lead-generation">clinic lead generation</Link> and <Link className={articleLink} href="/services/landing-page-cro">landing page CRO resources</Link>. Identify the area within your evaluation that requires the next improvement based on the poorest metric result. This should not be determined solely by a generic conversion metric.</p>
       </BlogSection>
-      <BlogSection id="faqs" title="Frequently asked questions"><FAQ faqs={faqs} />
-        </BlogSection>
-      <BlogSection id="sources" title="Sources and further reading"><p>Official references support the platform rules and product descriptions. Decision frameworks are editorial guidance; worked examples are hypothetical. Features and pricing should be checked again before purchase or launch.</p>
+
+      <BlogSection id={contents[7].id} title={"FAQs"}>
+        <FAQ faqs={faqs} />
+      </BlogSection>
+
+      <BlogSection id={contents[8].id} title={"References and additional resources"}>
+        <p>Reference material underpins advertising platform policy and product descriptions. Evaluation structures are of an advisory nature. Examples are illustrative. Always re-verify feature and cost information prior to purchasing or releasing a product.</p>
         <SourceList sources={sources} />
-        </BlogSection>
+      </BlogSection>
     </BlogArticle>
   );
 }
