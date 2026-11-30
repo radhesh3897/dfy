@@ -190,9 +190,9 @@ export const blogPosts: BlogPost[] = [
     updated: "2026-10-18",
   },
   {
-    title: "B2B Lead Generation Benchmarks India 2026",
+    title: "B2B lead generation benchmarks – India 2026",
     description:
-      "What is a good CPL and conversion rate for B2B lead generation in India? How to assess costs by sector, compare like-for-like outcomes, and build a defensible account baseline.",
+      "What is considered a good cost per lead and conversion rate for B2B lead generation? Which costs are relevant in different sectors and how can robust comparisons be made. A reference can be helpful, but will not dictate what a B2B campaign should aim to achieve in India.",
     href: "/resources/blog/b2b-lead-generation-benchmarks-india",
     category: "Benchmarks",
     date: "2026-06-13",

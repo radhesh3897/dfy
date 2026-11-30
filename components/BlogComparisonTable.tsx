@@ -4,12 +4,15 @@ type BlogComparisonTableProps = {
   headers?: string[];
   rows: string[][];
   totalRow?: string[];
+  compact?: boolean;
 };
 
-export function BlogComparisonTable({ caption, labelledBy, headers, rows, totalRow }: BlogComparisonTableProps) {
+export function BlogComparisonTable({ caption, labelledBy, headers, rows, totalRow, compact = false }: BlogComparisonTableProps) {
+  const tableWidth = compact ? "min-w-0" : "min-w-[520px]";
+
   return (
     <div role="region" aria-label={caption} aria-labelledby={labelledBy} tabIndex={0} className="overflow-x-auto rounded-xl border border-[#CDEECD] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164E50]">
-      <table className="w-full min-w-[520px] border-collapse text-left">
+      <table className={`w-full ${tableWidth} border-collapse text-left`}>
         {caption && <caption className="bg-[#EEF8EE] p-4 text-left font-medium text-[#164E50]">{caption}</caption>}
         {headers && (
           <thead className="bg-[#fbfbf8]">

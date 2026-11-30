@@ -9,6 +9,7 @@ function formatDate(iso: string) {
 
 export type ArticleBylineDisplay = {
   author: string;
+  role?: string;
   publishedDate: string;
   updatedDate: string;
   updatedLabel: string;
@@ -27,7 +28,7 @@ export function ArticleByline({ published, updated, display }: ArticleBylineProp
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-[#e1e5ec] pb-5 text-sm text-[#5f6877]">
       <span className="font-medium text-[#164E50]">{display?.author ?? "By Radhesh Agrawal"}</span>
       <span aria-hidden="true">·</span>
-      <span>Founder, Done For You</span>
+      <span>{display?.role ?? "Founder, Done For You"}</span>
       <span aria-hidden="true">·</span>
       <span>
         Published <time dateTime={published}>{display?.publishedDate ?? formatDate(published)}</time>
