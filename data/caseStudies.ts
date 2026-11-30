@@ -1,23 +1,29 @@
 export type CaseStudyMetric = { value: string; label: string; showResultLabel?: boolean };
 export type CaseStudyImage = { src: string; alt: string };
 
-export type CaseStudy = {
+type CaseStudyCard = {
   slug: string;
   brand: string;
   sector: string;
+  summary: string;
+  cardMetric: string;
+};
+
+export type CaseStudy = CaseStudyCard & {
   featured?: boolean;
   badge?: string;
+  heroEyebrow?: string;
   heroSubtitle?: string;
   sectionCopy?: {
     challenge: { eyebrow: string; title: string };
     approach: { eyebrow: string; title: string };
     resultsEyebrow: string;
+    related?: { eyebrow: string; title: string; linkLabel: string; cards: CaseStudyCard[] };
+    closing?: { eyebrow: string; title: string; text: string };
   };
   title: string;
   metaTitle: string;
   metaDescription: string;
-  summary: string;
-  cardMetric: string;
   metrics: CaseStudyMetric[];
   challenge: string;
   approach: string[];
@@ -156,31 +162,70 @@ export const caseStudies: CaseStudy[] = [
     slug: "reliance-animation",
     brand: "Reliance Animation",
     sector: "EdTech enrolment lead generation",
-    title: "Reliance Animation: ₹1L in, ₹14.5L out (14× ROAS)",
+    heroEyebrow: "Reliance Animation",
+    title: "Spend: ₹1L | Revenue: ₹14.5L (14x ROAS)",
     metaTitle: "Reliance Animation Case Study: 14x ROAS EdTech Leads",
     metaDescription:
-      "How Done For You turned ₹1L of ad spend into ₹14.5L revenue (14x ROAS) for Reliance Animation, driving 100+ enrolment leads from Meta and Google Ads.",
+      "During a 1-month period, Google and Meta lead campaigns resulted in 2,645 paid clicks and 100+ high-quality leads; providing near 14x return on ad spend.",
     summary:
-      "One month of Google and Meta lead campaigns: 2,645 paid clicks and 100+ enrolment leads, returning close to 14x on ad spend.",
+      "During a 1-month period, Google and Meta lead campaigns resulted in 2,645 paid clicks and 100+ high-quality leads; providing near 14x return on ad spend.",
     cardMetric: "₹1L → ₹14.5L (14× ROAS)",
+    sectionCopy: {
+      challenge: { eyebrow: "The challenge", title: "Reliance Animation’s difficulties" },
+      approach: { eyebrow: "What we did", title: "Methodology" },
+      resultsEyebrow: "Results",
+      related: {
+        eyebrow: "Further results",
+        title: "Further DFY case studies",
+        linkLabel: "View case study",
+        cards: [
+          {
+            slug: "hobfit",
+            brand: "Hobfit",
+            sector: "Fitness & gyms – lead generation",
+            cardMetric: "3.8x ROAS · +₹28L profit",
+            summary: "Shark Tank India’s fitness brand increased its return on ad spend to 3.8x and made +₹28L in profit by optimising Meta Ads to attract and convert real members.",
+          },
+          {
+            slug: "nmims",
+            brand: "NMIMS",
+            sector: "Online MBA – lead generation",
+            cardMetric: "Online MBA advertising",
+            summary: "Online MBA ads highlighted career development and MBA entry. Client insights noted improved lead quality, reduced inefficient ad spend and clearer understanding of revenue effect.",
+          },
+          {
+            slug: "talentz",
+            brand: "TalentZ",
+            sector: "International hiring – lead generation",
+            cardMetric: "Increased high quality leads 23% → 63%",
+            summary: "New international hires were automatically added to the common lead tracker. TalentZ successfully boosted their high quality leads from 23% to 63%, achieving 4.8x ROI.",
+          },
+        ],
+      },
+      closing: {
+        eyebrow: "Next steps",
+        title: "Would you like similar results to Reliance Animation?",
+        text: "Arrange a call and we will analyse your advertising, website, analytics and CRM feedback process. We’ll then illustrate where within your lead pipeline high quality leads are being lost.",
+      },
+    },
     metrics: [
-      { value: "≈14×", label: "Return on ad spend" },
-      { value: "₹14.5L", label: "Revenue from ₹1L spend" },
-      { value: "100+", label: "Enrolment leads" },
+      { value: "≈14x", label: "ROAS" },
+      { value: "₹14.5L", label: "Revenue for ₹1L spent" },
+      { value: "100+", label: "Leads" },
     ],
     challenge:
-      "Reliance Animation needed a steady flow of enrolment leads for its animation courses without overspending. The goal was qualified enrolment enquiries, not just cheap clicks.",
+      "They wanted a sustainable supply of high quality leads for their animation training, but were keen to avoid excessive ad spend.",
     approach: [
-      "Ran Meta lead campaigns alongside Google Search to capture both demand and intent.",
-      "Targeted prospects with genuine interest in animation courses.",
-      "Tracked spend, clicks, and enrolment leads so the budget stayed efficient.",
-      "Optimized toward enrolment-quality leads, not raw volume.",
+      "DFY utilised Meta and Google Search ads to measure and target demand.",
+      "Ads were aimed at people who had real interest in animation training.",
+      "Spend, clicks and leads were analysed to ensure ad spend was being used effectively.",
+      "Emphasis was placed on receiving high quality leads.",
     ],
     result:
-      "One month of campaigns produced 2,645 paid clicks and 100+ enrolment leads, turning roughly ₹1L of ad spend into ₹14.5L in revenue, a return of close to 14x on ad spend.",
+      "Reliance Animation’s 1-month ad campaign resulted in 2,645 paid clicks and 100+ leads. Near 14x return on ad spend was realised through converting around ₹1L in ad spend to generate ₹14.5L in revenue.",
     heroImage: {
       src: "/case-studies/reliance-proof.png",
-      alt: "Reliance Animation Meta and Google Ads dashboards showing ₹1L spend returning ₹14.5L revenue at 14x ROAS",
+      alt: "Reliance Animation’s Meta and Google Ads performance dashboards demonstrate how their ₹1L ad spend generated ₹14.5L in revenue (14x ROAS).",
     },
     proofImages: [],
     datePublished: "2026-06-27",
