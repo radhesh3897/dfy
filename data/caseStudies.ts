@@ -1,4 +1,4 @@
-export type CaseStudyMetric = { value: string; label: string };
+export type CaseStudyMetric = { value: string; label: string; showResultLabel?: boolean };
 export type CaseStudyImage = { src: string; alt: string };
 
 export type CaseStudy = {
@@ -7,6 +7,12 @@ export type CaseStudy = {
   sector: string;
   featured?: boolean;
   badge?: string;
+  heroSubtitle?: string;
+  sectionCopy?: {
+    challenge: { eyebrow: string; title: string };
+    approach: { eyebrow: string; title: string };
+    resultsEyebrow: string;
+  };
   title: string;
   metaTitle: string;
   metaDescription: string;
@@ -29,38 +35,44 @@ export const caseStudies: CaseStudy[] = [
     brand: "Hobfit",
     sector: "Fitness and gym lead generation",
     featured: true,
-    badge: "Featured on Shark Tank India",
-    title: "Hobfit: 3.8× ROAS and ₹28L+ profit from Meta Ads",
+    heroSubtitle: "Exercise & gym acquisition",
+    badge: "Shark Tank India",
+    sectionCopy: {
+      challenge: { eyebrow: "The problem", title: "Issues faced by Hobfit" },
+      approach: { eyebrow: "How DFY helped", title: "Our method" },
+      resultsEyebrow: "Outcomes",
+    },
+    title: "Hobfit – 3.8x ROAS and >₹28L profit via Meta Ads",
     metaTitle: "Hobfit Case Study: 3.8x ROAS Fitness Lead Generation",
     metaDescription:
-      "How Done For You helped Hobfit, a Shark Tank India fitness brand, reach 3.8x ROAS and over ₹28L profit with Meta Ads optimized for members who actually join.",
+      "A fitness brand saw its Meta Ads perform at a 3.8x ROAS after optimising for quality members rather than low cost clicks.",
     summary:
-      "A Shark Tank India fitness brand scaled to 3.8x ROAS and over ₹28L profit with Meta Ads optimized for members who actually join, not cheap clicks.",
+      "A fitness brand saw its Meta Ads perform at a 3.8x ROAS after optimising for quality members rather than low cost clicks.",
     cardMetric: "3.8× ROAS · ₹28L+ profit",
     metrics: [
-      { value: "3.8×", label: "Constant ROAS" },
-      { value: "₹28L+", label: "Profit earned" },
-      { value: "₹15L+", label: "Ad spend managed" },
+      { value: "3.8x", label: "ROAS" },
+      { value: ">₹28L", label: "Profit" },
+      { value: ">₹15L", label: "Ad budget", showResultLabel: false },
     ],
     challenge:
-      "Before working with Done For You, Hobfit was spending on Meta Ads that brought clicks but not members. The traffic looked fine on the dashboard, yet very few of those leads actually joined classes. The ad account was optimizing for the cheapest form fill, not the people most likely to become paying members.",
+      "Prior to using Done For You, Hobfit had been running Meta Ads which resulted in people clicking through but not converting into members. Although the analytics showed good looking data, in practice only a small proportion of these leads decided to attend classes. Also, the Meta ad account was optimised for low cost form fills, not for people most inclined to pay to become a member.",
     approach: [
-      "Rebuilt audience targeting around real fitness intent instead of broad, cheap reach.",
-      "Created proof-led creative around actual classes and the community, so the ad attracted people ready to join.",
-      "Tightened the lead capture so genuine intent was qualified before a lead counted.",
-      "Wired member sign-up data back to Meta so the algorithm learned from buyers, not browsers.",
+      "Defined a new audience based on true fitness related interest, not generalised and low-cost audiences.",
+      "Developed data supported advertising that highlighted real classes and community, to appeal to those interested in becoming members.",
+      "Further refined lead acquisition processes so those with true interest could be identified prior to being defined as leads.",
+      "Linked Hobfit’s member acquisition data to Meta, so that the Meta algorithm could learn from purchasers, not just browsers.",
     ],
     result:
-      "Across the cycle Hobfit held a constant 3.8x ROAS, earned over ₹28L in profit, and scaled to ₹15L+ in managed ad spend. More importantly, the leads coming through felt ready to join, and the community kept growing week after week.",
+      "Throughout, Hobfit maintained a steady 3.8x ROAS. It also generated over ₹28L in profit and increased its ad budget to >₹15L. Crucially, the leads now all seem highly motivated to become Hobfit members and the community continues to expand steadily each week.",
     quote: {
       text:
         "Before this, our ads were just burning money on random clicks. Now every lead feels genuinely ready to join our classes, and our community keeps growing week after week.",
       name: "Gaurav Dua",
       role: "Co-Founder, Hobfit",
     },
-    heroImage: { src: "/case-studies/hobfit-sharktank.png", alt: "Hobfit founders on the Shark Tank India set" },
+    heroImage: { src: "/case-studies/hobfit-sharktank.png", alt: "Hobfit on Shark Tank India" },
     proofImages: [
-      { src: "/case-studies/hobfit-account.png", alt: "Hobfit live Meta Ads account showing ₹6.8L+ ad spend managed" },
+      { src: "/case-studies/hobfit-account.png", alt: "Hobfit’s Meta Ads account, with >₹6.8L in ad budget management" },
     ],
     datePublished: "2026-06-27",
     dateModified: "2026-10-19",

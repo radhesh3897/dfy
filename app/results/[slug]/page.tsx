@@ -78,6 +78,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
           <div>
             <div className="flex flex-wrap items-center gap-3">
               <p className="eyebrow text-[#164E50]">{study.sector}</p>
+              {study.heroSubtitle && <p className="text-xs font-medium text-[#465163]">{study.heroSubtitle}</p>}
               {study.badge ? (
                 <span className="rounded-full bg-[#164E50] px-3 py-1 text-xs font-semibold text-white">
                   {study.badge}
@@ -115,13 +116,21 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
         </div>
       </section>
 
-      <Section tone="white" eyebrow="The challenge" title={`What ${study.brand} was up against`}>
+      <Section
+        tone="white"
+        eyebrow={study.sectionCopy?.challenge.eyebrow ?? "The challenge"}
+        title={study.sectionCopy?.challenge.title ?? `What ${study.brand} was up against`}
+      >
         <div className="max-w-3xl text-lg leading-8 text-[#465163]">
           <p>{study.challenge}</p>
         </div>
       </Section>
 
-      <Section tone="light" eyebrow="What DFY did" title="The approach">
+      <Section
+        tone="light"
+        eyebrow={study.sectionCopy?.approach.eyebrow ?? "What DFY did"}
+        title={study.sectionCopy?.approach.title ?? "The approach"}
+      >
         <div className="grid gap-4 md:grid-cols-2">
           {study.approach.map((step, index) => (
             <article key={step} className="rounded-[14px] border border-[#dfe9dc] bg-white p-5 shadow-[0_18px_45px_rgba(5,5,5,0.05)]">
@@ -134,7 +143,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
 
       <section className="bg-[#0e3d3f] py-16 text-white sm:py-20">
         <div className="container-wide">
-          <p className="text-sm font-medium uppercase tracking-[0.18em] text-[#88DE7B]">The results</p>
+          <p className="text-sm font-medium uppercase tracking-[0.18em] text-[#88DE7B]">{study.sectionCopy?.resultsEyebrow ?? "The results"}</p>
           <h2 className="mt-5 max-w-3xl text-[clamp(2rem,5vw,3.2rem)] font-black leading-[1.05] tracking-[-0.04em]">
             {study.result}
           </h2>
@@ -142,7 +151,9 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             {study.metrics.map((metric) => (
               <div key={metric.label} className="rounded-[14px] border border-white/12 bg-white/[0.04] p-6">
                 <p className="text-[clamp(2rem,5vw,3rem)] font-black leading-none tracking-[-0.04em] text-[#88DE7B]">{metric.value}</p>
-                <p className="mt-3 text-base leading-6 text-white/75">{metric.label}</p>
+                {metric.showResultLabel !== false && (
+                  <p className="mt-3 text-base leading-6 text-white/75">{metric.label}</p>
+                )}
               </div>
             ))}
           </div>
