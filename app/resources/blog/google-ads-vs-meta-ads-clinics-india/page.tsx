@@ -8,109 +8,210 @@ import { pageMetadata } from "@/lib/site";
 
 const path = "/resources/blog/google-ads-vs-meta-ads-clinics-india";
 const title = "Google Ads vs Meta Ads for Clinics in India: Which Should You Start With?";
-const description = "Choose a clinic advertising channel using patient intent, search terms, booking-page conversion and attended consultations. Compare Google Search, calls and Meta Ads.";
+const description =
+  "For Indian clinics, which advertising channel should be analysed? Consider search intent, search terms, online booking and face-to-face consultation. Compare Google Search and Meta advertising.";
 const published = "2026-10-19";
-const updated = published;
+const updated = "2026-11-30";
 export const metadata: Metadata = pageMetadata({ title, description, path });
-const contents = [{"id": "channel-choice", "label": "Which advertising channel should a clinic assess first?"}, {"id": "patient-intent", "label": "How do Google and Meta differ by patient intent?"}, {"id": "google-lead-forms", "label": "Can clinics start with Google-hosted lead forms?"}, {"id": "calls-and-booking-pages", "label": "How should call assets and clinic booking pages work together?"}, {"id": "search-terms", "label": "Which search terms deserve a clinic’s advertising budget?"}, {"id": "clinic-conversion", "label": "How should you measure landing-page conversion and appointment quality?"}, {"id": "clinic-test", "label": "How should a clinic run its first channel test?"}, {"id": "faqs", "label": "Frequently asked questions"}, {"id": "sources", "label": "Sources and further reading"}];
-const faqs = [{"question": "Is Google Ads always better than Meta Ads for clinics?", "answer": "No. Google Search is worth assessing when relevant local appointment demand exists. Meta may help introduce a clinic or explain a service. Compare suitable enquiries, bookings and attended consultations under consistent measurement, rather than choosing a platform by raw lead volume."}, {"question": "Can a clinic use Google lead form assets?", "answer": "Google’s lead-form requirements disallow advertisements for healthcare-related content. A clinic advertising healthcare should not plan around Google-hosted lead form assets. A booking form on the clinic’s own website is a different mechanism and still needs an appropriate data and policy review."}, {"question": "Should a clinic create new call-only ads?", "answer": "Use responsive Search ads with call assets for a new plan. Google’s timetable removed creation of new call-only ads in February 2026 and schedules existing call-only ads to stop receiving impressions in February 2027."}, {"question": "What is a good clinic landing-page conversion rate?", "answer": "There is no single rate that establishes success for every clinic. Define the conversion, compare similar traffic and track suitable enquiries, bookings and attendance. A higher form conversion rate is useful only when the resulting appointments also meet the clinic’s goals."}, {"question": "Should a clinic run Google and Meta at the same time?", "answer": "It can, if the budget, creative, tracking and reception capacity support both. With a limited test budget, a focused service and one channel may make the results easier to interpret. Add another channel when there is a clear reason and a way to evaluate it."}];
-const sources = [{"label": "Google Advertising Policies: Lead form requirements", "href": "https://support.google.com/adspolicy/answer/9472930?hl=en"}, {"label": "Google Ads Help: Transition from call ads to call assets", "href": "https://support.google.com/google-ads/answer/15453681"}, {"label": "Google Ads Help: About the search terms report", "href": "https://support.google.com/google-ads/answer/2472708?hl=en-GB"}, {"label": "Google Advertising Policies: Health in personalised advertising", "href": "https://support.google.com/adspolicy/answer/143465?hl=en"}];
+
+const contents = [
+  { id: "channel-choice", label: "Which advertising channel should be analysed?" },
+  { id: "patient-intent", label: "How does Google and Meta differ by search intent?" },
+  { id: "google-lead-forms", label: "Can clinics use Google’s lead form functionality?" },
+  { id: "calls-and-booking-pages", label: "How should online booking and call functionality interact?" },
+  { id: "search-terms", label: "What search terms should be targeted?" },
+  { id: "clinic-conversion", label: "How should online booking page conversion and consultation suitability be analysed?" },
+  { id: "clinic-test", label: "How should a clinic analyse its initial chosen advertising channel?" },
+  { id: "faqs", label: "FAQs" },
+  { id: "sources", label: "References and additional information" },
+];
+
+const faqs = [
+  {
+    question: "Is Google Ads always the superior advertising channel for clinics?",
+    answer:
+      "No. Google Search is worth assessing when relevant local appointment demand exists. Meta may help introduce a clinic or explain a service. Compare suitable enquiries, bookings and attended consultations under consistent measurement, rather than choosing a platform by raw lead volume.",
+  },
+  {
+    question: "Can clinics use Google lead form functionality?",
+    answer:
+      "Google’s lead-form requirements disallow advertisements for healthcare-related content. A clinic advertising healthcare should not plan around Google-hosted lead form assets. A booking form on the clinic’s own website is a different mechanism and still needs an appropriate data and policy review.",
+  },
+  {
+    question: "Should clinics still produce pure call advertising?",
+    answer:
+      "Use responsive Search ads with call assets for a new plan. Google’s timetable removed creation of new call-only ads in February 2026 and schedules existing call-only ads to stop receiving impressions in February 2027.",
+  },
+  {
+    question: "What is an appropriate level of online booking page conversion?",
+    answer:
+      "There is no single rate that establishes success for every clinic. Define the conversion, compare similar traffic and track suitable enquiries, bookings and attendance. A higher form conversion rate is useful only when the resulting appointments also meet the clinic’s goals.",
+  },
+  {
+    question: "Should clinics simultaneously run Google and Meta advertising?",
+    answer:
+      "It can, if the budget, creative, tracking and reception capacity support both. With a limited test budget, a focused service and one channel may make the results easier to interpret. Add another channel when there is a clear reason and a way to evaluate it.",
+  },
+];
+
+const sources = [
+  { label: "Google Advertising Policies – Lead form", href: "https://support.google.com/adspolicy/answer/9472930?hl=en" },
+  { label: "Google Ads Help – Moving from call ads to call assets", href: "https://support.google.com/google-ads/answer/16619010" },
+  { label: "Google Ads Help – Understanding the search terms report", href: "https://support.google.com/google-ads/answer/2472708?hl=en-GB" },
+  { label: "Google Advertising Policies – Health in personalisation", href: "https://support.google.com/adspolicy/answer/143465?hl=en" },
+];
+
 const articleLink = "font-medium text-[#164E50] underline decoration-[#CDEECD] underline-offset-4 transition hover:text-[#103D3F]";
+const articleList = "list-disc space-y-3 pl-6 marker:text-[#164E50]";
 
 export default function ArticlePage() {
   return (
-    <BlogArticle path={path} title={title} description={description} category={"Clinic marketing"} published={published} updated={updated}
-      summary={"For a clinic with relevant local appointment searches, Google Search is a useful first channel to assess. Meta can help introduce the clinic to people who are not searching yet. Choose using suitable enquiries, attended consultations and acquisition cost. Healthcare ads cannot use Google-hosted lead form assets; consider a clinic booking page and Search ads with call assets instead."} contents={contents} faqs={faqs}
-      ctaTitle={"Find the weak link in your clinic’s appointment journey"} ctaText={"Bring your campaign reports, booking page and enquiry-to-appointment numbers. DFY can review channel choice, search intent, page friction and front-desk follow-up with your team."}>
-      <BlogSection id="channel-choice" title={"Which advertising channel should a clinic assess first?"}>
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li>Choose the appointment or consultation you want the campaign to generate.</li>
-          <li>Define the area the clinic can realistically serve.</li>
-          <li>Check whether people already search for that service. A local dental practice answering appointment calls needs a different plan from a clinic introducing an unfamiliar service.</li>
-        </ul>
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li><strong>Google Search:</strong> respond to an expressed service or appointment query.</li>
-          <li><strong>Meta:</strong> introduce the clinic or service while people browse.</li>
-          <li><strong>Quality check:</strong> either channel can produce unsuitable enquiries when the offer, geography or follow-up is wrong. The advertising platform does not establish clinical suitability for treatment.</li>
-        </ul>
-        <BlogComparisonTable caption={"Clinic channel decision guide"} headers={["Situation", "Channel to assess", "What must be ready"]} rows={[["Relevant local appointment searches exist", "Google Search", "Service-specific destination, suitable search terms and a working booking or call route"], ["The service needs explanation before someone searches", "Meta awareness or enquiry campaign", "Clear creative, appropriate audience settings and a realistic follow-up process"], ["Calls are the natural next step", "Search ads with call assets", "Staffed hours, call handling and a way to record genuine booking outcomes"], ["The clinic has a limited test budget", "One focused service and channel first", "An affordable test, reliable measurement and a defined review decision"]]} />
-        <p>This is a planning framework, not a fixed Google-first rule. Estimate available search demand and costs, assess Meta creative requirements, and choose a test the clinic can fund and operate. For the broader business comparison, read <Link className={articleLink} href="/resources/blog/meta-ads-vs-google-ads-b2b-india">Meta Ads vs Google Ads for B2B</Link>.</p>
-      </BlogSection>
-      <BlogSection id="patient-intent" title={"How do Google and Meta differ by patient intent?"}>
-        <h3>Google Search: respond to a service someone is looking for</h3>
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li>Use the service and location in a query such as “dental clinic in Baner” to make the ad and destination relevant.</li>
-          <li>Make appointment availability, location and consultation-fee information easy to check.</li>
-          <li>Confirm fit after the enquiry: the query alone does not establish that the person can attend, accepts the fee or needs a service the clinic provides.</li>
-        </ul>
-        <h3>Meta: give someone a reason to consider the clinic</h3>
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li>Introduce the doctor, clinic location and appointment process so people can evaluate the practice.</li>
-          <li>Use factual claims, genuine credentials and images with the necessary permission.</li>
-          <li>Judge an awareness campaign differently from an appointment-enquiry campaign; the intended next step is different.</li>
-        </ul>
-        <p>Treat health-related targeting and data collection as a design constraint. <Cite href={sources[3].href}>Google places restrictions on personalisation involving sensitive health interests</Cite>. Check the rules for the actual service and platform before choosing audiences or measurement. A previous clinic visit is not a general licence to build health-based advertising audiences.</p>
-      </BlogSection>
-      <BlogSection id="google-lead-forms" title={"Can clinics start with Google-hosted lead forms?"}>
-        <p>No: <Cite href={sources[0].href}>Google’s lead-form requirements disallow advertisements for healthcare-related content</Cite>. We would therefore not use a Google-hosted lead-form-first sequence for a clinic advertising a healthcare service.</p>
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li>Use the clinic’s own website form as an appointment-request route alongside service information, subject to applicable advertising and privacy requirements.</li>
-          <li>Ask only for the information needed to arrange contact on the public enquiry form.</li>
-          <li>Handle clinical intake through an appropriate process. A website form and a Google-hosted lead form are different mechanisms.</li>
-        </ul>
-        <p>Google-hosted forms for eligible non-healthcare businesses are a separate topic. Their availability should not be used as evidence that the same format is allowed for a clinic.</p>
-      </BlogSection>
-      <BlogSection id="calls-and-booking-pages" title={"How should call assets and clinic booking pages work together?"}>
-        <h3>Make the call route match reception capacity</h3>
-        <p><Cite href={sources[1].href}>Google is replacing call-only ads with responsive Search ads that use call assets</Cite>. Its published timetable removed creation of new call-only ads in February 2026; existing call-only ads are scheduled to stop receiving impressions in February 2027. Build a new plan around the current format.</p>
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li>Use a phone number that reaches the team handling appointments.</li>
-          <li>Show clear contact hours and agree how missed calls are returned.</li>
-          <li>Record whether the conversation produced a booking. A tap on a call button does not prove that anyone answered or booked.</li>
-        </ul>
-        <h3>Give the page enough information to support a booking</h3>
-        <ul className="list-disc space-y-3 pl-6"><li>Match the page to the advertised service and location.</li><li>Show verifiable doctor information, clinic address, opening hours and what happens at the appointment.</li><li>Explain the consultation fee where the clinic can publish an accurate amount; avoid unsupported treatment-price promises.</li><li>Make the appointment request and call options usable on a small phone screen.</li><li>Explain whether a submitted request is confirmed automatically or requires a callback.</li></ul>
-        <p>Track a successfully submitted request rather than counting each button click as a new lead. The <Link className={articleLink} href="/resources/blog/landing-page-conversion-rate-service-businesses">landing-page conversion guide</Link> explains how to compare page performance with lead quality.</p>
-      </BlogSection>
-      <BlogSection id="search-terms" title={"Which search terms deserve a clinic’s advertising budget?"}>
-        <p>Review the queries that actually triggered ads, not only the keywords selected at setup. <Cite href={sources[2].href}>Google’s search-terms report distinguishes the user’s query from the advertiser’s keyword</Cite> and can help identify irrelevant traffic. Some low-volume queries are omitted for privacy.</p>
-        <BlogComparisonTable caption={"Illustrative dental search terms: review against the actual service"} headers={["Query example", "What to investigate", "Possible action"]} rows={[["Dental clinic near me", "Location and appointment availability", "Align the ad and page with the relevant clinic"], ["Dentist jobs Pune", "Recruitment intent", "Exclude from a patient-acquisition campaign where irrelevant"], ["Dental course fees", "Training rather than a consultation", "Exclude if the clinic does not provide training"], ["Dental implant cost Pune", "Cost research that may precede a booking", "Explain the consultation process; assess downstream appointments"], ["Emergency dentist Pune", "Urgent need and availability", "Advertise only if the clinic can actually handle that need"]]} />
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li>Review cost and research queries against the clinic’s actual services and resulting enquiries before excluding them.</li>
-          <li>Check geographic relevance before expanding the service area simply to generate more leads.</li>
-          <li>Keep the searches that contribute suitable appointments; do not use a generic exclusion rule as a substitute for outcome data.</li>
+    <BlogArticle
+      path={path}
+      title={title}
+      description={description}
+      category="Marketing"
+      published={published}
+      updated={updated}
+      summary={"If patients search for clinics to book appointments, then Google Search is often a good initial channel. Meta can raise clinic or service awareness. Analyse based on search terms, face-to-face consultation and cost-per-acquisition. Healthcare related clinics cannot use Google’s lead form functionality. Instead, utilise an online booking system and Search ads containing call functionality."}
+      contents={contents}
+      faqs={faqs}
+      labels={{
+        quickAnswer: "Quick advice",
+        contents: "Below",
+        exploreGuide: "Download this guide",
+        byline: {
+          author: "Radhesh Agrawal",
+          role: "Founder – Done For You",
+          publishedLabel: "",
+          publishedDate: "Oct 19 2026",
+        },
+      }}
+      guideDownloadHref="/downloads/google-ads-vs-meta-ads-clinics-india.txt"
+      ctaTitle="Find the weak link in your clinic’s appointment journey"
+      ctaText="Bring your campaign reports, booking page and enquiry-to-appointment numbers. DFY can review channel choice, search intent, page friction and front-desk follow-up with your team."
+    >
+      <BlogSection id={contents[0].id} title={contents[0].label}>
+        <ul className={articleList}>
+          <li>Analyse the desired consultation/outcome.</li>
+          <li>Analyse and ascertain the clinic’s viable geographical service area.</li>
+          <li>Investigate whether or not the required service is already being searched for. There will be differing strategies when a local dental practice manages appointment calls and when a clinic launches a service that is currently not well known.</li>
         </ul>
       </BlogSection>
-      <BlogSection id="clinic-conversion" title={"How should you measure landing-page conversion and appointment quality?"}>
-        <p>Use a consistent visit definition and follow the same enquiries through booking and attendance. Page conversion is important because it shows whether relevant visits turn into an action. Its value depends on what that action becomes.</p>
-        <BlogComparisonTable caption={"Hypothetical clinic funnel: arithmetic only, not a benchmark"} headers={["Stage or measure", "Illustrative result", "Definition"]} rows={[["Campaign landing-page sessions", "1,000", "Sessions in one acquisition period"], ["Unique valid appointment enquiries", "80", "Deduplicated enquiries attributed to that cohort"], ["Page enquiry conversion rate", "8%", "80 enquiries ÷ 1,000 sessions"], ["Booked appointments", "40", "40 bookings ÷ 80 enquiries = 50%"], ["Attended consultations", "30", "30 attended ÷ 40 booked = 75%"], ["Media spend per attended consultation", "₹2,000", "₹60,000 campaign spend ÷ 30 attended"]]} />
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li>Treat the ₹60,000 spend, enquiry counts and conversion rates as hypothetical arithmetic, not a clinic benchmark.</li>
-          <li>The ₹2,000 figure covers media spend per attended consultation. It excludes agency fees, production, software, reception costs and taxes.</li>
-          <li>Attendance alone does not establish treatment suitability, treatment acceptance or revenue. This is not fully loaded patient acquisition cost.</li>
+
+      <BlogSection id={contents[1].id} title={contents[1].label}>
+        <h3>Google Search – reply to search for a service/booking.</h3>
+        <p>Include reference to the service type and location (for example “dental clinic in Baner”) in the Search ad to ensure relevance. Clearly present appointment availability, location and consultancy charge.</p>
+        <p>Whilst an individual may search for your service, this does not necessarily mean that they are able, willing and/or require to receive the clinic’s service – this has to be verified.</p>
+        <h3>Meta – encourage consideration of the clinic/service.</h3>
+        <p>Describe the physician/s, location and booking procedure. Ensure that accurate information and provenance is presented and that image usage is authorised.</p>
+        <p>Analysis of Meta advertising for awareness differs from that for enquiry. As previously identified, the desired subsequent action is also different.</p>
+        <p>Health is a particular area to consider when defining target audiences and analysing data. <Cite href={sources[3].href}>Google has specific rules about personalising advertising for health-related topics</Cite>. Investigate the relevant service and advertising platform guidelines to analyse audiences and analyse data. Previous clinic attendance is not a blanket authorisation to target audiences relating to health.</p>
+      </BlogSection>
+
+      <BlogSection id={contents[2].id} title={contents[2].label}>
+        <p>No. <Cite href={sources[0].href}>As healthcare related advertising is prohibited</Cite>, we would not implement an initial Google lead form strategy for a clinic wishing to advertise within this sector.</p>
+        <ul className={articleList}>
+          <li>Utilise a clinic’s online booking form as a means of requesting appointments. Again, observe advertising and data protection guidelines. Only ask for essential details to enable contact with a patient.</li>
+          <li>Ensure that the clinic has the right clinical procedures in place for receiving patients. An online booking form and Google lead form are distinct.</li>
         </ul>
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li>Deduplicate calls and forms so a person who uses both routes counts as one enquiry.</li>
-          <li>Keep pending appointments visible and give each channel the same time for attendance outcomes.</li>
-          <li>If no consultations have been attended, report zero attended and the spend. A ₹0 acquisition cost would be misleading.</li>
+        <p>Google’s lead form functionality for non-healthcare related businesses is a different matter and should not be taken as an indication that this is permitted for healthcare related clinics.</p>
+      </BlogSection>
+
+      <BlogSection id={contents[3].id} title={contents[3].label}>
+        <h3>Ensure that call functionality corresponds to reception availability.</h3>
+        <p><Cite href={sources[1].href}>Google is phasing out pure call advertising</Cite>. New pure call advertising is no longer able to be created from February 2026. Existing pure call advertising will also cease to be shown from February 2027. Formulate a strategy to reflect this change.</p>
+        <ul className={articleList}>
+          <li>Ensure that the telephone number used enables contact with those managing bookings.</li>
+          <li>Clearly state clinic contact times and establish a policy for re-contacting patients who miss calls.</li>
+          <li>Record if a booking was made as a consequence of a call. Simply clicking a call button does not confirm that someone actually engaged with or booked via a call.</li>
         </ul>
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li>Keep patient records separate from advertising analytics.</li>
-          <li>Keep symptoms, diagnoses and other sensitive patient details out of tracking events, URLs and advertising audience lists.</li>
-          <li>Check whether proposed conversion sharing is permitted before implementing it.</li>
+        <h3>Provide sufficient information on the online booking page.</h3>
+        <ul className={articleList}>
+          <li>Ensure that the page relates to the service and location promoted.</li>
+          <li>Display verifiable information regarding physicians, clinic location, hours and the consultation process.</li>
+          <li>Detail consultancy charges where possible (ensuring that these are correct). Avoid making unproven statements regarding therapy charges.</li>
+          <li>Ensure that the online booking and call functionality is optimised for small screens.</li>
+          <li>Clarify if an online booking form submission is automatically accepted or if re-contact is required.</li>
+        </ul>
+        <p>Analysing online booking form submissions is preferable to analysing individual button clicks as a source of leads. Refer to the <Link className={articleLink} href="/resources/blog/landing-page-conversion-rate-service-businesses">online booking page conversion guide</Link> to analyse online booking page performance and lead quality.</p>
+      </BlogSection>
+
+      <BlogSection id={contents[4].id} title={contents[4].label}>
+        <p>Whilst it is important to analyse the keywords you have targeted, also analyse actual search terms which resulted in advertising display. <Cite href={sources[2].href}>Google provides a search terms report</Cite> which shows the difference between a search term and keyword. This can assist in analysing inappropriate searches. For privacy reasons, some low volume searches are not displayed.</p>
+        <BlogComparisonTable
+          caption="Examples of dental search terms and analysis of their relevance"
+          headers={["Search term", "Area for analysis", "Steps you may take"]}
+          rows={[
+            ["Dental clinic near me", "Location and appointment availability", "Ensure that advertising and online booking page relate to the appropriate clinic"],
+            ["Dentist jobs Pune", "Pursuit of employment", "Do not target these searches if running an advertising campaign for patient acquisition"],
+            ["Dental course fees", "Training", "Do not target these searches if the clinic does not provide training"],
+            ["Dental implant cost Pune", "Information gathering potentially preceding a booking", "Detail the consultancy process and analyse subsequent consultations"],
+            ["Emergency dentist Pune", "Immediate requirement and availability", "Only advertise if the clinic is able to manage such situations"],
+          ]}
+        />
+        <ul className={articleList}>
+          <li>After analysis of search terms, assess their relevance by examining the service offered and resultant searches. Remove inappropriate search terms accordingly.</li>
+          <li>Before widening a clinic’s geographical service area, analyse whether the additional locations are relevant. Do not implement a blanket approach to removing search terms – analyse results instead.</li>
+          <li>Constrain analysis to relevant search terms. Again, do not implement a blanket removal approach.</li>
         </ul>
       </BlogSection>
-      <BlogSection id="clinic-test" title={"How should a clinic run its first channel test?"}>
-        <ol className="list-decimal space-y-3 pl-6"><li>Choose one service, service area and appointment outcome. Confirm that the service, claims and planned format are eligible.</li><li>Agree who answers calls and processes appointment requests, including the callback process.</li><li>Set a test budget the clinic can afford and verify the booking form, mobile page and measurement before spending.</li><li>Review query relevance, suitable enquiries, bookings and attended consultations together. Keep lead cohorts and cost scope consistent.</li><li>Fix the largest observed problem before adding a second channel. Expand when the evidence and operating capacity support it.</li></ol>
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li><strong>Relevant clicks, few enquiries:</strong> inspect the booking-page experience.</li>
-          <li><strong>Bookings, poor attendance:</strong> inspect confirmation and reception follow-up.</li>
-          <li><strong>Unsuitable search queries:</strong> improve campaign intent before rewriting the whole page.</li>
+
+      <BlogSection id={contents[5].id} title={contents[5].label}>
+        <p>Establish a uniform understanding of what constitutes a website visit. Track searches through to online booking and then to face-to-face consultation. Online booking page conversion is useful as it shows how effectively relevant website visitors are engaging in actions. Its importance will depend on what action is taken.</p>
+        <BlogComparisonTable
+          caption="Example clinic conversion funnel (purely for analytical purposes)"
+          headers={["Stage/Metric", "Example figure", "Analysis"]}
+          rows={[
+            ["Website visits for advertising campaign", "1,000", "Website visits during a defined acquisition period."],
+            ["Unique valid search enquiries for campaign", "80", "Unique search enquiries for members of this group."],
+            ["Online booking page conversion", "8%", "80 search enquiries / 1,000 website visits"],
+            ["Bookings", "40", "40 bookings / 80 search enquiries = 50%"],
+            ["Consultations", "30", "30 consultations / 40 bookings = 75%"],
+            ["Cost per consultation (advertising related)", "₹2,000", "₹60,000 advertising campaign cost / 30 consultations"],
+          ]}
+        />
+        <ul className={articleList}>
+          <li>Please note that the figures above are for analytical purposes only and are not representative of a real clinic.</li>
+          <li>The figure of ₹2,000 does not include agency, production, software, reception and taxation costs – it purely reflects the advertising cost per consultation.</li>
+          <li>Website visitation does not demonstrate that patients are fit for, or even willing to receive, the clinic’s service. Nor does it show whether patients are prepared to pay for such service. Therefore, this is not a complete analysis of the true cost of patient acquisition.</li>
         </ul>
-        <p>DFY’s <Link className={articleLink} href="/services/clinic-lead-generation">clinic lead-generation service</Link> brings campaign, landing-page and follow-up work into the same review. <Link className={articleLink} href="/services/google-ads">Google Ads management</Link> and <Link className={articleLink} href="/services/meta-ads">Meta Ads management</Link> are channel options within that wider appointment journey.</p>
+        <ul className={articleList}>
+          <li>Combine call and online booking enquiry tracking so that individuals utilising both are recognised as one search enquiry.</li>
+          <li>Ensure that both call and online booking pages have equivalent consultation attendance analysis periods.</li>
+          <li>If no consultations were attended, then enter a figure of zero and analyse the advertising cost. An acquisition cost figure of zero would be misleading.</li>
+        </ul>
+        <ul className={articleList}>
+          <li>Maintain separation between patient data and advertising analysis.</li>
+          <li>Avoid including patient symptoms, diagnosis and other patient sensitive information in analysis events, website addresses and advertising audience targeting.</li>
+          <li>Confirm that proposed shared analysis is permitted prior to implementation.</li>
+        </ul>
       </BlogSection>
-      <BlogSection id="faqs" title="Frequently asked questions"><FAQ faqs={faqs} /></BlogSection>
-      <BlogSection id="sources" title="Sources and further reading"><p>The references support platform rules and measurement concepts. The decision frameworks are editorial guidance; any worked numbers are explicitly hypothetical.</p><SourceList sources={sources} /></BlogSection>
+
+      <BlogSection id={contents[6].id} title="How should a clinic analyse its initial advertising channel?">
+        <ol className="list-decimal space-y-3 pl-6">
+          <li>Analyse one service, geographical area and outcome. Confirm that the service, messaging and advertising type are all appropriate.</li>
+          <li>Establish who will manage calls and online booking and the re-contact procedure.</li>
+          <li>Formulate an affordable analysis budget. Prior to expenditure, confirm that the online booking form, mobile-optimised website and analysis are all in order.</li>
+          <li>Analyse search term relevance, search enquiries, online bookings and consultation attendance. Maintain uniformity in lead groups and cost analysis.</li>
+          <li>Address the most significant issue identified before introducing a second advertising channel. Further channels can then be added, provided there is supporting analysis and the clinic has the capacity to do so.</li>
+        </ol>
+        <ul className={articleList}>
+          <li>Appropriate searches but low enquiry levels: analyse the online booking page.</li>
+          <li>Bookings but poor consultation attendance: analyse the booking confirmation and reception re-contact procedures.</li>
+          <li>Inappropriate search terms: refine advertising search intent. Then re-draft the online booking page as necessary.</li>
+        </ul>
+        <p>DFY’s <Link className={articleLink} href="/services/clinic-lead-generation">clinic lead generation offering</Link> analyses advertising, online booking pages and re-contact as part of one process. Within this, <Link className={articleLink} href="/services/google-ads">Google Ads</Link> and <Link className={articleLink} href="/services/meta-ads">Meta Ads management</Link> are two options for analysing advertising channels within the general appointment lifecycle.</p>
+      </BlogSection>
+
+      <BlogSection id={contents[7].id} title={contents[7].label}>
+        <FAQ faqs={faqs} />
+      </BlogSection>
+
+      <BlogSection id={contents[8].id} title={contents[8].label}>
+        <p>The references explain advertising guidelines and analysis principles. The analysis approaches set out represent editorial advice. Figures provided are for analytical purposes only and are not representative of real-world situations.</p>
+        <SourceList sources={sources} />
+      </BlogSection>
     </BlogArticle>
   );
 }
