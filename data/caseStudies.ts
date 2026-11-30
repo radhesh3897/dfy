@@ -1,4 +1,11 @@
-export type CaseStudyMetric = { value: string; label: string; showResultLabel?: boolean };
+type CaseStudyDetailMetric = {
+  value?: string;
+  label: string;
+  resultLabel?: string;
+  showResultLabel?: boolean;
+};
+
+export type CaseStudyMetric = CaseStudyDetailMetric & { value: string };
 export type CaseStudyImage = { src: string; alt: string };
 
 type CaseStudyCard = {
@@ -26,6 +33,7 @@ export type CaseStudy = CaseStudyCard & {
   metaTitle: string;
   metaDescription: string;
   metrics: CaseStudyMetric[];
+  detailMetrics?: CaseStudyDetailMetric[];
   challenge: string;
   approach: string[];
   result: string;
@@ -168,36 +176,86 @@ export const caseStudies: CaseStudy[] = [
     slug: "talentz",
     brand: "TalentZ",
     sector: "Overseas recruitment lead generation",
-    title: "TalentZ: qualified leads from 23% to 63% tapping overseas markets",
+    heroEyebrow: "",
+    title: "TalentZ – boost qualified leads to 63% for international markets",
+    heroSummary:
+      "TalentZ successfully boosted their qualified leads for international markets to 63% and achieved an impressive 4.8x return on investment.",
     metaTitle: "TalentZ Case Study: Qualified Leads 23% to 63%",
     metaDescription:
       "How Done For You helped TalentZ reach overseas markets and lift qualified leads from 23% to 63% at a 4.8x ROI on ₹1.34L of ad spend.",
     summary:
       "Fresh overseas sign-ups dropped straight into the shared tracker as TalentZ lifted qualified leads from 23% to 63% at 4.8x ROI.",
     cardMetric: "Qualified leads 23% → 63%",
+    sectionCopy: {
+      challenge: { eyebrow: "Challenge", title: "Overview of the problem" },
+      approach: { eyebrow: "What DFY delivered", title: "Solution" },
+      resultsEyebrow: "Outcomes",
+      related: {
+        eyebrow: "Further outcomes",
+        title: "Other DFY success stories",
+        linkLabel: "View case study",
+        cards: [
+          {
+            slug: "hobfit",
+            brand: "Hobfit",
+            sector: "Lead generation for fitness and gyms",
+            cardMetric: "3.8x Return On Ad Spend · Profit of more than ₹28L",
+            summary:
+              "Using Meta Ads optimised for true gym members rather than low cost clicks, a Shark Tank India fitness brand increased its ROAS to 3.8x and made profits in excess of ₹28L.",
+          },
+          {
+            slug: "nmims",
+            brand: "NMIMS",
+            sector: "Lead generation for Online MBA",
+            cardMetric: "NMIMS Online MBA",
+            summary:
+              "Career development and application were key themes within online MBA adverts. Client data indicated that this produced higher quality leads, reduced inefficient expenditure and provided a clearer understanding of how this influenced revenues.",
+          },
+          {
+            slug: "reliance-animation",
+            brand: "Reliance Animation",
+            sector: "Lead generation for EdTech course signups",
+            cardMetric: "Cost of ₹1L to revenue of ₹14.5L (14x Return On Ad Spend)",
+            summary:
+              "Within one month, 2,645 paid clicks were received through Reliance Animation’s Google and Meta ad campaigns which produced 100+ sign-up leads. Almost 14x return was therefore generated on ad spend.",
+          },
+        ],
+      },
+      closing: {
+        eyebrow: "What now?",
+        title: "Would you like to see similar success to TalentZ?",
+        text: "We can analyse your advertising, web page, logging and CRM data to identify where your quality lead flow might be suffering.",
+      },
+    },
     metrics: [
       { value: "23% → 63%", label: "Qualified leads" },
       { value: "4.8×", label: "ROI" },
       { value: "₹6.45L", label: "Revenue on ₹1.34L spend" },
     ],
+    detailMetrics: [
+      { value: "23% → 63%", label: "Qualified leads" },
+      { value: "4.8x", label: "Return on Investment" },
+      { label: "Revenue of ₹6.45L on a cost of ₹1.34L.", resultLabel: "Revenue of ₹6.45L on cost of ₹1.34L" },
+    ],
     challenge:
-      "TalentZ wanted to reach overseas markets such as Canada, but only 23% of incoming leads were qualified. The team also lacked a fast, shared way to capture and act on every new sign-up as it landed.",
+      "Whilst wanting to expand into international markets such as Canada, TalentZ had only a 23% qualification rate for leads and they suffered from not having an efficient method to both instantly log and then respond to new leads.",
     approach: [
-      "Targeted overseas intent with creative built for that specific audience.",
-      "Connected leads to a shared WhatsApp tracker so the team captured every new sign-up the moment it landed.",
-      "Tightened qualification to filter out poor-fit enquiries before sales spent time on them.",
-      "Reviewed lead quality continuously to keep raising the qualified-lead rate.",
+      "Developed highly relevant messaging for international markets.",
+      "Linked leads to an WhatsApp dashboard to instantly log all new leads.",
+      "Improved lead qualification so that unsuitable leads could be removed early and not require sales involvement.",
+      "Continually analysed leads to further improve lead qualification levels.",
     ],
     result:
-      "Qualified leads rose from 23% to 63%, and ₹1.34L of ad spend returned ₹6.45L in revenue, a 4.8x ROI. New conversions from overseas markets were captured in real time in the shared tracker.",
+      "TalentZ improved their qualified leads to 63%. They also generated a 4.8x return on investment by achieving revenues of ₹6.45L from an advertising cost of ₹1.34L. Leads from international markets were also instantly logged onto the shared dashboard.",
     heroImage: {
       src: "/case-studies/talentz-tracker.png",
-      alt: "TalentZ shared WhatsApp tracker capturing new overseas sign-ups in real time",
+      alt: "TalentZ utilised a WhatsApp dashboard to instantly log new international leads.",
     },
     proofImages: [
-      { src: "/case-studies/talentz-kratika.png", alt: "Kratika, client at TalentZ" },
+      { src: "/case-studies/talentz-kratika.png", alt: "Kratika, TalentZ client" },
     ],
     datePublished: "2026-06-27",
+    dateModified: "2026-11-30",
   },
   {
     slug: "reliance-animation",

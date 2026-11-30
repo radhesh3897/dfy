@@ -44,6 +44,8 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
     notFound();
   }
 
+  const heroEyebrow = study.heroEyebrow ?? study.sector;
+  const metrics = study.detailMetrics ?? study.metrics;
   const relatedCopy = study.sectionCopy?.related;
   const closingCopy = study.sectionCopy?.closing;
   const related = relatedCopy?.cards ?? caseStudies.filter((item) => item.slug !== study.slug).slice(0, 3);
@@ -79,7 +81,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
         <div className="container-wide grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center">
           <div>
             <div className="flex flex-wrap items-center gap-3">
-              <p className="eyebrow text-[#164E50]">{study.heroEyebrow ?? study.sector}</p>
+              {heroEyebrow && <p className="eyebrow text-[#164E50]">{heroEyebrow}</p>}
               {study.heroSubtitle && <p className="text-xs font-medium text-[#465163]">{study.heroSubtitle}</p>}
               {study.badge ? (
                 <span className="rounded-full bg-[#164E50] px-3 py-1 text-xs font-semibold text-white">
@@ -92,10 +94,14 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-[#465163]">{study.heroSummary ?? study.summary}</p>
             <div className="mt-8 grid gap-3 sm:grid-cols-3">
-              {study.metrics.map((metric) => (
+              {metrics.map((metric) => (
                 <div key={metric.label} className="rounded-[12px] border border-[#CDEECD] bg-white p-4">
-                  <p className="text-2xl font-black tracking-[-0.03em] text-[#164E50]">{metric.value}</p>
-                  <p className="mt-1 text-sm leading-5 text-[#465163]">{metric.label}</p>
+                  {metric.value && (
+                    <p className="text-2xl font-black tracking-[-0.03em] text-[#164E50]">{metric.value}</p>
+                  )}
+                  <p className={metric.value ? "mt-1 text-sm leading-5 text-[#465163]" : "text-base font-semibold leading-6 text-[#164E50]"}>
+                    {metric.label}
+                  </p>
                 </div>
               ))}
             </div>
@@ -150,11 +156,15 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             {study.result}
           </h2>
           <div className="mt-10 grid gap-4 sm:grid-cols-3">
-            {study.metrics.map((metric) => (
+            {metrics.map((metric) => (
               <div key={metric.label} className="rounded-[14px] border border-white/12 bg-white/[0.04] p-6">
-                <p className="text-[clamp(2rem,5vw,3rem)] font-black leading-none tracking-[-0.04em] text-[#88DE7B]">{metric.value}</p>
+                {metric.value && (
+                  <p className="text-[clamp(2rem,5vw,3rem)] font-black leading-none tracking-[-0.04em] text-[#88DE7B]">{metric.value}</p>
+                )}
                 {metric.showResultLabel !== false && (
-                  <p className="mt-3 text-base leading-6 text-white/75">{metric.label}</p>
+                  <p className={metric.value ? "mt-3 text-base leading-6 text-white/75" : "text-lg font-semibold leading-7 text-[#88DE7B]"}>
+                    {metric.resultLabel ?? metric.label}
+                  </p>
                 )}
               </div>
             ))}
