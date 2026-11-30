@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArticleByline, type ArticleBylineDisplay } from "@/components/ArticleByline";
 import { ButtonLink } from "@/components/ButtonLink";
 import { JsonLd } from "@/components/JsonLd";
-import { blogPosts, relatedArticleSlugs } from "@/data/blogPosts";
+import { blogPosts, relatedArticleSlugs, type BlogPost } from "@/data/blogPosts";
 import { breadcrumbSchema, faqSchema, webPageSchema, type Faq } from "@/lib/schema";
 import { absoluteUrl } from "@/lib/site";
 
@@ -20,12 +20,18 @@ type BlogArticleProps = {
   contents: BlogContentsItem[];
   faqs: Faq[];
   children: ReactNode;
+  relatedArticles?: Pick<BlogPost, "href" | "title" | "description">[];
   labels?: {
     byline?: ArticleBylineDisplay;
     quickAnswer?: string;
     contents?: string;
     contentsNumberSuffix?: string;
     exploreGuide?: string | null;
+    relatedHeading?: string;
+    ctaEyebrow?: string | null;
+    previousArticleLabel?: string;
+    previousArticleTitle?: string;
+    nextArticleTitle?: string;
   };
   guideDownloadHref?: string;
   ctaTitle?: string | null;
@@ -43,7 +49,7 @@ export function BlogSection({ id, title, children }: { id: string; title: string
 }
 
 export function BlogArticle({
-  path, title, description, category, published, updated, summary, contents, faqs, children, labels, guideDownloadHref,
+  path, title, description, category, published, updated, summary, contents, faqs, children, relatedArticles, labels, guideDownloadHref,
   ctaTitle = "Ready to connect your advertising to better leads?",
   ctaText = "Book a call with DFY to review your ads, landing pages, CRM stages, and follow-up. Bring your current reports so we can discuss what needs attention first.",
   ctaLabel = "Book a Call",
@@ -54,7 +60,7 @@ export function BlogArticle({
   const categoryMatches = blogPosts.filter(post => post.href !== path && post.category === (blogPosts[currentIndex]?.category ?? category));
   const curated = (relatedArticleSlugs[path.split("/").pop() ?? ""] ?? [])
     .flatMap(slug => blogPosts.filter(post => post.href === `/resources/blog/${slug}`));
-  const related = [...new Map([...curated, ...categoryMatches, ...blogPosts]
+  const related = relatedArticles ?? [...new Map([...curated, ...categoryMatches, ...blogPosts]
     .filter(post => post.href !== path)
     .map(post => [post.href, post])).values()].slice(0, 3);
   const articleSchema = {
@@ -65,6 +71,7 @@ export function BlogArticle({
     datePublished: published, dateModified: updated, inLanguage: "en",
   };
   const guideHref = guideDownloadHref ?? (contents[0] ? `#${contents[0].id}` : undefined);
+  const nextTitle = labels?.nextArticleTitle ?? next?.title;
 
   return (
     <>
@@ -81,7 +88,7 @@ export function BlogArticle({
             <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-sm text-[#5f6877]">
               <Link href="/resources/blog" className="transition hover:text-[#164E50]">DFY Journal</Link><span aria-hidden="true">/</span><span>{category}</span>
             </nav>
-            {next && <Link href={next.href} aria-label={`Next article: ${next.title}`} className="inline-flex min-h-10 items-center gap-2 text-sm font-medium text-[#164E50]">Next article <span aria-hidden="true">→</span></Link>}
+            {next && <Link href={next.href} aria-label={`Next article: ${nextTitle}`} className="inline-flex min-h-10 items-center gap-2 text-sm font-medium text-[#164E50]">Next article <span aria-hidden="true">→</span></Link>}
           </div>
           <p className="mt-10 text-xs font-medium uppercase tracking-[0.16em] text-[#164E50] sm:mt-12">{category} · DFY Journal</p>
           <h1 id="article-title" className="mt-4 max-w-[1000px] text-[clamp(2.35rem,5.3vw,4.25rem)] font-medium leading-[1.06] tracking-[-0.045em] text-[#111827]">{title}</h1>
@@ -105,22 +112,34 @@ export function BlogArticle({
           <div className="min-w-0">
             {children}
             <section aria-labelledby="related-heading" className="pt-9 sm:pt-12">
-              <h2 id="related-heading" className="text-2xl font-medium tracking-[-0.03em] text-[#111827]">Continue reading</h2>
+              <h2 id="related-heading" className="text-2xl font-medium tracking-[-0.03em] text-[#111827]">{labels?.relatedHeading ?? "Continue reading"}</h2>
               <div className="mt-5 grid gap-3">{related.map(post => <Link key={post.href} href={post.href} className="rounded-xl border border-[#dfe6df] p-5 transition hover:border-[#164E50] hover:bg-[#fbfbf8]"><h3 className="flex items-start justify-between gap-4 text-lg font-medium leading-7 text-[#164E50]">{post.title}<span aria-hidden="true">↗</span></h3><p className="mt-2 text-sm leading-6 text-[#5f6877]">{post.description}</p></Link>)}</div>
             </section>
           </div>
         </div>
         {ctaTitle !== null && (
           <section aria-labelledby="review-heading" className="mx-auto mt-14 max-w-[1040px] rounded-[18px] bg-[#164E50] p-7 text-white sm:mt-16 sm:p-10">
-            <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#88DE7B]">Talk to Done For You</p>
+            {labels?.ctaEyebrow !== null && (
+              <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#88DE7B]">{labels?.ctaEyebrow ?? "Talk to Done For You"}</p>
+            )}
             <h2 id="review-heading" className="mt-4 max-w-[680px] text-3xl font-medium leading-[1.12] tracking-[-0.035em] sm:text-4xl">{ctaTitle}</h2>
             <p className="mt-4 max-w-[680px] text-base leading-7 text-white/80 sm:text-lg sm:leading-8">{ctaText}</p>
             <ButtonLink href="/#free-audit-form" variant="light" className="mt-7 gap-2">{ctaLabel}<span aria-hidden="true">↗</span></ButtonLink>
           </section>
         )}
         <nav aria-label="Article navigation" className="mx-auto mt-8 grid max-w-[1040px] gap-4 border-t border-[#dfe6df] pt-6 sm:grid-cols-2">
-          {previous ? <Link href={previous.href} className="rounded-lg border border-[#dfe6df] p-5 text-[#164E50]"><span className="block text-xs uppercase tracking-widest text-[#5f6877]">← Previous article</span><span className="mt-2 block text-base leading-7">{previous.title}</span></Link> : <Link href="/resources/blog" className="rounded-lg border border-[#dfe6df] p-5 text-[#164E50]">Browse all articles</Link>}
-          {next ? <Link href={next.href} className="rounded-lg border border-[#dfe6df] p-5 text-[#164E50]"><span className="block text-xs uppercase tracking-widest text-[#5f6877]">Next article →</span><span className="mt-2 block text-base leading-7">{next.title}</span></Link> : <Link href="/resources/blog" className="rounded-lg border border-[#dfe6df] p-5 text-[#164E50]">Back to all articles</Link>}
+          {previous ? (
+            <Link href={previous.href} className="rounded-lg border border-[#dfe6df] p-5 text-[#164E50]">
+              <span className="block text-xs uppercase tracking-widest text-[#5f6877]">{labels?.previousArticleLabel ?? "← Previous article"}</span>
+              <span className="mt-2 block text-base leading-7">{labels?.previousArticleTitle ?? previous.title}</span>
+            </Link>
+          ) : <Link href="/resources/blog" className="rounded-lg border border-[#dfe6df] p-5 text-[#164E50]">Browse all articles</Link>}
+          {next ? (
+            <Link href={next.href} className="rounded-lg border border-[#dfe6df] p-5 text-[#164E50]">
+              <span className="block text-xs uppercase tracking-widest text-[#5f6877]">Next article →</span>
+              <span className="mt-2 block text-base leading-7">{nextTitle}</span>
+            </Link>
+          ) : <Link href="/resources/blog" className="rounded-lg border border-[#dfe6df] p-5 text-[#164E50]">Back to all articles</Link>}
         </nav>
       </article>
     </>
