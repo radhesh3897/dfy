@@ -959,10 +959,10 @@ function FunnelNode({ title, text, icon, tint }: { title: string; text: string; 
 function CreativeTile({ card, compact = false }: { card: CreativeCard; compact?: boolean }) {
   const copy = compact && card.featured ? card.featured : card;
   return (
-    <article className={`group relative grid aspect-square overflow-hidden rounded-[14px] border border-[#dfe6df] bg-white shadow-[0_18px_55px_rgba(22,78,80,0.08)] ${compact ? "min-h-[210px]" : ""}`}>
+    <article className={`group relative grid grid-cols-1 overflow-hidden rounded-[14px] border border-[#dfe6df] bg-white shadow-[0_18px_55px_rgba(22,78,80,0.08)] before:aspect-square before:w-full before:[grid-area:1/1] ${compact ? "min-h-[210px]" : ""}`}>
       <Image src={card.image} alt={copy.imageAlt ?? ""} fill sizes="(max-width: 768px) 50vw, 25vw" className="object-cover opacity-72 transition duration-500 group-hover:scale-[1.02]" />
       <div className="absolute inset-0 bg-gradient-to-br from-[#164E50]/92 via-[#164E50]/70 to-transparent" />
-      <div className="relative flex flex-col justify-between gap-5 p-5 text-white">
+      <div className="relative flex min-w-0 flex-col justify-between gap-5 p-5 text-white [grid-area:1/1]">
         <div>
           <h3 className="max-w-[230px] text-[clamp(1.35rem,3vw,2rem)] font-medium leading-[1.08] tracking-[-0.04em]">{copy.title}</h3>
           <span className="mt-5 block h-1 w-10 rounded-full bg-[#88DE7B]" />
