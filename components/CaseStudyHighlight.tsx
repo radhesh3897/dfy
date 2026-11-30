@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { getCaseStudy, type CaseStudyMetric } from "@/data/caseStudies";
+import { getCaseStudy } from "@/data/caseStudies";
 
 type CaseStudyHighlightProps = {
   slug: string;
@@ -8,7 +8,7 @@ type CaseStudyHighlightProps = {
     eyebrow: string;
     title: string | null;
     summary: string;
-    metrics: CaseStudyMetric[];
+    metrics: { value?: string; label: string }[];
     linkLabel: string;
     imageAlt: string;
   };
@@ -43,8 +43,12 @@ export function CaseStudyHighlight({ slug, copy }: CaseStudyHighlightProps) {
             <div className="mt-6 grid grid-cols-3 gap-3">
               {(copy?.metrics ?? study.metrics).map((metric) => (
                 <div key={metric.label}>
-                  <p className="text-xl font-black tracking-[-0.03em] text-[#164E50] sm:text-2xl">{metric.value}</p>
-                  <p className="mt-1 text-xs leading-4 text-[#465163]">{metric.label}</p>
+                  {metric.value && (
+                    <p className="text-xl font-black tracking-[-0.03em] text-[#164E50] sm:text-2xl">{metric.value}</p>
+                  )}
+                  <p className={metric.value ? "mt-1 text-xs leading-4 text-[#465163]" : "text-sm font-semibold leading-5 text-[#164E50]"}>
+                    {metric.label}
+                  </p>
                 </div>
               ))}
             </div>

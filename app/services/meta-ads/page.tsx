@@ -23,43 +23,43 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const proofSlots = [
-  "Service business slot",
-  "Clinic funnel slot",
-  "EdTech funnel slot",
-  "Local services slot",
-  "B2B services slot",
-  "Training funnel slot",
+  "Service niche",
+  "Clinic funnel",
+  "EdTech funnel",
+  "Local service",
+  "B2B service",
+  "Training funnel",
 ];
 
 const problemCards = [
   {
-    title: "Low lead quality",
-    text: "Broad or lazy targeting attracts people who fill forms but never become serious conversations.",
+    title: "Poor quality leads",
+    text: "Too broad or indifferent targeting results in people signing up to forms, but they rarely then enter proper dialogue.",
     icon: "filter",
   },
   {
-    title: "Poor targeting",
-    text: "Campaigns reach the wrong audience because the ad system is not learning from actual sales outcomes.",
+    title: "Incorrect targeting",
+    text: "Ads do not reach the correct audience as the advertising platform fails to learn from actual sales.",
     icon: "target",
   },
   {
-    title: "Creative-message mismatch",
-    text: "The ad looks polished, but the message does not speak to the buyer you really want.",
+    title: "Misalignment between creative and target audience",
+    text: "Although visually appealing, the advertising lacks relevance to your optimum client.",
     icon: "message",
   },
   {
-    title: "No CRM feedback loop",
-    text: "Without tracked outcomes, Meta optimizes for form fills instead of qualified sales opportunities.",
+    title: "No CRM integration",
+    text: "As there is no tracking, Meta Ads seeks to maximise form sign ups, and does not optimise for good quality sales leads.",
     icon: "database",
   },
   {
-    title: "Landing page leakage",
-    text: "Slow pages, weak offers, unclear proof, or friction can kill conversions quietly.",
+    title: "Poor landing page",
+    text: "Slow loading, inadequate selling proposition, poor evidence and / or poor user experience can all silently affect your conversion rate.",
     icon: "window",
   },
   {
-    title: "Unclear CAC visibility",
-    text: "If you cannot see your real cost per customer, scaling spend becomes guesswork.",
+    title: "Unclear CAC",
+    text: "Without accurate knowledge of your cost per customer, it is difficult to effectively scale your investment.",
     icon: "bars",
   },
 ];
@@ -68,25 +68,25 @@ const methodSteps = [
   {
     number: "01",
     title: "Discover & Strategy",
-    text: "We align on your offer, audience, positioning, funnel math, and sales qualification signals.",
+    text: "We determine your selling proposition, audience and positioning and analyse your funnel and sales qualification processes.",
     icon: "target",
   },
   {
     number: "02",
-    title: "Build & Launch",
-    text: "We build campaigns, landing pages, creative tests, tracking, and the right lead capture flow.",
+    title: "Build & Deploy",
+    text: "We then design and deploy advertising, landing pages, test creative and set up the ideal lead generation process.",
     icon: "pen",
   },
   {
     number: "03",
-    title: "Track & Learn",
-    text: "We connect campaign performance to CRM stages, lead quality notes, and sales feedback.",
+    title: "Track & Integrate",
+    text: "We integrate data on campaign effectiveness, CRM progression and sales information.",
     icon: "database",
   },
   {
     number: "04",
     title: "Optimize & Scale",
-    text: "We double down on stronger signals and reduce waste before increasing spend.",
+    text: "We intensify our focus on good quality information and minimise inefficiencies in order to then effectively scale investment.",
     icon: "growth",
   },
 ];
@@ -94,22 +94,22 @@ const methodSteps = [
 const methodPillars = [
   {
     title: "Strategy & Positioning",
-    text: "Define the ICP, sharpen the offer, and build a Meta Ads plan around qualified demand.",
+    text: "Establish your ICP, refine your selling proposition and devise a Meta Ads strategy around good quality lead intent.",
     icon: "target",
   },
   {
-    title: "Creative That Converts",
-    text: "Create hooks, angles, and proof-led messaging that attracts the right buyer, not just attention.",
+    title: "Effective Creative",
+    text: "Design relevant, engaging and evidential advertising to appeal to your optimum client.",
     icon: "video",
   },
   {
-    title: "Tracking & CRM Feedback",
-    text: "Connect lead source, CRM stages, and sales notes so campaign decisions are based on real data.",
+    title: "Tracking & CRM Integration",
+    text: "Integrate information regarding where leads originate, CRM progression and sales data to ensure decisions are data informed.",
     icon: "database",
   },
   {
-    title: "Optimize & Scale Profitably",
-    text: "Cut waste, improve conversion quality, and scale only what is backed by stronger signals.",
+    title: "Optimise and Scale Profitably",
+    text: "Minimise inefficiency, enhance the quality of conversions and scale investment in those areas shown to be effective.",
     icon: "growth",
   },
 ];
@@ -117,32 +117,32 @@ const methodPillars = [
 const adFormats = [
   {
     title: "Image Ads",
-    text: "High-impact static ads for clear offers, sharp hooks, and direct response testing.",
+    text: "Static image advertising which is highly visual and allows for strong selling propositions. It also enables effective testing of messages.",
     icon: "image",
   },
   {
     title: "Video Ads",
-    text: "Short-form video concepts that explain the problem, offer, and reason to act.",
+    text: "Brief videos demonstrating a problem, solution and call to action.",
     icon: "play",
   },
   {
     title: "Lead Ads",
-    text: "Native form campaigns with better questions, filters, and follow-up routing.",
+    text: "Enhanced lead generation advertising including improved form, filtering and onward referral functionality.",
     icon: "form",
   },
   {
     title: "Carousel Ads",
-    text: "Multi-card stories for services, pain points, proof, and offer education.",
+    text: "Multi-slide advertising which educates on service provision, issues, evidence and solutions.",
     icon: "grid",
   },
   {
     title: "Collection Ads",
-    text: "Structured campaign formats for service packages, programs, and lead magnets.",
+    text: "Advertising structures to promote bundles, programmes and lead magnets.",
     icon: "bag",
   },
   {
     title: "Retargeting Ads",
-    text: "Warm-audience ads that rebuild intent, answer objections, and move prospects closer.",
+    text: "Advertising for a warm audience to re-ignite intent, respond to concerns and further move leads towards purchase.",
     icon: "refresh",
   },
 ];
@@ -150,137 +150,187 @@ const adFormats = [
 const funnelColumns = [
   {
     number: "1",
-    title: "Prospecting Engine",
-    text: "Find and reach cold audiences with targeted campaigns that spark interest and capture higher-quality new leads.",
+    title: "Prospect",
+    text: "Cold audience targeting and advertising is used to stimulate interest and generate good quality leads.",
     color: "teal",
     nodes: [
-      ["Cold Audience", "Identify ideal prospects at scale.", "users"],
-      ["Prospecting Campaigns", "Run focused ads that get attention.", "megaphone"],
-      ["New Leads", "Capture and qualify leads into your pipeline.", "user"],
+      ["Cold Audience", "Large scale identification of optimum clients.", "users"],
+      ["Prospect Advertising", "Deliver focussed advertising to stimulate interest.", "megaphone"],
+      ["New Leads", "Generate and qualify leads for your lead pipeline.", "user"],
     ],
   },
   {
     number: "2",
     title: "Retarget & Nurture",
-    text: "Re-engage interested visitors with relevant messaging that builds trust and moves them closer to buying.",
+    text: "Provide suitable information to interested website visitors so as to further engender trust and advance clients’ purchasing journeys.",
     color: "green",
     nodes: [
-      ["Website Visitors", "Capture attention from engaged visitors.", "screen"],
-      ["Retargeting Campaigns", "Show the right message to the right people.", "target"],
-      ["Warm Leads", "Nurture interest and increase intent.", "users"],
+      ["Website Visitors", "Engage with interested people visiting your website.", "screen"],
+      ["Retargeting Advertising", "Deliver pertinent advertising to the correct audience.", "target"],
+      ["Warm Leads", "Further stimulate interest and raise intent.", "users"],
     ],
   },
   {
     number: "3",
-    title: "Scale What Works",
-    text: "Double down on proven winners, scale spend efficiently, and turn results into predictable booked revenue.",
+    title: "Scale",
+    text: "Investment is scaled effectively and decisions are made on what to scale based on successful elements. Booked revenue is then more predictably generated.",
     color: "teal",
     nodes: [
-      ["Winning Ad Sets", "Identify creatives and audiences that convert.", "growth"],
-      ["Budget Scaling", "Increase spend strategically to maximize performance.", "database"],
-      ["Booked Revenue", "Turn scalable results into clearer growth.", "money"],
+      ["Successful Ad Sets", "Identify successful advertising and audience segments.", "growth"],
+      ["Investment Scaling", "Effectively scale investment according to successful areas.", "database"],
+      ["Booked Revenue", "Convert scalable success into more predictable revenue generation.", "money"],
     ],
   },
 ];
 
-const creativeCards = [
+type CreativeCopy = {
+  title: string;
+  label: string;
+  bullets: string[];
+  imageAlt?: string;
+};
+
+type CreativeCard = CreativeCopy & {
+  id: string;
+  image: string;
+  featured?: CreativeCopy;
+};
+
+const creativeCards: CreativeCard[] = [
   {
     id: "roofing",
     title: "Stronger roof. Safer home.",
-    label: "Inspection offer",
-    bullets: ["Clear problem", "Local proof", "Simple CTA"],
+    label: "Inspection service",
+    bullets: ["Issue", "Evidence of local relevance", "Easy call to action"],
+    imageAlt: "Stronger roof. Safer home.",
+    featured: {
+      title: "Stronger roof. Safer home.",
+      label: "Inspection",
+      bullets: ["Problem", "Local evidence", "Simple call to action"],
+      imageAlt: "Stronger roof. Safer home.",
+    },
     image: "/creative/in-house-creative-01.png",
   },
   {
     id: "comfort",
-    title: "Comfort you can count on.",
-    label: "HVAC angle",
-    bullets: ["Fast service", "Upfront pricing", "Qualified intent"],
+    title: "Comfort which you can rely on.",
+    label: "HVAC",
+    bullets: ["Quick service", "Transparent costing", "Good quality lead intent"],
+    featured: {
+      title: "Reliable comfort.",
+      label: "HVAC",
+      bullets: ["Quick service", "Transparent costs", "Good quality lead intent"],
+      imageAlt: "Reliable comfort.",
+    },
     image: "/creative/in-house-creative-02.png",
   },
   {
     id: "plumbing",
-    title: "Plumbing problems? We fix fast.",
-    label: "Urgency angle",
-    bullets: ["Emergency need", "Trust markers", "Call CTA"],
+    title: "Do you need plumbing repairs? We can carry these out quickly.",
+    label: "Urgency",
+    bullets: ["Urgency", "Evidence of trust", "Call to action"],
+    imageAlt: "Do you need plumbing repairs? We can carry these out quickly.",
+    featured: {
+      title: "Need plumbing repairs? We can do it quickly.",
+      label: "Urgency",
+      bullets: ["Urgent requirement", "Evidence of trust", "Call to action"],
+      imageAlt: "Need plumbing repairs? We can do it quickly.",
+    },
     image: "/creative/in-house-creative-03.png",
   },
   {
     id: "clinic",
-    title: "Safe care. Clear next step.",
+    title: "Secure care. Clear next steps.",
     label: "Clinic lead ad",
-    bullets: ["Buyer pain", "Lead filter", "Follow-up"],
+    bullets: ["Client issue", "Lead filtering", "Referral"],
+    imageAlt: "Secure care. Clear next steps.",
     image: "/creative/in-house-creative-04.png",
   },
   {
     id: "cleaning",
-    title: "A cleaner space, a better day.",
-    label: "Service proof",
-    bullets: ["Vetted team", "Easy booking", "Trust signal"],
+    title: "Cleaner surroundings. Improved day.",
+    label: "Service evidence",
+    bullets: ["Qualified staff", "Easy appointment arrangement", "Trust evidence"],
+    imageAlt: "Cleaner surroundings. Improved day.",
     image: "/creative/in-house-creative-05.png",
   },
   {
     id: "solar",
-    title: "Lower bills. Cleaner future.",
-    label: "Offer test",
-    bullets: ["Savings hook", "Home value", "Estimate CTA"],
+    title: "Cost savings. A cleaner environment for the future.",
+    label: "Offer testing",
+    bullets: ["Cost saving", "Property value", "Estimate"],
+    imageAlt: "Cost savings. A cleaner environment for the future.",
     image: "/creative/in-house-creative-06.png",
   },
   {
     id: "build",
-    title: "Built right. Built to last.",
-    label: "Project funnel",
-    bullets: ["Service scope", "Intent check", "Quote CTA"],
+    title: "Correctly and durably constructed.",
+    label: "Funnel",
+    bullets: ["Service range", "Intent verification", "Quote call to action"],
     image: "/creative/in-house-creative-07.png",
   },
   {
     id: "commercial",
-    title: "Protect your business investment.",
+    title: "Ensure your business investment is looked after.",
     label: "B2B service",
-    bullets: ["Commercial fit", "Maintenance", "Fast response"],
+    bullets: ["Commercial suitability", "Maintenance", "Quick turnaround"],
     image: "/creative/in-house-creative-01.png",
   },
 ];
 
 const logoRows = [
-  ["HVAC slot", "Roofing slot", "Clinic slot", "Coaching slot", "EdTech slot", "Legal slot", "Solar slot", "Gym slot"],
-  ["Plumbing slot", "Dental slot", "Finance slot", "Travel slot", "Training slot", "B2B service slot", "SaaS slot", "Local slot"],
-  ["Healthcare slot", "Consulting slot", "Real estate slot", "Insurance slot", "Education slot", "Repair slot", "Wellness slot", "Events slot"],
-  ["Accounting slot", "Construction slot", "Painting slot", "Automotive slot", "Remodeling slot", "Agency slot", "Mortgage slot", "Storage slot"],
+  ["HVAC", "Roofing", "Clinic", "Coaching", "EdTech", "Legal", "Solar", "Gym"],
+  ["Plumbing", "Dental", "Finance", "Travel", "Training", "B2B service", "SaaS", "Local"],
+  ["Healthcare", "Consultancy", "Real estate", "Insurance", "Education", "Repairs", "Wellness", "Events"],
+  ["Accountancy", "Building", "Painting", "Automotive", "Renovation", "Agency", "Mortgage", "Storage"],
 ];
+
+const talentzHighlight = {
+  eyebrow: "Evidence – genuine client outcome",
+  title: "TalentZ – boost in good quality leads to 63% (from 23%) and expansion to new international markets.",
+  summary:
+    "TalentZ aimed to expand their service to new international markets such as Canada. Previously, only 23% of leads were good quality. We developed and refined good quality lead criteria and implemented a real time system for monitoring new international sign ups. We generated a 4.8x ROI by converting an investment of ₹1.34L into revenue of ₹6.45L.",
+  metrics: [
+    { value: "23% → 63%", label: "Good quality leads" },
+    { value: "4.8x", label: "ROI" },
+    { label: "Revenue of ₹6.45L for an investment of ₹1.34L" },
+  ],
+  linkLabel: "Read the TalentZ case study",
+  imageAlt: "TalentZ deployed a WhatsApp system to track new international sign ups in real time",
+};
 
 const resultCards = [
   {
     title: "Meta Ads lead quality project",
-    text: "Verified project story will be added after audit or project review. No fake metrics are being used.",
+    text: "Following audit / project review a verified project story will be added here. No fake data is being utilised.",
     tag: "Lead quality",
   },
   {
     title: "Landing page conversion project",
-    text: "Breakdown placeholder for offer, page structure, form questions, and follow-up improvements.",
-    tag: "CRO",
+    text: "Place holder for analysis of offering, landing page layout, form and referral processes to identify how to best improve conversion.",
+    tag: "Conversion Rate Optimisation (CRO)",
   },
   {
-    title: "CRM feedback loop project",
-    text: "Project placeholder for connecting ad spend to lead quality, sales stages, and customer outcomes.",
+    title: "CRM integration project",
+    text: "Place holder for integration of advertising investment with lead quality, sales progression and client results.",
     tag: "Tracking",
   },
 ];
 
 const whyItems = [
   {
-    title: "Built for service businesses",
-    text: "Your Meta Ads system is shaped around real sales conversations, high-value jobs, and practical follow-up.",
+    title: "Tailored to service companies",
+    text: "Your Meta Ads system is developed around actual client dialogue, valuable work and effective referral procedures.",
     icon: "check",
   },
   {
-    title: "CRM-driven optimization",
-    text: "We help connect ads, lead sources, nurture, and sales feedback in one improvement loop.",
+    title: "CRM integration",
+    text: "We assist with the integration of advertising, lead origin, nurturing and sales information in an optimising cycle.",
     icon: "check",
   },
   {
-    title: "Full-service partnership",
-    text: "Strategy, creative, ads, landing pages, tracking, and reporting are managed as one system.",
+    title: "Total package ‘partner in practice’",
+    text: "Our services include strategy definition, creative development, advertising, landing page production, tracking and reporting and are all integrated together.",
     icon: "check",
   },
 ];
@@ -365,7 +415,7 @@ export default function MetaAdsPage() {
       />
       <JsonLd data={metaAdsFaqPageSchema} />
       <HeroSection />
-      <CaseStudyHighlight slug="talentz" />
+      <CaseStudyHighlight slug="talentz" copy={talentzHighlight} />
       <ProblemSection />
       <MethodSection />
       <AdFormatsSection />
@@ -386,13 +436,13 @@ function HeroSection() {
           <div>
             <p className="inline-flex items-center gap-2 rounded-md border border-[#CDEECD] bg-[#EEF8EE] px-4 py-2 text-sm font-medium text-[#164E50]">
               <MiniIcon icon="growth" />
-              Meta Ads for service businesses
+              Meta Ads
             </p>
             <h1 className="mt-7 max-w-[690px] text-[clamp(2.65rem,7vw,5.25rem)] font-medium leading-[0.98] tracking-[-0.06em]">
-              Turn Meta Ads into qualified leads, not just cheap form fills.
+              Develop a system which generates good quality leads from your Meta Ads.
             </h1>
             <p className="mt-7 max-w-[650px] text-lg leading-8 tracking-[-0.01em] text-[#465163] sm:text-xl sm:leading-9">
-              We build paid acquisition systems for service businesses that use CRM feedback and lead quality signals to attract, qualify, and convert the right leads consistently.
+              Our Meta Ads service development process uses data from a service company’s CRM and lead quality information to continually attract, qualify and convert optimal leads.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <ButtonLink href="/#free-audit-form" className="min-h-[58px] rounded-md px-7 text-base sm:text-lg">
@@ -424,18 +474,15 @@ function HeroSection() {
         <article className="mt-8 rounded-[18px] border border-[#CDEECD] bg-white p-5 shadow-[0_22px_70px_rgba(22,78,80,0.08)] lg:p-8">
           <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
             <div>
-              <p className="inline-flex rounded-md bg-[#EEF8EE] px-4 py-2 text-sm font-medium uppercase tracking-[0.1em] text-[#164E50]">
-                Featured project placeholder
-              </p>
-              <h2 className="mt-6 max-w-[620px] text-[clamp(1.9rem,5vw,3.3rem)] font-medium leading-[1.04] tracking-[-0.055em]">
-                Verified Meta Ads project story will be added after audit/project review.
+              <h2 className="inline-flex rounded-md bg-[#EEF8EE] px-4 py-2 text-sm font-medium uppercase tracking-[0.1em] text-[#164E50]">
+                Featured Project
               </h2>
               <p className="mt-5 max-w-[600px] text-lg leading-8 text-[#465163]">
-                This card is reserved for a real, approved breakdown. No fake logos, fake client names, or fake before/after values are being used.
+                Following audit / project review a verified Meta Ads project story will be added here. This card is for a verified service breakdown. No fictitious logos, client names and / or before and after figures are being utilised.
               </p>
               <div className="mt-8 grid gap-4 sm:grid-cols-2">
-                <PlaceholderMetric label="More qualified leads" />
-                <PlaceholderMetric label="Lower cost per customer" />
+                <PlaceholderMetric label="Better quality leads" />
+                <PlaceholderMetric label="Reduced cost per customer" />
               </div>
             </div>
             <div className="grid gap-4 sm:grid-cols-3">
@@ -459,8 +506,8 @@ function CampaignPerformanceCard() {
             <MiniIcon icon="meta" />
           </span>
           <div>
-            <p className="text-lg font-medium">Campaign performance</p>
-            <p className="mt-1 text-sm text-[#667085]">Placeholder view</p>
+            <p className="text-lg font-medium">Campaigns</p>
+            <Link href="#meta-method" className="mt-1 inline-block text-sm text-[#164E50] underline">View Services</Link>
           </div>
         </div>
         <span className="inline-flex items-center gap-2 text-sm font-medium text-[#164E50]">
@@ -502,19 +549,19 @@ function AdPreviewCard() {
       <div className="flex items-center gap-3">
         <span className="grid size-11 place-items-center rounded-full bg-[#164E50] text-sm font-medium text-white">DFY</span>
         <div>
-          <p className="text-base font-medium">DFY service campaign</p>
-          <p className="text-sm text-[#667085]">Ad preview placeholder</p>
+          <p className="text-base font-medium">Service campaign</p>
+          <p className="text-sm text-[#667085]">Preview</p>
         </div>
       </div>
       <p className="mt-5 text-lg font-medium leading-7 tracking-[-0.02em]">
-        Stop chasing low-quality leads. Build a system that learns from real buyers.
+        Avoid poor quality leads and develop a smart learning system.
       </p>
       <div className="mt-5 aspect-[4/3] overflow-hidden rounded-[12px] bg-[#EEF8EE]">
         <CreativePattern />
       </div>
-      <div className="mt-4 flex items-center justify-between gap-3 rounded-md bg-[#fbfbf8] p-3">
-        <p className="text-sm text-[#465163]">Lead quality first</p>
-        <span className="rounded-md bg-[#164E50] px-3 py-2 text-sm font-medium text-white">Learn more</span>
+      <div className="mt-4 rounded-md bg-[#fbfbf8] p-3">
+        <p className="text-sm font-medium text-[#164E50]">Lead quality</p>
+        <p className="mt-2 text-sm text-[#465163]">Develop and utilise knowledge about who constitutes good quality leads.</p>
       </div>
     </article>
   );
@@ -525,13 +572,12 @@ function ProblemSection() {
     <section className="bg-[#08111F] py-16 text-white sm:py-20 lg:py-24">
       <div className="container-wide">
         <header className="mx-auto max-w-[950px] text-center">
-          <p className="text-sm font-medium uppercase tracking-[0.2em] text-[#88DE7B]">The problem</p>
           <span className="mx-auto mt-5 block h-1 w-16 rounded-full bg-[#88DE7B]" />
           <h2 className="mt-7 text-[clamp(2.3rem,6.5vw,4.6rem)] font-medium leading-[1.02] tracking-[-0.055em]">
-            Why most Meta Ads campaigns for service businesses <span className="text-[#88DE7B]">underperform.</span>
+            Issues with Meta Ads <span className="text-[#88DE7B]">for service companies</span>
           </h2>
           <p className="mt-6 text-lg leading-8 text-white/72 sm:text-xl">
-            It is rarely the budget. It is the gaps most agencies overlook.
+            Whilst often not the issue of money, most agencies miss key areas.
           </p>
         </header>
         <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -555,7 +601,7 @@ function MethodSection() {
     <section id="meta-method" className="bg-white py-16 text-[#050505] sm:py-20 lg:py-24">
       <div className="container-wide grid gap-8 xl:grid-cols-[310px_1fr_310px]">
         <aside className="rounded-[16px] border border-[#dfe6df] bg-white p-6 shadow-[0_18px_55px_rgba(22,78,80,0.06)]">
-          <p className="text-center text-sm font-medium uppercase tracking-[0.16em] text-[#164E50]">The DFY Meta Ads System</p>
+          <p className="text-center text-sm font-medium uppercase tracking-[0.16em] text-[#164E50]">DFY Meta Ads System</p>
           <div className="mt-8 space-y-7">
             {methodSteps.map((step) => (
               <div key={step.number} className="grid grid-cols-[52px_1fr] gap-4">
@@ -573,14 +619,14 @@ function MethodSection() {
         </aside>
 
         <div className="xl:px-8">
-          <p className="text-sm font-medium uppercase tracking-[0.2em] text-[#164E50]">Proven. Repeatable. Results.</p>
+          <p className="text-sm font-medium uppercase tracking-[0.2em] text-[#164E50]">Proven and replicable to generate success.</p>
           <span className="mt-6 block h-1 w-16 rounded-full bg-[#164E50]" />
           <h2 className="mt-8 text-[clamp(2.4rem,6vw,4.5rem)] font-medium leading-[1] tracking-[-0.06em]">
-            The DFY Meta Ads Method.
+            DFY Meta Ads System
           </h2>
-          <p className="mt-5 text-xl leading-8 text-[#465163]">A repeatable system built for qualified pipeline.</p>
+          <p className="mt-5 text-xl leading-8 text-[#465163]">Designed to generate good quality leads.</p>
           <p className="mt-5 text-lg leading-8 text-[#465163]">
-            For service businesses running Meta Ads in India, typical CPL benchmarks by sector are: real estate ₹300-₹800, education ₹200-₹600, legal and consulting ₹500-₹1,500, and B2B SaaS ₹800-₹2,000. These ranges assume a properly structured campaign with qualified audience targeting and a dedicated landing page.
+            Typical CPL costs for service businesses in India are: Real Estate - ₹300-800, Education – ₹200-600, Legal & Consulting – ₹500-1,500 and B2B SaaS – ₹800-2,000. These figures are for well designed campaigns with good quality lead targeting and a specific landing page.
           </p>
 
           <div className="mt-10 divide-y divide-dashed divide-[#dce5dc]">
@@ -602,14 +648,14 @@ function MethodSection() {
           <span className="mx-auto grid size-20 place-items-center rounded-full border border-[#88DE7B] text-[#164E50]">
             <MiniIcon icon="growth" />
           </span>
-          <p className="mt-8 text-sm font-medium uppercase tracking-[0.16em] text-[#164E50]">Proof slot</p>
+          <p className="mt-8 text-sm font-medium uppercase tracking-[0.16em] text-[#164E50]">Evidence</p>
           <span className="mx-auto mt-6 block h-1 w-14 rounded-full bg-[#88DE7B]" />
           <div className="mt-10 space-y-9">
-            <PlaceholderMetric label="Qualified pipeline lift" centered />
-            <PlaceholderMetric label="Cost per customer visibility" centered />
+            <p className="text-lg font-medium text-[#164E50]">Good quality lead progression</p>
+            <p className="text-lg font-medium text-[#164E50]">Cost per customer clarity</p>
             <div className="border-t border-[#dfe6df] pt-8">
-              <p className="text-lg font-medium text-[#164E50]">Built for verified results</p>
-              <p className="mt-3 text-base leading-7 text-[#5f6877]">Approved metrics will be added only after project review.</p>
+              <p className="text-lg font-medium text-[#164E50]">Designed for evidenced success</p>
+              <p className="mt-3 text-base leading-7 text-[#5f6877]">Only verified data will be added following audit / project review.</p>
             </div>
           </div>
         </aside>
@@ -623,15 +669,11 @@ function AdFormatsSection() {
     <section className="bg-[#fbfbf8] py-16 text-[#050505] sm:py-20 lg:py-24">
       <div className="container-wide">
         <header className="mx-auto max-w-[920px] text-center">
-          <p className="mx-auto inline-flex items-center gap-2 rounded-full border border-[#CDEECD] bg-white px-4 py-2 text-sm font-medium uppercase tracking-[0.12em] text-[#164E50]">
-            <MiniIcon icon="meta" />
-            Ad formats
-          </p>
           <h2 className="mt-7 text-[clamp(2.25rem,6.5vw,4.4rem)] font-medium leading-[1.02] tracking-[-0.055em]">
-            Every Meta ad format that matters, managed under one system.
+            Advertising types
           </h2>
           <p className="mx-auto mt-5 max-w-[720px] text-lg leading-8 text-[#465163] sm:text-xl">
-            Launch, manage, and optimize the major Meta ad formats with one performance view.
+            All essential Meta advertising types are integrated within one system so that you can easily deploy, manage and optimise advertising.
           </p>
         </header>
         <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
@@ -661,7 +703,7 @@ function FunnelSection() {
       <div className="container-wide">
         <header className="mx-auto max-w-[950px] text-center">
           <h2 className="text-[clamp(2.35rem,6.5vw,4.55rem)] font-medium leading-[1.02] tracking-[-0.055em]">
-            Prospecting, retargeting, and scaling: the complete funnel.
+            Prospect, retarget and scale – the full funnel.
           </h2>
           <span className="mx-auto mt-8 block h-1 w-20 rounded-full bg-[#164E50]" />
         </header>
@@ -700,10 +742,10 @@ function CreativeShowcaseSection() {
     <section className="overflow-x-clip bg-[#EEF8EE] py-16 text-[#050505] sm:py-20 lg:py-24">
       <div className="container-wide text-center">
         <h2 className="mx-auto max-w-[850px] text-[clamp(2.25rem,6.5vw,4.1rem)] font-medium leading-[1.02] tracking-[-0.055em]">
-          Ads built for <span className="text-[#164E50]">real buyers</span>, not vanity metrics.
+          Advertising which targets real clients.
         </h2>
         <p className="mx-auto mt-5 max-w-[680px] text-lg leading-8 text-[#465163]">
-          Scroll-stopping creative and clear offers that bring in the right calls, not just clicks.
+          Compelling advertising with clear selling propositions to encourage suitable clients to book appointments.
         </p>
       </div>
       <div className="container-wide mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
@@ -733,13 +775,13 @@ function LogoCloudCtaSection() {
         </div>
         <div className="relative z-20 mx-auto mt-10 max-w-[470px] rounded-[18px] border border-white/12 bg-[#164E50] p-8 text-center text-white shadow-[0_26px_80px_rgba(22,78,80,0.22)] sm:p-10 lg:-mt-72">
           <h2 className="text-[clamp(2rem,6vw,3rem)] font-medium leading-[1.08] tracking-[-0.05em]">
-            Ready to make paid ads a predictable growth lever?
+            Are you ready to effectively use paid advertising for growth?
           </h2>
           <p className="mt-5 text-lg leading-8 text-white/72">
-            Book a call and get a clear plan to scale more profitably with Meta Ads.
+            Book a call to establish a clear pathway to more profitably scale your Meta Ads.
           </p>
           <ButtonLink href="/#free-audit-form" variant="light" className="mt-8 min-h-[58px] rounded-md px-8 text-base sm:text-lg">
-            Book a Call
+            Book a call
             <span className="ml-3" aria-hidden="true">-&gt;</span>
           </ButtonLink>
         </div>
@@ -754,13 +796,13 @@ function ResultsProofSection() {
       <div className="container-wide">
         <header className="mx-auto max-w-[850px] text-center">
           <p className="mx-auto w-fit rounded-full border border-[#164E50] px-5 py-2 text-sm font-medium uppercase tracking-[0.12em] text-[#164E50]">
-            Proof placeholders
+            Evidence
           </p>
           <h2 className="mt-7 text-[clamp(2.35rem,6.5vw,4.5rem)] font-medium leading-[1.02] tracking-[-0.055em]">
-            The proof is in the pipeline.
+            Evidence is in the lead pipeline.
           </h2>
           <p className="mx-auto mt-5 max-w-[760px] text-lg leading-8 text-[#465163] sm:text-xl">
-            Here is a real Meta Ads result. You can see more on our results page.
+            Below is an example of actual Meta Ads success. Further examples can be seen on our results page.
           </p>
         </header>
 
@@ -770,20 +812,20 @@ function ResultsProofSection() {
               <div>
                 <p className="text-sm font-medium uppercase tracking-[0.14em] text-[#164E50]">Meta Ads case study</p>
                 <h3 className="mt-6 text-[clamp(2rem,5vw,3.2rem)] font-medium leading-[1.08] tracking-[-0.055em]">
-                  TalentZ: qualified leads from 23% to 63% tapping overseas markets.
+                  TalentZ – increased good quality leads to 63% (from 23%) and expanded to new international markets.
                 </h3>
                 <p className="mt-5 text-lg leading-8 text-[#465163]">
-                  TalentZ wanted to reach overseas markets like Canada, but only 23% of leads were qualified. We targeted overseas intent, tightened qualification, and captured every new sign-up in real time, turning ₹1.34L of ad spend into ₹6.45L in revenue.
+                  TalentZ wished to extend their service to new international locations such as Canada. However, only 23% of their leads were good quality. We developed and refined good quality lead criteria and implemented a real time system to monitor new international sign ups. Our investment of ₹1.34L was therefore converted into revenue of ₹6.45L, giving us a 4.8x ROI.
                 </p>
                 <div className="mt-8 grid gap-4 sm:grid-cols-3">
                   {[
-                    ["23% → 63%", "Qualified leads"],
-                    ["4.8×", "ROI"],
-                    ["₹6.45L", "Revenue on ₹1.34L spend"],
+                    ["23% → 63%", "Good quality leads"],
+                    ["4.8x", "ROI"],
+                    [null, "Revenue of ₹6.45L for investment of ₹1.34L"],
                   ].map(([value, item]) => (
                     <div key={item} className="rounded-[12px] border border-[#CDEECD] bg-[#fbfdf9] p-4">
-                      <p className="text-3xl font-medium tracking-[-0.05em] text-[#164E50]">{value}</p>
-                      <p className="mt-2 text-sm leading-5 text-[#465163]">{item}</p>
+                      {value && <p className="text-3xl font-medium tracking-[-0.05em] text-[#164E50]">{value}</p>}
+                      <p className={value ? "mt-2 text-sm leading-5 text-[#465163]" : "text-base font-medium leading-6 text-[#164E50]"}>{item}</p>
                     </div>
                   ))}
                 </div>
@@ -828,12 +870,11 @@ function WhyChooseSection() {
     <section className="bg-white py-16 text-[#050505] sm:py-20 lg:py-24">
       <div className="container-wide">
         <header className="mx-auto max-w-[920px] text-center">
-          <p className="text-sm font-medium uppercase tracking-[0.18em] text-[#164E50]">Why service businesses choose Done For You</p>
           <h2 className="mt-6 text-[clamp(2.4rem,6.5vw,4.6rem)] font-medium leading-[1.02] tracking-[-0.055em]">
-            Why service businesses choose Done For You.
+            Why service companies engage DFY
           </h2>
           <p className="mx-auto mt-5 max-w-[720px] text-lg leading-8 text-[#465163] sm:text-xl">
-            We become your growth partner, handling strategy, ads, CRM, and optimization so you can focus on serving your clients.
+            We become your growth ‘partner in practice’. We support you by developing your strategy, advertising, CRM and optimisation so that you are free to continue to provide excellent client service.
           </p>
         </header>
 
@@ -871,9 +912,9 @@ function WhyChooseSection() {
   );
 }
 
-function PlaceholderMetric({ label, centered = false }: { label: string; centered?: boolean }) {
+function PlaceholderMetric({ label }: { label: string }) {
   return (
-    <div className={centered ? "text-center" : ""}>
+    <div>
       <p className="text-[clamp(2.5rem,6vw,4rem)] font-medium leading-none tracking-[-0.06em] text-[#164E50]">Tracked</p>
       <p className="mt-2 text-base leading-6 text-[#465163]">{label}</p>
     </div>
@@ -888,11 +929,11 @@ function AdMockup({ index }: { index: number }) {
         <div className="flex items-center gap-2">
           <span className={`grid size-8 place-items-center rounded-full text-xs font-medium ${dark ? "bg-white text-[#164E50]" : "bg-[#EEF8EE] text-[#164E50]"}`}>DFY</span>
           <div>
-            <p className="text-sm font-medium">Service ad</p>
+            <p className="text-sm font-medium">Service advertising</p>
             <p className={`text-xs ${dark ? "text-white/60" : "text-[#667085]"}`}>Sponsored</p>
           </div>
         </div>
-        <span className={dark ? "text-white/60" : "text-[#667085]"}>...</span>
+        <span className={dark ? "text-white/60" : "text-[#667085]"}>…</span>
       </div>
       <div className={`mt-3 grid min-h-[140px] place-items-center rounded-[10px] ${dark ? "bg-white/8" : "bg-white"}`}>
         <CreativePattern />
@@ -915,26 +956,27 @@ function FunnelNode({ title, text, icon, tint }: { title: string; text: string; 
   );
 }
 
-function CreativeTile({ card, compact = false }: { card: (typeof creativeCards)[number]; compact?: boolean }) {
+function CreativeTile({ card, compact = false }: { card: CreativeCard; compact?: boolean }) {
+  const copy = compact && card.featured ? card.featured : card;
   return (
-    <article className={`group relative aspect-square overflow-hidden rounded-[14px] border border-[#dfe6df] bg-white shadow-[0_18px_55px_rgba(22,78,80,0.08)] ${compact ? "min-h-[210px]" : ""}`}>
-      <Image src={card.image} alt={`${card.title} creative placeholder`} fill sizes="(max-width: 768px) 50vw, 25vw" className="object-cover opacity-72 transition duration-500 group-hover:scale-[1.02]" />
+    <article className={`group relative grid aspect-square overflow-hidden rounded-[14px] border border-[#dfe6df] bg-white shadow-[0_18px_55px_rgba(22,78,80,0.08)] ${compact ? "min-h-[210px]" : ""}`}>
+      <Image src={card.image} alt={copy.imageAlt ?? ""} fill sizes="(max-width: 768px) 50vw, 25vw" className="object-cover opacity-72 transition duration-500 group-hover:scale-[1.02]" />
       <div className="absolute inset-0 bg-gradient-to-br from-[#164E50]/92 via-[#164E50]/70 to-transparent" />
-      <div className="absolute inset-0 flex flex-col justify-between p-5 text-white">
+      <div className="relative flex flex-col justify-between gap-5 p-5 text-white">
         <div>
-          <h3 className="max-w-[230px] text-[clamp(1.35rem,3vw,2rem)] font-medium leading-[1.08] tracking-[-0.04em]">{card.title}</h3>
+          <h3 className="max-w-[230px] text-[clamp(1.35rem,3vw,2rem)] font-medium leading-[1.08] tracking-[-0.04em]">{copy.title}</h3>
           <span className="mt-5 block h-1 w-10 rounded-full bg-[#88DE7B]" />
         </div>
         <div>
           <ul className="space-y-2">
-            {card.bullets.map((bullet) => (
+            {copy.bullets.map((bullet) => (
               <li key={bullet} className="flex items-center gap-2 text-sm font-medium">
                 <span className="size-1.5 rounded-full bg-[#88DE7B]" />
                 {bullet}
               </li>
             ))}
           </ul>
-          <p className="mt-4 inline-flex rounded-md bg-[#88DE7B] px-3 py-2 text-xs font-medium uppercase tracking-[0.08em] text-[#164E50]">{card.label}</p>
+          <p className="mt-4 inline-flex rounded-md bg-[#88DE7B] px-3 py-2 text-xs font-medium uppercase tracking-[0.08em] text-[#164E50]">{copy.label}</p>
         </div>
       </div>
     </article>
@@ -955,7 +997,7 @@ function LogoGroup({ logos, ariaHidden = false }: { logos: string[]; ariaHidden?
 }
 
 function LeadQualityFeed() {
-  const leads = ["Roofing services", "HVAC installation", "Clinic enquiry", "Training program"];
+  const leads = ["Roofing service", "HVAC fitting", "Clinic inquiry", "Training programme"];
   return (
     <article className="rounded-[16px] border border-[#dfe6df] bg-white p-5 shadow-[0_18px_55px_rgba(22,78,80,0.06)]">
       <div className="flex items-center justify-between">
@@ -969,7 +1011,7 @@ function LeadQualityFeed() {
               <MiniIcon icon={index === 0 ? "home" : index === 1 ? "water" : index === 2 ? "plus" : "education"} />
             </span>
             <div className="min-w-0">
-              <p className="truncate text-sm font-medium">High-intent lead</p>
+              <p className="truncate text-sm font-medium">Good quality lead</p>
               <p className="truncate text-xs text-[#667085]">{lead}</p>
             </div>
           </div>
@@ -983,11 +1025,11 @@ function CampaignOverview() {
   return (
     <article className="rounded-[16px] border border-[#dfe6df] bg-white p-5 shadow-[0_18px_55px_rgba(22,78,80,0.06)]">
       <div className="flex items-center justify-between gap-4">
-        <h3 className="text-lg font-medium">Campaign overview</h3>
-        <span className="rounded-md border border-[#dfe6df] px-3 py-2 text-xs text-[#465163]">Last 30 days</span>
+        <h3 className="text-lg font-medium">Campaign summary</h3>
+        <span className="rounded-md border border-[#dfe6df] px-3 py-2 text-xs text-[#465163]">In last 30 days</span>
       </div>
       <div className="mt-5 grid gap-3 sm:grid-cols-4">
-        {["New leads", "Cost/lead", "Booked jobs", "Revenue"].map((item) => (
+        {["New leads", "Cost per lead", "Jobs booked", "Revenue"].map((item) => (
           <div key={item} className="rounded-[10px] border border-[#e4e8e5] p-3">
             <p className="text-xs text-[#667085]">{item}</p>
             <p className="mt-2 text-xl font-medium text-[#164E50]">Tracked</p>
@@ -1016,7 +1058,7 @@ function TeamCard() {
             <span className="grid size-11 place-items-center rounded-full bg-[#EEF8EE] text-sm font-medium text-[#164E50]">{index + 1}</span>
             <div>
               <p className="text-sm font-medium">{role}</p>
-              <p className="text-xs text-[#667085]">Placeholder role</p>
+              <p className="text-xs text-[#667085]">Place holder</p>
             </div>
           </div>
         ))}
