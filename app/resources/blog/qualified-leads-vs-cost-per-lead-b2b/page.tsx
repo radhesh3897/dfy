@@ -1,182 +1,251 @@
-import { BlogArticle, BlogSection } from "@/components/BlogArticle";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BlogArticle, BlogSection } from "@/components/BlogArticle";
 import { Cite, SourceList } from "@/components/Citations";
 import { FAQ } from "@/components/FAQ";
 import { pageMetadata } from "@/lib/site";
+
 const path = "/resources/blog/qualified-leads-vs-cost-per-lead-b2b";
 const title = "Qualified Leads vs Cost Per Lead for B2B";
 const headline = "Qualified leads vs cost per lead: what should you measure?";
-const description = "Understand CPL, cost per qualified lead, and CAC with clear formulas, a worked rupee example, and a practical lead-quality reporting checklist for B2B teams.";
+const description =
+  "Understand cost per lead (CPL), cost per qualified lead (CPQL) and customer acquisition cost (CAC). Alongside formulae, there is a rupee example and a B2B report template for assessing lead quality.";
 const published = "2026-06-27";
 const updated = "2026-10-18";
 export const metadata: Metadata = pageMetadata({ title, description, path });
+
 const contents = [
-    { id: "cpl-vs-cpql", label: "CPL, CPQL, and CAC" },
-    { id: "qualified-lead", label: "Define a qualified lead" },
-    { id: "worked-example", label: "Compare two campaigns" },
-    { id: "target-cost", label: "Set your target cost" },
-    { id: "forms-and-intent", label: "Instant forms vs landing pages" },
-    { id: "crm-feedback", label: "Connect CRM feedback" },
-    { id: "reporting-checklist", label: "Build a useful report" },
-    { id: "agency-questions", label: "Questions for your agency" },
-    { id: "frequently-asked-questions", label: "Frequently asked questions" },
-    { id: "sources", label: "Sources and further reading" },
+  { id: "cpl-vs-cpql", label: "CPL, CPQL and CAC" },
+  { id: "qualified-lead", label: "Defining a quality lead" },
+  { id: "worked-example", label: "Comparing campaigns" },
+  { id: "target-cost", label: "Establishing cost targets" },
+  { id: "forms-and-intent", label: "Instant forms and landing pages" },
+  { id: "crm-feedback", label: "Integrating CRM data" },
+  { id: "reporting-checklist", label: "Producing a report" },
+  { id: "agency-questions", label: "Questions for your lead gen agency" },
+  { id: "frequently-asked-questions", label: "Common queries" },
+  { id: "sources", label: "References and resources" },
 ];
+
+const definitions = [
+  { term: "Cost per lead (CPL)", formula: "Advertising cost / total leads", text: "Helps to evaluate how effectively a campaign is producing leads. It does not assess whether leads are right for your business." },
+  { term: "Cost per qualified lead (CPQL)", formula: "Advertising cost / qualified leads", text: "Assesses the cost of leads which adhere to a defined quality criteria. Value will depend upon the quality criteria being applied uniformly." },
+  { term: "Customer acquisition cost (CAC)", formula: "Costs incurred to acquire customers / number of new customers", text: "Evaluates the cost of gaining new customers. Note which costs are included in your calculation. A purely media CAC only contains advertising costs whereas a fully-loaded CAC also accounts for pertinent sales and marketing costs." },
+];
+
 const comparisonRows = [
-    { metric: "Ad spend", a: "₹1,00,000", b: "₹1,00,000" },
-    { metric: "Total leads", a: "1,000", b: "400" },
-    { metric: "Qualified leads", a: "100", b: "125" },
-    { metric: "Qualification rate", a: "10%", b: "31.25%" },
-    { metric: "Cost per lead (CPL)", a: "₹100", b: "₹250" },
-    { metric: "Cost per qualified lead (CPQL)", a: "₹1,000", b: "₹800" },
+  ["Advertising cost", "₹1,00,000", "₹1,00,000"],
+  ["Total leads", "1000", "400"],
+  ["Quality leads", "100", "125"],
+  ["Quality rate", "10%", "31.25%"],
+  ["Cost per lead (CPL)", "₹100", "₹250"],
+  ["Cost per quality lead (CPQL)", "₹1,000", "₹800"],
 ];
-const qualificationChecks = [
-    { title: "Business fit", text: "The prospect matches the industry, location, business type, or company size you can serve." },
-    { title: "A relevant need", text: "Their enquiry concerns a problem your service can solve." },
-    { title: "Commercial fit", text: "Budget, buying role, and timing meet the criteria agreed by your marketing and sales teams." },
-    { title: "Verified status", text: "The qualification decision is recorded with enough evidence for another team member to understand it." },
-];
+
 const reportingSteps = [
-    { title: "Agree on the qualification rule", text: "Write down what qualifies, what disqualifies, and who makes the decision. Apply the same rule to every campaign in the comparison." },
-    { title: "Keep the source attached to the lead", text: "Record the original channel, campaign, ad or landing page, and lead creation date. Deduplicate contacts so repeat submissions do not inflate the qualified count." },
-    { title: "Record outcomes and reasons", text: "Track qualification, opportunities, and customers. Keep pending leads visible and capture reasons such as poor fit, invalid details, or a later buying timeline." },
-    { title: "Allow time for the sales process", text: "Compare leads acquired in the same period and allow a consistent follow-up window. Do not divide this month’s spend by customers from an unrelated older cohort." },
-    { title: "Review the whole journey", text: "Show spend, leads, qualification rate, CPQL, opportunities, and customers together. Compare channels with the same definitions and cost scope." },
+  { title: "Define quality", text: "Detail what does and does not constitute a quality lead. Also state who decides this. Apply identical quality criteria to all analysed campaigns." },
+  { title: "Link data to leads", text: "Attach information about a lead’s origin (for instance, a specific channel, campaign, ad or landing page) plus the date of lead generation. Prevent over-counting by eliminating duplicate contacts." },
+  { title: "Monitor and log data", text: "Analyse quality, potential and customer data. Maintain visibility of unanalysed leads. Log reasons for non-quality, for example, lack of suitability, incorrect data or future buying timescales." },
+  { title: "Allow sufficient sales time", text: "Compare like-for-like lead generation within the same timeframe and allow equivalent sales follow up periods. Avoid analysing this month’s advertising spend alongside last month’s or earlier leads which were acquired through a dissimilar campaign." },
+  { title: "Analyse the full funnel", text: "Present data on advertising spend, leads, quality rate, CPQL, potential and customers. Compare like-for-like channels, ensuring uniformity in both quality criteria and cost analysis." },
 ];
-const agencyQuestions = [
-    "What makes a lead qualified for our business, and who confirms that status?",
-    "Will the report show qualification rate, CPQL, opportunities, and customer outcomes?",
-    "How will you separate pending leads from confirmed poor-fit leads?",
-    "Which CRM outcomes can we send back to the advertising platform, and how will you validate them?",
-    "How will you account for duplicate enquiries, attribution, and the delay between enquiry and sale?",
-];
+
 const faqs = [
-    { question: "What is the difference between CPL and CPQL?", answer: "Cost per lead (CPL) is advertising spend divided by all leads generated. Cost per qualified lead (CPQL) is advertising spend divided by the leads that meet your agreed qualification criteria. Use the same lead cohort, cost scope, and qualification rules when comparing campaigns." },
-    { question: "Is a low cost per lead good?", answer: "A low CPL is useful when those leads also qualify and become customers at an acceptable cost. On its own, CPL does not show buyer fit, intent, or revenue. Check qualification rate, CPQL, and customer outcomes before judging performance." },
-    { question: "How do you calculate cost per qualified lead?", answer: "Divide advertising spend by the number of qualified leads attributed to that spend. For example, ₹1,00,000 divided by 100 qualified leads gives a CPQL of ₹1,000. If no leads have qualified, CPQL cannot be calculated as a finite cost; report zero qualified leads rather than ₹0 CPQL." },
-    { question: "What is a good cost per qualified lead for B2B?", answer: "There is no universal rupee benchmark. Start with an affordable acquisition cost and your qualified-lead-to-customer rate. A planning target for CPQL is the acquisition budget available per customer multiplied by that rate. The rate must be based on qualified leads, not all form submissions." },
-    { question: "Are instant forms always lower quality than landing pages?", answer: "No. Either format can produce qualified or unqualified enquiries. Offer clarity, qualifying questions, audience fit, follow-up, and the campaign’s optimisation goal all affect results. Compare formats using qualification rate, CPQL, and customers under consistent measurement rules." },
-    { question: "Should I optimise Meta Ads for qualified leads?", answer: "A qualified-lead goal can be useful when your CRM stages, matching, and conversion events are reliable and there is enough suitable signal for optimisation. Validate the measurement and platform requirements first. A deeper conversion event does not guarantee improved performance." },
+  {
+    question: "What is the difference between CPL and CPQL?",
+    answer:
+      "Whilst CPL is advertising cost divided by total leads, CPQL is advertising cost divided by quality leads (those which satisfy agreed quality criteria). Utilise the same set of leads, cost analysis and quality criteria when analysing campaigns.",
+  },
+  {
+    question: "Is a low CPL positive?",
+    answer:
+      "A low CPL is advantageous if the leads are also quality and can be converted to customers at an acceptable cost. However, CPL does not in itself reveal whether leads are appropriate, motivated or even revenue-generating. Therefore analyse quality rates, CPQL and customer data to evaluate performance.",
+  },
+  {
+    question: "How is CPQL analysed?",
+    answer:
+      "Divide advertising expenditure by the number of quality leads related to this. For instance, ₹1,00,000 divided by 100 quality leads results in a CPQL of ₹1,000. If no quality leads exist then CPQL cannot be analysed as this would involve dividing by zero. Instead, state that there are zero quality leads.",
+  },
+  {
+    question: "What is an ideal B2B CPQL?",
+    answer:
+      "As mentioned above, there is no universal ‘ideal’ rupee level. Firstly, identify an affordable customer acquisition cost. Then multiply this by your quality lead to customer conversion rate to determine a planning CPQL target. Ensure that the conversion rate is based on quality leads rather than all form completions.",
+  },
+  {
+    question: "Are instant forms always inferior to landing pages?",
+    answer:
+      "Not necessarily. Both can yield quality and non-quality leads. Factors such as proposition clarity, quality questions, suitability and follow up, as well as the chosen optimisation focus for a campaign, will all influence lead gen success. Again analyse campaigns using quality rates, CPQL and customer data. Ensure that these are analysed in an uniform manner.",
+  },
+  {
+    question: "Should I focus on Meta Ads quality lead optimisation?",
+    answer:
+      "Optimising Meta Ads for quality leads can be beneficial where your CRM quality, matching and conversion events are accurate and there is sufficient quality data for optimisation. Initially check both your data analysis and Meta Ads requirements. As noted above, enhanced conversion event analysis does not automatically result in increased performance.",
+  },
 ];
+
 const sources = [
-    { label: "Google Ads Help: About qualified leads and converted leads", href: "https://support.google.com/google-ads/answer/11459091?hl=en" },
-    { label: "Meta Blueprint: Improve lead quality with Meta Conversions API for CRM", href: "https://www.facebookblueprint.com/student/activity/603002-improve-lead-quality-with-meta-conversions-api-for-crm" },
-    { label: "HubSpot Knowledge Base: Use contact and company lifecycle stages", href: "https://knowledge.hubspot.com/records/use-lifecycle-stages" },
+  { label: "Google Ads Help: About qualified leads and converted leads", href: "https://support.google.com/google-ads/answer/11459091?hl=en" },
+  { label: "Meta Blueprint: Improve lead quality with Meta Conversions API for CRM", href: "https://www.facebookblueprint.com/student/activity/603002-improve-lead-quality-with-meta-conversions-api-for-crm" },
+  { label: "HubSpot Knowledge Base: Use contact and company lifecycle stages", href: "https://knowledge.hubspot.com/records/use-lifecycle-stages" },
 ];
+
 const articleLink = "font-medium text-[#164E50] underline decoration-[#CDEECD] underline-offset-4 transition hover:text-[#103D3F]";
+const articleList = "list-disc space-y-3 pl-5 marker:text-[#164E50]";
+
 export default function QualifiedLeadsVsCostPerLeadB2bArticle() {
-    return (<BlogArticle path={path} title={headline} description={description} category="Lead quality" published={published} updated={updated} summary={"CPL measures the cost of generating an enquiry. CPQL measures the cost of generating an enquiry that meets your qualification criteria. Use both to understand acquisition efficiency, then check customer acquisition cost (CAC) and revenue to judge the business outcome. A cheaper lead can still cost more to turn into a customer."} contents={contents} faqs={faqs} ctaTitle="What are your leads actually costing you?" ctaText="Book a call with DFY to review your campaign spend, qualification criteria, CRM stages, and follow-up. Bring your current reports so we can identify where the numbers stop connecting." ctaLabel="Book a lead-quality review">
-    <BlogSection id="cpl-vs-cpql" title="What is the difference between CPL, CPQL, and CAC?">
-              <div><h3>CPL counts all leads. CPQL counts qualified leads. CAC counts new customers.</h3><p className="mt-2"> Each answers a different question about the same acquisition journey.</p></div>
-              <dl className="divide-y divide-[#dfe6df] rounded-[14px] border border-[#dfe6df] px-5">
-                {[
-            { term: "Cost per lead (CPL)", formula: "Advertising spend ÷ total leads", text: "Shows how efficiently a campaign generates enquiries. It does not establish whether those enquiries fit your business." },
-            { term: "Cost per qualified lead (CPQL)", formula: "Advertising spend ÷ qualified leads", text: "Shows the cost of leads that meet an agreed qualification rule. Its usefulness depends on applying that rule consistently." },
-            { term: "Customer acquisition cost (CAC)", formula: "Acquisition costs ÷ new customers", text: "Shows the cost of winning customers. State which costs you include: ad spend alone is a media-only measure; fully loaded CAC also includes relevant sales and marketing costs." },
-        ].map((item) => (<div key={item.term} className="py-5">
-                    <dt className="font-semibold text-[#111827]">{item.term}</dt>
-                    <dd className="mt-1 font-medium text-[#164E50]">{item.formula}</dd>
-                    <dd className="mt-2 text-base leading-7">{item.text}</dd>
-                  </div>))}
-              </dl>
-              <p>For the CPL and CPQL examples in this guide, cost means advertising spend. If you include agency fees or other costs, label that scope and use it consistently.</p>
-            </BlogSection>
+  return (
+    <BlogArticle
+      path={path}
+      title={headline}
+      description={description}
+      category="Quality leads"
+      published={published}
+      updated={updated}
+      summary={"CPL tells you the cost per lead. CPQL tells you the cost per qualified lead. Evaluate these to assess the effectiveness of your lead generation. Then analyse CAC and revenue to evaluate business impact. Even if a lead is inexpensive, it may prove expensive to convert to a customer."}
+      contents={contents}
+      faqs={faqs}
+      labels={{
+        quickAnswer: "Summary",
+        contents: "Overview",
+        contentsNumberSuffix: ".",
+        exploreGuide: null,
+        byline: {
+          author: "Radhesh Agrawal",
+          role: "Founder – Done For You",
+          publishedDate: "Jun 27, 2026",
+          publishedLabel: "",
+          updatedDate: "Oct 18, 2026",
+          updatedLabel: "",
+        },
+      }}
+      ctaTitle="What are your leads actually costing you?"
+      ctaText="Book a call with DFY to review your campaign spend, qualification criteria, CRM stages, and follow-up. Bring your current reports so we can identify where the numbers stop connecting."
+      ctaLabel="Book a lead-quality review"
+    >
+      <BlogSection id={contents[0].id} title="CPL, CPQL and CAC explained">
+        <p>CPL relates to all leads. CPQL relates to qualified leads. CAC relates to new customers. Each provides a different evaluation of your lead gen activity.</p>
+        <dl className="divide-y divide-[#dfe6df] rounded-[14px] border border-[#dfe6df] px-5">
+          {definitions.map(({ term, formula, text }) => (
+            <div key={term} className="py-5">
+              <dt className="font-semibold text-[#111827]">{term}</dt>
+              <dd className="mt-1 font-medium text-[#164E50]">{formula}</dd>
+              <dd className="mt-2 text-base leading-7">{text}</dd>
+            </div>
+          ))}
+        </dl>
+        <p>Within this guide, ‘cost’ relates to advertising expenditure. If other costs (such as those of an agency) are also to be assessed then detail this and ensure that this remains uniform.</p>
+      </BlogSection>
 
-    <BlogSection id="qualified-lead" title="What should count as a qualified lead?">
-              <p>A qualified lead meets the criteria your sales and marketing teams have agreed indicate a suitable potential buyer. Those criteria should reflect your offer and sales process.</p>
-              <ul className="space-y-4">
-                {qualificationChecks.map((item) => (<li key={item.title} className="flex gap-3">
-                    <span aria-hidden="true" className="mt-3 size-1.5 shrink-0 rounded-full bg-[#164E50]"/>
-                    <span><strong className="font-semibold text-[#111827]">{item.title}.</strong> {item.text}</span>
-                  </li>))}
-              </ul>
-              <p>A form submission, a booked call, and a sales-qualified lead are different milestones. <Cite href={sources[2].href}>HubSpot distinguishes marketing-qualified and sales-qualified lifecycle stages</Cite>; your report should make the stage being counted equally clear.</p>
-              <p className="rounded-xl border-l-4 border-[#88DE7B] bg-[#EEF8EE] px-5 py-4 text-base leading-7 text-[#164E50]">Keep “awaiting qualification” separate from “unqualified.” A lead that has not yet received proper follow-up is still an open question.</p>
-            </BlogSection>
+      <BlogSection id={contents[1].id} title={contents[1].label}>
+        <p>A quality lead is one which fulfils the agreed sales and marketing criteria for being the right sort of buyer for your business. This should align with your proposition and sales approach.</p>
+        <ul className={articleList}>
+          <li><strong className="font-semibold text-[#111827]">Appropriateness</strong> – The lead operates within the industry, geographical area, type of business and/or scale of business that you can support.</li>
+          <li><strong className="font-semibold text-[#111827]">Applicability</strong> – The lead’s query relates to an issue which can be resolved by your offering.</li>
+          <li><strong className="font-semibold text-[#111827]">Financial appropriateness</strong> – The lead’s financial position, buying authority and timing adhere to the agreed marketing and sales quality criteria.</li>
+          <li><strong className="font-semibold text-[#111827]">Quality assurance</strong> – There should be sufficient information to enable someone else to comprehend why a lead has been deemed quality.</li>
+        </ul>
+        <p>Whilst a form completion, appointment booking and sales quality are all distinct lead gen stages, <Cite href={sources[2].href}>HubSpot recognises both ‘marketing quality’ and ‘sales quality’</Cite>. Ensure that your report specifies which stage is being analysed.</p>
+        <p className="rounded-xl border-l-4 border-[#88DE7B] bg-[#EEF8EE] px-5 py-4 text-base leading-7 text-[#164E50]">Differentiate between ‘not yet qualified’ and ‘non-quality’. Until appropriate follow up is undertaken, the status of a lead remains uncertain.</p>
+      </BlogSection>
 
-    <BlogSection id="worked-example" title="Can a higher CPL produce a lower CPQL?">
-              <div><h3>Yes, if a larger share of those leads qualifies.</h3><p className="mt-2"> In the example below, Campaign B has a higher CPL but generates more qualified leads from the same spend.</p></div>
-              <figure className="overflow-hidden rounded-[14px] border border-[#dfe6df]">
-                <figcaption id="comparison-caption" className="border-b border-[#dfe6df] bg-[#fbfbf8] px-5 py-4 text-sm font-medium leading-6 text-[#465163]">Illustrative example · Same spend and qualification rules · Not DFY client results</figcaption>
-                <div role="region" aria-labelledby="comparison-caption" tabIndex={0} className="overflow-x-auto focus-visible:outline-2 focus-visible:outline-[#164E50]">
-                  <table className="w-full min-w-[480px] border-collapse text-left text-base">
-                    <thead className="bg-[#EEF8EE] text-[#164E50]">
-                      <tr>
-                        <th scope="col" className="px-5 py-4 font-semibold">Metric</th>
-                        <th scope="col" className="px-5 py-4 font-semibold">Campaign A</th>
-                        <th scope="col" className="px-5 py-4 font-semibold">Campaign B</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {comparisonRows.map((row) => (<tr key={row.metric} className="border-t border-[#dfe6df] last:bg-[#EEF8EE] last:text-[#164E50]">
-                          <th scope="row" className="px-5 py-4 font-medium">{row.metric}</th>
-                          <td className="px-5 py-4 tabular-nums">{row.a}</td>
-                          <td className="px-5 py-4 tabular-nums">{row.b}</td>
-                        </tr>))}
-                    </tbody>
-                  </table>
-                </div>
-              </figure>
-              <p className="text-sm leading-6 text-[#5f6877] sm:hidden">Swipe the table horizontally to compare both campaigns.</p>
-              <p>Campaign A: ₹1,00,000 ÷ 100 qualified leads = <strong className="font-semibold text-[#111827]">₹1,000 CPQL.</strong><br />Campaign B: ₹1,00,000 ÷ 125 qualified leads = <strong className="font-semibold text-[#111827]">₹800 CPQL.</strong></p>
-              <p>Campaign B delivers 25 more qualified leads and a 20% lower CPQL. You still need to compare opportunities, customer conversion, and revenue before deciding which campaign creates more business value.</p>
-            </BlogSection>
+      <BlogSection id={contents[2].id} title="Can a high CPL relate to a low CPQL?">
+        <p className="font-medium text-[#111827]">Yes. Where a greater proportion of leads are qualified.</p>
+        <p>Below, despite Campaign B having a greater CPL, it produces more quality leads for the same advertising cost.</p>
+        <figure className="overflow-hidden rounded-[14px] border border-[#dfe6df]">
+          <figcaption id="comparison-caption" className="border-b border-[#dfe6df] bg-[#fbfbf8] px-5 py-4 text-sm font-medium leading-6 text-[#465163]">Example (same advertising cost and quality criteria. Results not from a DFY client)</figcaption>
+          <div role="region" aria-labelledby="comparison-caption" tabIndex={0} className="overflow-x-auto focus-visible:outline-2 focus-visible:outline-[#164E50]">
+            <table className="w-full min-w-[480px] border-collapse text-left text-base">
+              <thead className="bg-[#EEF8EE] text-[#164E50]">
+                <tr>
+                  <th scope="col" className="px-5 py-4 font-semibold">Metric</th>
+                  <th scope="col" className="px-5 py-4 font-semibold">Campaign A</th>
+                  <th scope="col" className="px-5 py-4 font-semibold">Campaign B</th>
+                </tr>
+              </thead>
+              <tbody>
+                {comparisonRows.map(([metric, a, b]) => (
+                  <tr key={metric} className="border-t border-[#dfe6df] last:bg-[#EEF8EE] last:text-[#164E50]">
+                    <th scope="row" className="px-5 py-4 font-medium">{metric}</th>
+                    <td className="px-5 py-4 tabular-nums">{a}</td>
+                    <td className="px-5 py-4 tabular-nums">{b}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </figure>
+        <p>Campaign B has 25 extra quality leads and a 20% reduced CPQL. However, further analysis is still required of potential, conversion and revenue so that you can assess which campaign offers greatest business value.</p>
+      </BlogSection>
 
-    <BlogSection id="target-cost" title="How do you set a useful target CPL or CPQL?">
-              <p>Start with the acquisition budget you can afford per customer, then work backwards using the conversion rate for the exact lead stage you are measuring.</p>
-              <div className="space-y-4 rounded-[14px] border border-[#CDEECD] bg-[#EEF8EE] p-5 text-[#164E50] sm:p-6">
-                <div><h3>Target CPL</h3><p className="mt-2"><br />Acquisition budget per customer × raw-lead-to-customer rate</p></div>
-                <div><h3>Target CPQL</h3><p className="mt-2"><br />Acquisition budget per customer × qualified-lead-to-customer rate</p></div>
+      <BlogSection id={contents[3].id} title="How to establish a CPL or CPQL target?">
+        <p>First decide on a customer acquisition cost that you can sustain. Then utilise the conversion rate for the precise lead gen stage which you are analysing to determine a target.</p>
+        <div className="space-y-4 rounded-[14px] border border-[#CDEECD] bg-[#EEF8EE] p-5 text-[#164E50] sm:p-6">
+          <div>
+            <h3>Target CPL</h3>
+            <p className="mt-2">Customer acquisition cost x raw lead to customer conversion rate</p>
+          </div>
+          <div>
+            <h3>Target CPQL</h3>
+            <p className="mt-2">Customer acquisition cost x quality lead to customer conversion rate</p>
+          </div>
+        </div>
+        <p>Using a media cost of ₹10,000 per customer and a 3% raw lead to customer conversion rate, for example, provides a CPL target of ₹300. With a 15% quality lead to customer conversion rate, a CPQL target is ₹1,500.</p>
+        <p>Base your target on the available budget for the particular costs being analysed. Should your general CAC take into account agency and sales costs, then subtract these to establish a media budget.</p>
+        <p>As discussed above, there is no standard ‘good’ CPQL figure in rupees. Sustainable levels are influenced by factors including deal economics, conversion and sales resources and the sales duration. Continually re-evaluate these considerations as you gather real customer data.</p>
+      </BlogSection>
+
+      <BlogSection id={contents[4].id} title="Are instant forms or landing pages better for lead gen?">
+        <p>Both can be effective. Instant forms enable easier lead generation. Landing pages allow further scope to present your proposition and set expectations. However, neither inherently assesses lead quality.</p>
+        <ul className={articleList}>
+          <li><strong className="font-semibold text-[#111827]">Instant forms</strong> – Present your proposition clearly. Include relevant quality questions. And detail next steps post-form.</li>
+          <li><strong className="font-semibold text-[#111827]">Landing pages</strong> – Ensure that the page reflects the ad message. Describe suitability and underpin this. And ensure that the mobile-optimised form is easy to complete.</li>
+          <li>For both, maintain uniform follow-up and quality criteria. Then analyse CPQL and customer data.</li>
+        </ul>
+        <p>Prior to making changes to your lead gen method, ascertain whether problems stem from the target market, proposition, quality assessment or sales reaction. Our guide on <Link href="/resources/blog/how-to-improve-lead-quality-meta-ads" className={articleLink}>improving Meta Ads lead quality</Link> analyses these funnel elements.</p>
+      </BlogSection>
+
+      <BlogSection id={contents[5].id} title="How can CRM data inform campaign analysis?">
+        <p>CRM data links lead gen with quality and sales data. This assists in identifying which campaigns are producing quality leads. It can also supply additional conversion data for advertising platforms.</p>
+        <p><Cite href={sources[0].href}>Google Ads enables you to analyse quality and converting leads, utilising offline data</Cite>. <Cite href={sources[1].href}>Meta’s Conversions API resource on CRM integration</Cite> also analyses quality lead conversion and describes how to optimise for quality leads.</p>
+        <p>Ensure accuracy of quality, event and contact duplication information. And verify that the correct data is being analysed prior to altering an optimisation focus. Although a more detailed conversion event can be analysed, there is no assurance that this will enhance performance.</p>
+        <p>See our <Link href="/resources/blog/crm-based-optimization-meta-ads-b2b" className={articleLink}>guide on CRM-focused optimisation</Link> for more information. Alternatively, learn about DFY’s <Link href="/services/crm-tracking-nurture" className={articleLink}>CRM monitoring and nurturing provision</Link>.</p>
+      </BlogSection>
+
+      <BlogSection id={contents[6].id} title="How to consistently analyse CPQL?">
+        <p>Apply a common quality criteria and follow the same set of leads through the funnel. The following factors will further strengthen comparative campaign analysis.</p>
+        <ol className="space-y-6">
+          {reportingSteps.map((step, index) => (
+            <li key={step.title} className="flex gap-4">
+              <span aria-hidden="true" className="mt-1 flex size-7 shrink-0 items-center justify-center rounded-full bg-[#EEF8EE] text-sm font-medium text-[#164E50]">{index + 1}</span>
+              <div>
+                <h3 className="font-semibold text-[#111827]">{step.title}</h3>
+                <p className="mt-1">{step.text}</p>
               </div>
-              <p>For an illustrative media budget of ₹10,000 per new customer, a 3% raw-lead-to-customer rate gives a target CPL of ₹300. A 15% qualified-lead-to-customer rate gives a target CPQL of ₹1,500.</p>
-              <p>Use the budget available for the costs being measured. If your overall CAC allowance includes fees and sales costs, deduct those before treating the remainder as an advertising budget.</p>
-              <p>There is no universal “good CPQL” in rupees. Deal economics, close rate, sales capacity, and the length of the sales cycle determine what is sustainable. Review the assumptions as your actual customer data develops.</p>
-            </BlogSection>
+            </li>
+          ))}
+        </ol>
+        <p>Where there are no quality leads, detail advertising expenditure, quantity of quality leads (zero) and unanalysed leads. As previously noted, CPQL cannot be analysed as it would involve dividing by zero and so providing no meaningful data on customer acquisition cost.</p>
+      </BlogSection>
 
-    <BlogSection id="forms-and-intent" title="Do instant forms or landing pages generate better leads?">
-              <p>Either format can work. Instant forms reduce the effort needed to enquire; landing pages provide more room to explain the offer and set expectations. Neither format establishes buyer quality by itself.</p>
-              <ul className="list-disc space-y-3 pl-5 marker:text-[#164E50]">
-                <li><strong className="font-semibold text-[#111827]">For instant forms:</strong> explain the offer clearly, ask relevant qualifying questions, and confirm what happens after submission.</li>
-                <li><strong className="font-semibold text-[#111827]">For landing pages:</strong> match the ad’s promise, explain business fit and proof, and make the mobile form easy to complete.</li>
-                <li><strong className="font-semibold text-[#111827]">For both:</strong> use consistent follow-up and qualification rules, then compare CPQL and customer outcomes.</li>
-              </ul>
-              <p>Before changing the form, check whether the issue is the audience, offer, qualification, or sales response. Our guide to <Link href="/resources/blog/how-to-improve-lead-quality-meta-ads" className={articleLink}>improving Meta Ads lead quality</Link> explores those parts of the funnel.</p>
-            </BlogSection>
+      <BlogSection id={contents[7].id} title="What questions should I put to my lead gen agency?">
+        <p>Request details of and evidence for the report. This will help you to trace advertising expenditure back to quality customer potential.</p>
+        <ul className={articleList}>
+          <li>What are your quality lead criteria? Who analyses leads to decide if they are quality?</li>
+          <li>Will the report analyse quality rates, CPQL, potential and customers?</li>
+          <li>How will you distinguish between unanalysed and unsuitable leads?</li>
+          <li>Which CRM data can be sent back to advertising platforms? How will you manage lead duplication, attribution and the timescale between lead generation and sale?</li>
+        </ul>
+        <p>To undertake wider analysis, see our guidance on <Link href="/resources/blog/how-to-choose-b2b-meta-ads-agency-india" className={articleLink}>selecting a B2B Meta Ads agency</Link> and on <Link href="/resources/blog/b2b-meta-ads-agency-cost-india" className={articleLink}>what is covered in agency charges</Link>.</p>
+      </BlogSection>
 
-    <BlogSection id="crm-feedback" title="How can CRM feedback improve campaign decisions?">
-              <p>CRM feedback connects an enquiry to its later qualification and sales outcomes. It helps you see which campaigns generate suitable buyers and can provide deeper conversion signals to advertising platforms.</p>
-              <p><Cite href={sources[0].href}>Google Ads supports qualified-lead and converted-lead goals using offline outcome data</Cite>. <Cite href={sources[1].href}>Meta’s Conversions API for CRM training covers connecting CRM data and optimising for qualified leads</Cite>.</p>
-              <p>Validate stage definitions, event matching, duplicates, and data coverage before changing an optimisation goal. A deeper event needs reliable signal, and its use does not guarantee that performance will improve.</p>
-              <p>Read the <Link href="/resources/blog/crm-based-optimization-meta-ads-b2b" className={articleLink}>CRM-based optimisation guide</Link> for more context, or explore DFY’s <Link href="/services/crm-tracking-nurture" className={articleLink}>CRM tracking and nurture service</Link>.</p>
-            </BlogSection>
+      <BlogSection id={contents[8].id} title={contents[8].label}>
+        <FAQ faqs={faqs} />
+      </BlogSection>
 
-    <BlogSection id="reporting-checklist" title="How do you measure CPQL consistently?">
-              <p>Use one qualification definition and follow the same group of leads through the funnel. These five checks make campaign comparisons more useful.</p>
-              <ol className="space-y-6">
-                {reportingSteps.map((step, index) => (<li key={step.title} className="flex gap-4">
-                    <span aria-hidden="true" className="mt-1 flex size-7 shrink-0 items-center justify-center rounded-full bg-[#EEF8EE] text-sm font-medium text-[#164E50]">{index + 1}</span>
-                    <div><h3 className="font-semibold text-[#111827]">{step.title}</h3><p className="mt-1">{step.text}</p></div>
-                  </li>))}
-              </ol>
-              <p>If no leads have qualified, report the spend, zero qualified leads, and the pending count. CPQL is not ₹0; division by zero does not give a usable acquisition cost.</p>
-            </BlogSection>
-
-    <BlogSection id="agency-questions" title="What should you ask your lead-generation agency?">
-              <p>Ask for the definitions and evidence behind the report. These questions help establish whether you can trace campaign spending through to qualified opportunities.</p>
-              <ul className="list-disc space-y-4 pl-5 marker:text-[#164E50]">
-                {agencyQuestions.map((question) => <li key={question}>{question}</li>)}
-              </ul>
-              <p>For a broader review, see <Link href="/resources/blog/how-to-choose-b2b-meta-ads-agency-india" className={articleLink}>how to choose a B2B Meta Ads agency</Link> and <Link href="/resources/blog/b2b-meta-ads-agency-cost-india" className={articleLink}>what agency pricing includes</Link>.</p>
-            </BlogSection>
-
-    <BlogSection id="frequently-asked-questions" title="Frequently asked questions">
-              <FAQ faqs={faqs}/>
-            </BlogSection>
-
-    <BlogSection id="sources" title="Sources and further reading">
-              <p className="text-base leading-7">The platform and CRM references below support the discussion of qualification stages and outcome tracking. The campaign comparison and target-cost calculations above are illustrative arithmetic, not industry benchmarks or client performance claims.</p>
-              <SourceList sources={sources}/>
-            </BlogSection>
- </BlogArticle>);
+      <BlogSection id={contents[9].id} title={contents[9].label}>
+        <p className="text-base leading-7">The platform and CRM references below support the discussion of qualification stages and outcome tracking. The campaign comparison and target-cost calculations above are illustrative arithmetic, not industry benchmarks or client performance claims.</p>
+        <SourceList sources={sources} />
+      </BlogSection>
+    </BlogArticle>
+  );
 }

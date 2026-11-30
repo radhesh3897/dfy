@@ -24,6 +24,7 @@ type BlogArticleProps = {
     byline?: ArticleBylineDisplay;
     quickAnswer?: string;
     contents?: string;
+    contentsNumberSuffix?: string;
     exploreGuide?: string | null;
   };
   guideDownloadHref?: string;
@@ -97,7 +98,7 @@ export function BlogArticle({
             <nav aria-label={labels?.contents ?? "On this page"} className="rounded-[14px] border border-[#dfe6df] bg-[#fbfbf8] p-5 lg:sticky lg:top-36 lg:max-h-[calc(100dvh-164px)] lg:overflow-y-auto">
               <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#164E50]">{labels?.contents ?? "On this page"}</p>
               <ol className="mt-4 grid gap-1">
-                {contents.map((item, index) => <li key={item.id}><a href={`#${item.id}`} className="flex min-h-10 items-start gap-3 rounded-md py-2 text-sm leading-5 text-[#465163] transition hover:text-[#164E50] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#164E50]"><span aria-hidden="true" className="w-4 shrink-0 text-xs leading-5 text-[#5f6877]">{String(index + 1).padStart(2, "0")}</span>{` ${item.label}`}</a></li>)}
+                {contents.map((item, index) => <li key={item.id}><a href={`#${item.id}`} className="flex min-h-10 items-start gap-3 rounded-md py-2 text-sm leading-5 text-[#465163] transition hover:text-[#164E50] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#164E50]"><span aria-hidden="true" className="min-w-4 shrink-0 text-xs leading-5 text-[#5f6877]">{String(index + 1).padStart(2, "0")}{labels?.contentsNumberSuffix}</span>{` ${item.label}`}</a></li>)}
               </ol>
             </nav>
           </aside>
