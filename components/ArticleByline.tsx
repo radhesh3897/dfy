@@ -7,28 +7,36 @@ function formatDate(iso: string) {
   });
 }
 
+export type ArticleBylineDisplay = {
+  author: string;
+  publishedDate: string;
+  updatedDate: string;
+  updatedLabel: string;
+};
+
 type ArticleBylineProps = {
   published: string;
   updated?: string;
+  display?: ArticleBylineDisplay;
 };
 
-export function ArticleByline({ published, updated }: ArticleBylineProps) {
+export function ArticleByline({ published, updated, display }: ArticleBylineProps) {
   const showUpdated = updated && updated !== published;
 
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-[#e1e5ec] pb-5 text-sm text-[#5f6877]">
-      <span className="font-medium text-[#164E50]">By Radhesh Agrawal</span>
+      <span className="font-medium text-[#164E50]">{display?.author ?? "By Radhesh Agrawal"}</span>
       <span aria-hidden="true">·</span>
       <span>Founder, Done For You</span>
       <span aria-hidden="true">·</span>
       <span>
-        Published <time dateTime={published}>{formatDate(published)}</time>
+        Published <time dateTime={published}>{display?.publishedDate ?? formatDate(published)}</time>
       </span>
       {showUpdated && (
         <>
           <span aria-hidden="true">·</span>
           <span>
-            Updated <time dateTime={updated}>{formatDate(updated)}</time>
+            {display?.updatedLabel ?? "Updated"} <time dateTime={updated}>{display?.updatedDate ?? formatDate(updated)}</time>
           </span>
         </>
       )}

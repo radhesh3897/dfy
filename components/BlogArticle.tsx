@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { ArticleByline } from "@/components/ArticleByline";
+import { ArticleByline, type ArticleBylineDisplay } from "@/components/ArticleByline";
 import { ButtonLink } from "@/components/ButtonLink";
 import { JsonLd } from "@/components/JsonLd";
 import { blogPosts, relatedArticleSlugs } from "@/data/blogPosts";
@@ -20,7 +20,12 @@ type BlogArticleProps = {
   contents: BlogContentsItem[];
   faqs: Faq[];
   children: ReactNode;
-  ctaTitle?: string;
+  labels?: {
+    byline?: ArticleBylineDisplay;
+    quickAnswer?: string;
+    contents?: string;
+  };
+  ctaTitle?: string | null;
   ctaText?: string;
   ctaLabel?: string;
 };
@@ -35,7 +40,7 @@ export function BlogSection({ id, title, children }: { id: string; title: string
 }
 
 export function BlogArticle({
-  path, title, description, category, published, updated, summary, contents, faqs, children,
+  path, title, description, category, published, updated, summary, contents, faqs, children, labels,
   ctaTitle = "Ready to connect your advertising to better leads?",
   ctaText = "Book a call with DFY to review your ads, landing pages, CRM stages, and follow-up. Bring your current reports so we can discuss what needs attention first.",
   ctaLabel = "Book a Call",
@@ -77,19 +82,19 @@ export function BlogArticle({
           <p className="mt-10 text-xs font-medium uppercase tracking-[0.16em] text-[#164E50] sm:mt-12">{category} · DFY Journal</p>
           <h1 id="article-title" className="mt-4 max-w-[1000px] text-[clamp(2.35rem,5.3vw,4.25rem)] font-medium leading-[1.06] tracking-[-0.045em] text-[#111827]">{title}</h1>
           <p className="mt-6 max-w-[760px] text-lg leading-8 text-[#5f6877] sm:text-xl">{description}</p>
-          <div className="mt-7"><ArticleByline published={published} updated={updated} /></div>
+          <div className="mt-7"><ArticleByline published={published} updated={updated} display={labels?.byline} /></div>
           <section aria-labelledby="quick-answer-heading" className="mt-8 rounded-[18px] border border-[#CDEECD] bg-[#EEF8EE] p-6 sm:p-8">
-            <p id="quick-answer-heading" className="text-xs font-medium uppercase tracking-[0.16em] text-[#164E50]">The quick answer</p>
+            <p id="quick-answer-heading" className="text-xs font-medium uppercase tracking-[0.16em] text-[#164E50]">{labels?.quickAnswer ?? "The quick answer"}</p>
             <p className="mt-3 max-w-[880px] text-lg leading-8 text-[#164E50] sm:text-xl sm:leading-9">{summary}</p>
             {contents[0] && <a href={`#${contents[0].id}`} className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-[#164E50] underline underline-offset-4">Explore the guide <span aria-hidden="true">↓</span></a>}
           </section>
         </header>
         <div className="mx-auto mt-10 grid max-w-[1040px] gap-10 lg:mt-14 lg:grid-cols-[224px_minmax(0,1fr)] lg:gap-14">
           <aside className="min-w-0">
-            <nav aria-label="On this page" className="rounded-[14px] border border-[#dfe6df] bg-[#fbfbf8] p-5 lg:sticky lg:top-36 lg:max-h-[calc(100dvh-164px)] lg:overflow-y-auto">
-              <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#164E50]">On this page</p>
+            <nav aria-label={labels?.contents ?? "On this page"} className="rounded-[14px] border border-[#dfe6df] bg-[#fbfbf8] p-5 lg:sticky lg:top-36 lg:max-h-[calc(100dvh-164px)] lg:overflow-y-auto">
+              <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#164E50]">{labels?.contents ?? "On this page"}</p>
               <ol className="mt-4 grid gap-1">
-                {contents.map((item, index) => <li key={item.id}><a href={`#${item.id}`} className="flex min-h-10 items-start gap-3 rounded-md py-2 text-sm leading-5 text-[#465163] transition hover:text-[#164E50] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#164E50]"><span aria-hidden="true" className="w-4 shrink-0 text-xs leading-5 text-[#5f6877]">{String(index + 1).padStart(2, "0")}</span>{item.label}</a></li>)}
+                {contents.map((item, index) => <li key={item.id}><a href={`#${item.id}`} className="flex min-h-10 items-start gap-3 rounded-md py-2 text-sm leading-5 text-[#465163] transition hover:text-[#164E50] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#164E50]"><span aria-hidden="true" className="w-4 shrink-0 text-xs leading-5 text-[#5f6877]">{String(index + 1).padStart(2, "0")}</span>{` ${item.label}`}</a></li>)}
               </ol>
             </nav>
           </aside>
@@ -101,12 +106,14 @@ export function BlogArticle({
             </section>
           </div>
         </div>
-        <section aria-labelledby="review-heading" className="mx-auto mt-14 max-w-[1040px] rounded-[18px] bg-[#164E50] p-7 text-white sm:mt-16 sm:p-10">
-          <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#88DE7B]">Talk to Done For You</p>
-          <h2 id="review-heading" className="mt-4 max-w-[680px] text-3xl font-medium leading-[1.12] tracking-[-0.035em] sm:text-4xl">{ctaTitle}</h2>
-          <p className="mt-4 max-w-[680px] text-base leading-7 text-white/80 sm:text-lg sm:leading-8">{ctaText}</p>
-          <ButtonLink href="/#free-audit-form" variant="light" className="mt-7 gap-2">{ctaLabel}<span aria-hidden="true">↗</span></ButtonLink>
-        </section>
+        {ctaTitle !== null && (
+          <section aria-labelledby="review-heading" className="mx-auto mt-14 max-w-[1040px] rounded-[18px] bg-[#164E50] p-7 text-white sm:mt-16 sm:p-10">
+            <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#88DE7B]">Talk to Done For You</p>
+            <h2 id="review-heading" className="mt-4 max-w-[680px] text-3xl font-medium leading-[1.12] tracking-[-0.035em] sm:text-4xl">{ctaTitle}</h2>
+            <p className="mt-4 max-w-[680px] text-base leading-7 text-white/80 sm:text-lg sm:leading-8">{ctaText}</p>
+            <ButtonLink href="/#free-audit-form" variant="light" className="mt-7 gap-2">{ctaLabel}<span aria-hidden="true">↗</span></ButtonLink>
+          </section>
+        )}
         <nav aria-label="Article navigation" className="mx-auto mt-8 grid max-w-[1040px] gap-4 border-t border-[#dfe6df] pt-6 sm:grid-cols-2">
           {previous ? <Link href={previous.href} className="rounded-lg border border-[#dfe6df] p-5 text-[#164E50]"><span className="block text-xs uppercase tracking-widest text-[#5f6877]">← Previous article</span><span className="mt-2 block text-base leading-7">{previous.title}</span></Link> : <Link href="/resources/blog" className="rounded-lg border border-[#dfe6df] p-5 text-[#164E50]">Browse all articles</Link>}
           {next ? <Link href={next.href} className="rounded-lg border border-[#dfe6df] p-5 text-[#164E50]"><span className="block text-xs uppercase tracking-widest text-[#5f6877]">Next article →</span><span className="mt-2 block text-base leading-7">{next.title}</span></Link> : <Link href="/resources/blog" className="rounded-lg border border-[#dfe6df] p-5 text-[#164E50]">Back to all articles</Link>}

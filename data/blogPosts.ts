@@ -28,9 +28,9 @@ export const blogPosts: BlogPost[] = [
     updated: "2026-10-18",
   },
   {
-    title: "Meta Ads Agency Cost in India: Fees, Ad Spend & Budget",
+    title: "Meta Ads Agency Cost",
     description:
-      "Separate agency fees from ad spend, compare pricing models, and build your budget with an itemized rupee example and a quote checklist.",
+      "Outline elements of a quote and then detail a rupee budget. Compare different ways of charging and use an example. Also, refer to an essential quote content list.",
     href: "/resources/blog/b2b-meta-ads-agency-cost-india",
     category: "Agency selection",
     date: "2026-06-27",
