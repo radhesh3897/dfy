@@ -44,7 +44,9 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
     notFound();
   }
 
-  const related = caseStudies.filter((item) => item.slug !== study.slug).slice(0, 3);
+  const relatedCopy = study.sectionCopy?.related;
+  const closingCopy = study.sectionCopy?.closing;
+  const related = relatedCopy?.cards ?? caseStudies.filter((item) => item.slug !== study.slug).slice(0, 3);
   const path = `/results/${study.slug}`;
 
   const articleSchema = {
@@ -77,7 +79,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
         <div className="container-wide grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center">
           <div>
             <div className="flex flex-wrap items-center gap-3">
-              <p className="eyebrow text-[#164E50]">{study.sector}</p>
+              <p className="eyebrow text-[#164E50]">{study.heroEyebrow ?? study.sector}</p>
               {study.heroSubtitle && <p className="text-xs font-medium text-[#465163]">{study.heroSubtitle}</p>}
               {study.badge ? (
                 <span className="rounded-full bg-[#164E50] px-3 py-1 text-xs font-semibold text-white">
@@ -185,7 +187,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
         </div>
       </section>
 
-      <Section tone="white" eyebrow="More results" title="Other DFY case studies">
+      <Section tone="white" eyebrow={relatedCopy?.eyebrow ?? "More results"} title={relatedCopy?.title ?? "Other DFY case studies"}>
         <div className="grid gap-5 md:grid-cols-3">
           {related.map((item) => (
             <Link
@@ -198,7 +200,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
               <p className="mt-3 text-sm font-semibold text-[#164E50]">{item.cardMetric}</p>
               <p className="mt-3 text-sm leading-6 text-[#4b4b4b]">{item.summary}</p>
               <span className="mt-auto inline-flex pt-6 text-sm font-black text-[#164E50] transition group-hover:text-[#050505]">
-                Read case study
+                {relatedCopy?.linkLabel ?? "Read case study"}
               </span>
             </Link>
           ))}
@@ -206,8 +208,9 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
       </Section>
 
       <CTASection
-        title={`Want results like ${study.brand}?`}
-        text="Book a call and we will review your ads, landing page, tracking, and CRM feedback loop, and show you where qualified pipeline is leaking."
+        eyebrow={closingCopy?.eyebrow}
+        title={closingCopy?.title ?? `Want results like ${study.brand}?`}
+        text={closingCopy?.text ?? "Book a call and we will review your ads, landing page, tracking, and CRM feedback loop, and show you where qualified pipeline is leaking."}
         buttonLabel="Book a Call"
         buttonHref="/free-audit"
       />
