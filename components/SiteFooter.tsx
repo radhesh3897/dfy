@@ -1,23 +1,24 @@
 import Link from "next/link";
 import Image from "next/image";
+import { ResultsPageText } from "@/components/ResultsPageText";
 import { locationPages } from "@/data/locationPages";
 
 const links = [
   { label: "Home", href: "/" },
   { label: "Results", href: "/results" },
   { label: "Resources", href: "/resources" },
-  { label: "All Blog Articles", href: "/resources/blog" },
+  { label: "All Blog Articles", resultsLabel: "Blog Articles", href: "/resources/blog" },
   { label: "Company", href: "/company" },
   { label: "B2B Lead Generation Agency", href: "/b2b-lead-generation-agency" },
-  { label: "B2B Meta Ads Agency", href: "/services/b2b-meta-ads-agency" },
-  { label: "Meta Ads for Service Businesses", href: "/services/meta-ads" },
-  { label: "Google Ads for Service Businesses", href: "/services/google-ads" },
+  { label: "B2B Meta Ads Agency", resultsLabel: "B2B Meta Advertising Agency", href: "/services/b2b-meta-ads-agency" },
+  { label: "Meta Ads for Service Businesses", resultsLabel: "Meta Advertising for Service Sector", href: "/services/meta-ads" },
+  { label: "Google Ads for Service Businesses", resultsLabel: "Google Advertising for Service Sector", href: "/services/google-ads" },
   { label: "CRM, Tracking & Nurture", href: "/services/crm-tracking-nurture" },
-  { label: "Lead Quality Improvement", href: "/lead-quality-improvement" },
-  { label: "Lead Quality Checklist", href: "/resources/lead-quality-checklist" },
+  { label: "Lead Quality Improvement", resultsLabel: "Lead Quality Enhancement", href: "/lead-quality-improvement" },
+  { label: "Lead Quality Checklist", resultsLabel: "Lead Quality Scoring", href: "/resources/lead-quality-checklist" },
   { label: "About Done For You", href: "/company/about" },
-  { label: "Our Process", href: "/company/process" },
-  { label: "Free Lead Quality Audit", href: "/#free-audit-form" },
+  { label: "Our Process", resultsLabel: "How We Work", href: "/company/process" },
+  { label: "Free Lead Quality Audit", resultsLabel: "Free Lead Quality Analysis", href: "/#free-audit-form" },
 ];
 
 export function SiteFooter() {
@@ -35,8 +36,10 @@ export function SiteFooter() {
             />
           </span>
           <p className="mt-4 max-w-md text-sm leading-6 text-neutral-600">
-            Paid acquisition systems for B2B and service businesses that care about lead quality,
-            sales readiness, and measurable funnel improvement.
+            <ResultsPageText
+              text="Paid acquisition systems for B2B and service businesses that care about lead quality, sales readiness, and measurable funnel improvement."
+              resultsText="Done For You are advanced B2B and service sector solution providers for companies wishing to improve lead quality and sales and in addition, analyse their sales funnelling."
+            />
           </p>
           <address className="mt-6 not-italic text-sm leading-6 text-neutral-600">
             <p className="font-semibold text-[#164E50]">Done For You</p>
@@ -60,7 +63,7 @@ export function SiteFooter() {
                 href={link.href}
                 className="text-sm font-semibold text-[#050505]/70 transition hover:text-[#050505]"
               >
-                {link.label}
+                {link.resultsLabel ? <ResultsPageText text={link.label} resultsText={link.resultsLabel} /> : link.label}
               </Link>
             ))}
           </div>
