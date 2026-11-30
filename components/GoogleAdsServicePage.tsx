@@ -14,35 +14,35 @@ type GoogleAdsServicePageProps = {
 
 const problemCards = [
   {
-    title: "Broad match is burning the budget",
-    text: "Budgets disappear on broad terms, competitor noise, and searches that were never close to buying.",
+    title: "Wastage via broad matching",
+    text: "Marketing is spent on too wide a match, along with irrelevant competitors and search terms which are not near to purchase point.",
     icon: "money",
   },
   {
-    title: "Conversion tracking stops at the form fill",
-    text: "The account reports leads, but the business still cannot see which searches became useful conversations.",
+    title: "Conversion monitoring ceases at the online form",
+    text: "Whilst the account may monitor leads, the business has no insight into which searches led to good discussions.",
     icon: "track",
     quote: "We know which keyword got the lead. We do not know if that lead was worth calling.",
   },
   {
-    title: "Your campaigns launched. Then nothing.",
-    text: "No structured testing, no search term review rhythm, and no clear roadmap after the first build.",
+    title: "Campaigns deployed, but then… nothing!",
+    text: "There is often no refinement schedule, search term review or post-deployment plan in addition to the initial account set-up.",
     icon: "launch",
   },
   {
-    title: "Your campaign structure is working against you",
-    text: "Budget, intent, brand demand, and service categories are mixed together, so the account cannot learn cleanly.",
+    title: "Account infrastructure is misaligned",
+    text: "Aspects such as budget, search interest, brand and service type are not correctly separated so the account is unable to effectively refine itself.",
     icon: "structure",
     quote: "The account spends every day, but no one can explain what is being learned.",
   },
   {
-    title: "You do not know where to start with Google Ads",
-    text: "Search, Performance Max, brand, competitor, YouTube, and remarketing all sound useful, but not all belong in phase one.",
+    title: "You’re unsure where to begin with Google Ads",
+    text: "Although search, Performance Max, brand, competitive, YouTube and remarketing all seem valuable, not all are suitable for initial deployment.",
     icon: "search",
   },
   {
-    title: "We have seen this pattern before",
-    text: "DFY rebuilds the system around search intent, landing page match, tracking, and sales feedback before scaling spend.",
+    title: "We have seen this before",
+    text: "DFY re-engineers accounts to ensure search interest, landing page relevance and sales intelligence are optimally aligned and then increases investment.",
     icon: "check",
     support: true,
   },
@@ -50,39 +50,33 @@ const problemCards = [
 
 const methodPhases = [
   {
-    title: "Audit & Foundation",
-    summary:
-      "We audit the account, funnel, tracking, and search demand before touching spend, so decisions start from data, not guesses.",
+    title: "Audit & foundations",
+    summary: "Before deploying investment we analyse the account, funnel, monitoring and search interest so decisions are based on fact rather than assumption.",
     icon: "search",
   },
   {
-    title: "Strategy & Architecture",
-    summary:
-      "We structure the account around real search intent, service categories, and budget control so it can learn cleanly.",
+    title: "Strategy & infrastructure",
+    summary: "An account is organised by search interest and service type, alongside budget management, to allow effective refinement.",
     icon: "structure",
   },
   {
-    title: "Creative & Landing Pages",
-    summary:
-      "We match ad copy, offers, and landing pages so high-intent clicks land on a page built to convert.",
+    title: "Advertising & landing pages",
+    summary: "Advertising, offer and landing page relevance is aligned so that high-interest searchers engage with a conversion-focused landing page.",
     icon: "page",
   },
   {
-    title: "Launch & Testing",
-    summary:
-      "Campaigns launch with a clear testing roadmap, early signal checks, and controlled changes, not set-and-forget.",
+    title: "Deployment & refinement",
+    summary: "A defined refinement programme, initial intelligence gathering and controlled refinement all underpin our deployment approach – rather than a passive deployment model.",
     icon: "launch",
   },
   {
-    title: "Optimization & Reporting",
-    summary:
-      "We tie spend to qualified leads and sales feedback, then optimize on what actually drives pipeline.",
+    title: "Refinement & reporting",
+    summary: "Investment is linked to quality leads and sales intelligence. Refinement is then undertaken based on factors influencing lead generation.",
     icon: "chart",
   },
   {
-    title: "Scaling & Compounding",
-    summary:
-      "Once a campaign proves it produces qualified pipeline, we scale budget and expand into new demand with control.",
+    title: "Investment increase & diversification",
+    summary: "Following validation that a campaign is successfully generating quality leads, investment is increased and new search interest areas are entered in a controlled manner.",
     icon: "rocket",
   },
 ];
@@ -90,57 +84,57 @@ const methodPhases = [
 const campaignTypes = [
   {
     title: "Google Search Ads",
-    text: "Capture active buyers searching for your service with keyword and intent-led campaigns.",
-    bestFor: "High intent",
+    text: "Deploy search interest and keyword focussed advertising to engage actively searching customers in search for your service.",
+    bestFor: "High interest",
     useCase: "Bottom-of-funnel demand",
     icon: "search",
   },
   {
     title: "Performance Max",
-    text: "Use Google inventory carefully when tracking and creative inputs are ready.",
-    bestFor: "Scaled coverage",
+    text: "Deploy Google assets once monitoring and advertising refinement are in place.",
+    bestFor: "Extensive reach",
     useCase: "Qualified conversion volume",
     icon: "chart",
   },
   {
     title: "Google Display Network",
-    text: "Stay visible with audiences that need more education before they convert.",
-    bestFor: "Awareness support",
+    text: "Continue to engage people who require further information before they are ready to convert.",
+    bestFor: "Informational",
     useCase: "Warm audience building",
     icon: "display",
   },
   {
-    title: "YouTube Ads",
-    text: "Explain offers and objections with video before buyers compare options.",
-    bestFor: "Education",
+    title: "YouTube Advertising",
+    text: "Present information regarding both service offering and its counterpoints to inform purchasers’ decision making.",
+    bestFor: "Informational",
     useCase: "Trust and demand creation",
     icon: "play",
   },
   {
     title: "Remarketing",
-    text: "Bring back visitors with relevant proof, service reminders, and stronger next steps.",
-    bestFor: "Warm demand",
+    text: "Re-engage website visitors with pertinent evidence, service re-reminder and improved progression routes.",
+    bestFor: "Warm interest",
     useCase: "Intent recovery",
     icon: "refresh",
   },
   {
     title: "Brand Search",
-    text: "Protect your brand demand and route high-intent branded searches to the right page.",
-    bestFor: "Brand protection",
+    text: "Secure brand search interest and ensure that high-interest brand searches are directed to the correct web page.",
+    bestFor: "Brand security",
     useCase: "Direct demand capture",
     icon: "shield",
   },
   {
-    title: "Competitor Search",
-    text: "Test competitor-adjacent demand carefully with clear positioning and budget controls.",
-    bestFor: "Comparison intent",
+    title: "Competitive Search",
+    text: "Refine and control investment to carefully analyse interest in areas related to competing services.",
+    bestFor: "Comparative interest",
     useCase: "Market capture",
     icon: "target",
   },
   {
-    title: "Demand Gen",
-    text: "Support future search demand with visual placements when the funnel is ready.",
-    bestFor: "Demand creation",
+    title: "Demand Generation",
+    text: "Deploy visual assets to stimulate future search interest when your funnel is suitably developed.",
+    bestFor: "Generating interest",
     useCase: "Top-of-funnel learning",
     icon: "spark",
   },
@@ -149,12 +143,12 @@ const campaignTypes = [
 const results = [
   {
     brand: "NMIMS",
-    headline: "Online MBA ads focused on career progression and admissions.",
-    text: "The ads spoke to working professionals considering their next career step. Client feedback reported better lead quality, less wasted spend, and clearer revenue impact.",
+    headline: "Online MBA - career development and application.",
+    text: "Advertising was developed to engage working professionals and encourage them to consider their career development. Client feedback demonstrated that lead quality had improved, wastage had been reduced and there was greater clarity in relation to revenue impact.",
     metrics: [
-      ["Improved", "lead quality"],
-      ["Reduced", "wasted spend"],
-      ["Clearer", "revenue impact"],
+      ["Enhanced", "lead quality"],
+      ["Reduced", "wastage"],
+      ["Greater", "revenue understanding"],
     ],
     creative: "/creative/in-house-creative-04.png",
     icon: "A",
@@ -185,45 +179,45 @@ const results = [
 
 const whyCards = [
   {
-    title: "Built for service businesses and B2B buying behavior",
-    text: "Campaigns are structured around how your customers search, compare, enquire, and convert.",
+    title: "Tailored for service and B2B purchasing",
+    text: "Accounts are organised in line with how your clients search, analyse, inquire and convert.",
     icon: "target",
   },
   {
-    title: "Leads that turn into revenue",
-    text: "We optimize toward qualified leads, booked conversations, and clearer acquisition economics.",
+    title: "Leads to sales",
+    text: "Optimisation is undertaken to maximise quality lead, booking and client acquisition understanding.",
     icon: "chart",
   },
   {
-    title: "Transparent and performance-first",
-    text: "Clear reporting, open communication, and decisions backed by search and sales data.",
+    title: "Open and impactful",
+    text: "Reporting is provided and there is open communication. Decisions are informed by search and sales intelligence.",
     icon: "track",
   },
 ];
 
 const industries = [
-  "Home Services",
-  "Legal Services",
+  "Home services",
+  "Legal services",
   "Medical & Dental",
   "Real Estate",
   "Coaching",
-  "Financial Services",
+  "Financial services",
 ];
 
 const benefits = [
   {
-    title: "Proven process",
-    text: "A repeatable system for audit, architecture, launch, testing, and optimization.",
+    title: "Consistent procedure",
+    text: "A standardised auditing, infrastructure, deployment, refinement and optimisation process is followed.",
     icon: "badge",
   },
   {
-    title: "Dedicated experts",
-    text: "Specialists who understand Google Ads, search intent, landing pages, and reporting.",
+    title: "Sector specialists",
+    text: "Our team comprises experts in Google Ads, search interest, landing pages and reporting.",
     icon: "shield",
   },
   {
-    title: "Scalable results",
-    text: "Campaign decisions are made from quality signals before spend is scaled.",
+    title: "Capable of scaling",
+    text: "Investment decisions are taken based on quality intelligence and investment is then increased accordingly.",
     icon: "rocket",
   },
 ];
@@ -257,16 +251,16 @@ const testimonials = [
 
 const fitItems = {
   strong: [
-    "You already spend on Google Ads or plan to start soon",
-    "You need better quality leads, not just more form fills",
-    "You want clearer measurement from click to pipeline",
-    "You need a structured testing and optimization system",
+    "You currently, or intend to, invest in Google Ads",
+    "You wish to boost lead quality (not just form completion)",
+    "You desire greater understanding of the click to lead generation flow",
+    "You require a refinement and optimisation process",
   ],
   weak: [
-    "You want instant miracles without funnel improvements",
-    "You have no capacity to follow up leads quickly",
-    "You only care about the cheapest clicks",
-    "You are not ready to improve the full sales path",
+    "You seek immediate transformation without funnel enhancement",
+    "You lack the ability to promptly follow up on leads",
+    "Price is your only concern",
+    "Or you are not yet prepared to enhance your end-to-end sales function",
   ],
 };
 
@@ -294,23 +288,19 @@ function HeroSection() {
       <div className="container-wide">
         <div className="grid gap-10 lg:grid-cols-[0.94fr_1.06fr] lg:items-center">
           <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-[#CDEECD] bg-white px-4 py-2 text-sm font-medium uppercase tracking-[0.12em] text-[#164E50]">
-              <span className="size-2 rounded-full bg-[#88DE7B]" />
-              Google Ads
-            </p>
             <h1 className="mt-7 max-w-[760px] text-[clamp(2.75rem,8vw,5.25rem)] font-medium leading-[0.98] tracking-[-0.06em] text-[#164E50]">
-              The Google Ads agency that turns search into pipeline.
+              Google Ads
             </h1>
             <p className="mt-7 max-w-[690px] text-lg leading-8 tracking-[-0.01em] text-[#465163] sm:text-xl sm:leading-9">
-              We build, manage, and optimize Google Ads campaigns for service businesses and B2B teams, engineered to generate qualified leads and measurable growth.
+              We develop, manage and refine Google Ads to create a service and B2B advertising solution that delivers quality leads and growth.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <ButtonLink href="/#free-audit-form" className="min-h-[58px] rounded-md px-7 text-base sm:text-lg">
-                Book a strategy call
+                Book strategy call
                 <span className="ml-3" aria-hidden="true">-&gt;</span>
               </ButtonLink>
               <ButtonLink href="#google-ads-method" variant="secondary" className="min-h-[58px] rounded-md border-[#164E50] px-7 text-base text-[#164E50] sm:text-lg">
-                See how it works
+                View case
                 <span className="ml-3" aria-hidden="true">-&gt;</span>
               </ButtonLink>
             </div>
@@ -319,14 +309,14 @@ function HeroSection() {
         </div>
         <div className="mt-10 flex flex-wrap items-center gap-3">
           <span className="flex h-16 items-center justify-center rounded-[12px] border border-[#e4e8e5] bg-white px-4">
-            <Image src="/badges/meta-business-partner.png" alt="Meta Business Partner badge" width={400} height={205} className="h-11 w-auto" />
+            <Image src="/badges/meta-business-partner.png" alt="Meta Business Partner" width={400} height={205} className="h-11 w-auto" />
           </span>
           <span className="flex h-16 items-center justify-center rounded-[12px] border border-[#e4e8e5] bg-white px-4">
-            <Image src="/badges/google-partner.png" alt="Google Partner badge" width={600} height={287} className="h-11 w-auto" />
+            <Image src="/badges/google-partner.png" alt="Google Partner" width={600} height={287} className="h-11 w-auto" />
           </span>
         </div>
         <div className="mt-6 grid gap-4 border-y border-[#e4e8e5] py-6 sm:grid-cols-2 lg:grid-cols-4">
-          {["Conversion & CRM tracking", "Qualified-lead reporting", "Search intent targeting", "Weekly optimization"].map((item) => (
+          {["Conversion & CRM monitoring", "Quality lead reporting", "Search interest", "Refinement"].map((item) => (
             <div key={item} className="flex items-center gap-3 text-[#7a838f]">
               <IconBadge icon="check" small />
               <span className="text-sm font-medium uppercase tracking-[0.08em]">{item}</span>
@@ -345,7 +335,7 @@ function GoogleAdsHeroVisual() {
         <div className="rounded-[16px] border border-[#e4e8e5] bg-[#fbfbf8] p-5">
           <div className="flex items-center gap-3 rounded-full border border-[#dfe6df] bg-white px-4 py-3">
             <span className="grid size-9 place-items-center rounded-full bg-[#EEF8EE] text-lg font-medium text-[#164E50]">G</span>
-            <span className="text-base text-[#111827]">plumber near me</span>
+            <span className="text-base text-[#111827]">Plumber nearby</span>
             <span className="ml-auto text-[#667085]">
               <MiniIcon icon="mic" />
             </span>
@@ -353,10 +343,10 @@ function GoogleAdsHeroVisual() {
           <div className="mt-5 rounded-[14px] border border-[#dfe6df] bg-white p-5">
             <p className="text-sm font-medium text-[#111827]">Sponsored</p>
             <h2 className="mt-4 text-2xl font-medium leading-tight tracking-[-0.04em] text-[#164E50]">
-              24/7 licensed service near you
+              24/7 available, licensed local service
             </h2>
             <p className="mt-3 text-base leading-7 text-[#465163]">
-              Fast response. Clear pricing. Built for high-intent enquiries.
+              Quick, transparent and high-intent focussed.
             </p>
           </div>
           <div className="mt-5 space-y-3">
@@ -371,10 +361,10 @@ function GoogleAdsHeroVisual() {
         </div>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-1">
           {[
-            ["Clicks", "Tracked", "Search demand"],
-            ["Conversions", "Tracked", "Lead actions"],
-            ["Cost / conv.", "Tracked", "Efficiency"],
-            ["Qualified leads", "Tracked", "CRM signal"],
+            ["Clicks", "Monitored", "Search interest"],
+            ["Conversions", "Monitored", "Lead activity"],
+            ["Cost/lead", "Monitored", "Efficiency"],
+            ["Quality leads", "Monitored", "CRM feed"],
           ].map(([label, value, sub], index) => (
             <article key={label} className={index === 3 ? "rounded-[14px] bg-[#164E50] p-3 text-white sm:p-4" : "rounded-[14px] border border-[#e4e8e5] bg-white p-3 sm:p-4"}>
               <p className={index === 3 ? "text-sm text-white/70" : "text-sm text-[#667085]"}>{label}</p>
@@ -387,8 +377,8 @@ function GoogleAdsHeroVisual() {
       </div>
       <div className="mt-4 flex flex-wrap items-center gap-3 rounded-[12px] border border-[#CDEECD] bg-[#EEF8EE] p-4 text-sm font-medium text-[#164E50]">
         <span className="grid size-8 place-items-center rounded-full bg-white">G</span>
-        Google Ads + CRM tracking
-        <span className="rounded-full bg-white px-3 py-1 text-xs">Optimized for quality</span>
+        Google Ads & CRM monitoring
+        <span className="rounded-full bg-white px-3 py-1 text-xs">Quality optimised</span>
       </div>
     </div>
   );
@@ -412,12 +402,12 @@ function ProblemSection() {
       <div className="container-wide">
         <div className="grid gap-10 lg:grid-cols-[0.82fr_0.38fr] lg:items-start">
           <header>
-            <p className="text-sm font-medium uppercase tracking-[0.24em] text-[#88DE7B]">The problem</p>
+            <p className="text-sm font-medium uppercase tracking-[0.24em] text-[#88DE7B]">Issue</p>
             <h2 className="mt-6 max-w-[880px] text-[clamp(2.5rem,7vw,5.1rem)] font-medium leading-[1.02] tracking-[-0.055em]">
-              Most B2B Google Ads do not fail because of budget. <span className="text-[#88DE7B]">They fail because of how the account is built.</span>
+              Contrary to popular belief, most B2B Google Ads issues are not down to budgets. <span className="text-[#88DE7B]">Instead, they stem from an ill-suited account.</span>
             </h2>
             <p className="mt-6 max-w-[760px] text-lg leading-8 text-white/72 sm:text-xl">
-              It is not about spending more. It is about having the right system in place to attract high-intent buyers and turn clicks into revenue.
+              Whilst budget is important, it is the appropriate infrastructure that ensures high-intent customers are attracted and that customer engagement is converted into sales.
             </p>
           </header>
           <div className="hidden min-h-[260px] place-items-center rounded-full border border-[#CDEECD]/20 bg-[#164E50]/20 text-[#88DE7B] lg:grid">
@@ -478,12 +468,12 @@ function MethodSection() {
     <section id="google-ads-method" className="bg-white py-16 text-[#050505] sm:py-20 lg:py-24">
       <div className="container-wide">
         <header className="mx-auto max-w-[960px] text-center">
-          <p className="text-sm font-medium uppercase tracking-[0.24em] text-[#164E50]">Our method</p>
+          <p className="text-sm font-medium uppercase tracking-[0.24em] text-[#164E50]">Our solution</p>
           <h2 className="mt-6 text-[clamp(2.35rem,6.5vw,4.5rem)] font-medium leading-[1.02] tracking-[-0.055em]">
-            How we run Google Ads for <span className="text-[#88DE7B]">service businesses.</span>
+            Our Google Ads service for <span className="text-[#88DE7B]">services businesses.</span>
           </h2>
           <p className="mt-5 text-lg leading-8 text-[#465163] sm:text-xl">
-            A six-step system that turns search demand into qualified pipeline.
+            Six stage methodology for converting search interest into quality leads.
           </p>
         </header>
 
@@ -552,13 +542,13 @@ function CampaignMixSection() {
         <header className="mx-auto max-w-[1000px] text-center">
           <p className="mx-auto inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-medium uppercase tracking-[0.12em] text-[#88DE7B]">
             <MiniIcon icon="check" />
-            Full-service DFY
+            End-to-end DFY
           </p>
           <h2 className="mt-7 text-[clamp(2.3rem,6.5vw,4.4rem)] font-medium leading-[1.02] tracking-[-0.055em]">
-            Every Google Ads campaign type that matters, managed as one system.
+            All key Google Ads solutions are managed within one integrated service.
           </h2>
           <p className="mx-auto mt-5 max-w-[820px] text-lg leading-8 text-white/78 sm:text-xl">
-            Not every account should run every format from day one. We plan the campaign mix around search intent, tracking quality, budget, and funnel readiness.
+            Whilst not all accounts should deploy all Google Ads formats from the outset, we define the ideal combination for an account, taking into consideration search interest, monitoring quality, budget and funnel suitability.
           </p>
         </header>
         <div
@@ -582,7 +572,7 @@ function CampaignMixSection() {
                   <h3 className="text-2xl font-medium tracking-[-0.04em]">{campaign.title}</h3>
                   <p className="mt-3 text-base leading-7 text-[#465163]">{campaign.text}</p>
                   <p className="mt-5 inline-flex rounded-full bg-[#EEF8EE] px-4 py-2 text-sm font-medium text-[#164E50]">
-                    Best for: {campaign.bestFor}
+                    Ideal for: {campaign.bestFor}
                   </p>
                 </div>
               </div>
@@ -603,13 +593,13 @@ function ResultsSection() {
       <div className="container-wide">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
-            <p className="text-sm font-medium uppercase tracking-[0.18em] text-[#164E50]">Results that matter</p>
+            <p className="text-sm font-medium uppercase tracking-[0.18em] text-[#164E50]">Impact</p>
             <h2 className="mt-6 text-[clamp(2.4rem,6.5vw,4.8rem)] font-medium leading-[1.02] tracking-[-0.055em]">
-              The proof is in the pipeline.
+              Pipeline is the indicator of success.
             </h2>
           </div>
           <ButtonLink href="/results" variant="secondary" className="w-fit rounded-md border-[#164E50] px-7 text-base text-[#164E50]">
-            Explore all results
+            See all impact
           </ButtonLink>
         </div>
         <div className="mt-10 grid gap-5 lg:grid-cols-[1fr_270px]">
@@ -631,14 +621,14 @@ function ResultsSection() {
                   ))}
                 </div>
                 <Link href="/results" className="mt-8 inline-flex items-center gap-3 text-lg font-medium text-[#164E50]">
-                  View all results
-                  <span aria-hidden="true">-&gt;</span>
+                  See all impact
+                  <span aria-hidden="true">→</span>
                 </Link>
               </div>
               {active.creative ? (
                 <Image
                   src={active.creative}
-                  alt="NMIMS Online MBA ad creative"
+                  alt="NMIMS Online MBA advertising"
                   width={1080}
                   height={1080}
                   className="mx-auto h-auto w-full max-w-[420px] rounded-[14px]"
@@ -678,13 +668,13 @@ function WhyChooseSection() {
       <div className="container-wide">
         <div className="grid gap-10 lg:grid-cols-[0.86fr_1.14fr]">
           <div>
-            <p className="text-sm font-medium uppercase tracking-[0.18em] text-[#164E50]">Why businesses choose DFY</p>
+            <p className="text-sm font-medium uppercase tracking-[0.18em] text-[#164E50]">Why choose DFY?</p>
             <span className="mt-4 inline-block h-1 w-16 rounded-full bg-[#88DE7B]" />
             <h2 className="mt-7 text-[clamp(2.35rem,6.5vw,4.4rem)] font-medium leading-[1.02] tracking-[-0.055em]">
-              Why service businesses choose us for Google Ads.
+              Why service businesses choose DFY for their Google Ads.
             </h2>
             <p className="mt-6 max-w-[680px] text-lg leading-8 text-[#465163]">
-              We run Google Ads that bring in the right leads, lower wasted spend, and improve your visibility from search to sales outcome.
+              We deploy Google Ads which attract quality leads, reduce wastage, and enhance search to sales flow.
             </p>
             <div className="mt-8 space-y-3">
               {whyCards.map((card) => (
@@ -700,7 +690,7 @@ function WhyChooseSection() {
           </div>
           <div className="space-y-5">
             <article className="rounded-[18px] border border-[#dfe6df] bg-white p-6 shadow-[0_18px_55px_rgba(22,78,80,0.06)]">
-              <h3 className="text-2xl font-medium tracking-[-0.04em]">Industries we serve</h3>
+              <h3 className="text-2xl font-medium tracking-[-0.04em]">Sectors</h3>
               <div className="mt-6 grid gap-4 sm:grid-cols-3">
                 {industries.map((industry) => (
                   <div key={industry} className="rounded-[12px] border border-[#dfe6df] bg-[#fbfbf8] p-4 text-center">
@@ -726,8 +716,8 @@ function WhyChooseSection() {
         </div>
         <div className="mt-9 flex justify-center">
           <ButtonLink href="/#free-audit-form" className="min-h-[58px] rounded-md px-10 text-lg">
-            Book a strategy call
-            <span className="ml-4" aria-hidden="true">-&gt;</span>
+            Book strategy call
+            <span className="ml-4" aria-hidden="true">→</span>
           </ButtonLink>
         </div>
       </div>
@@ -743,7 +733,7 @@ function TestimonialsSection() {
     <section className="bg-[#EEF8EE] py-16 text-[#050505] sm:py-20 lg:py-24">
       <div className="container-wide">
         <h2 className="mx-auto max-w-[820px] text-center text-[clamp(2.2rem,6vw,3.8rem)] font-medium leading-[1.05] tracking-[-0.045em]">
-          What marketing leaders say about working with us.
+          Testimonials
         </h2>
         <div className="mx-auto mt-9 max-w-[900px] overflow-hidden rounded-[18px] border border-[#CDEECD] bg-white shadow-[0_22px_70px_rgba(22,78,80,0.08)]">
           <div key={active.brand} className="tab-panel-enter px-6 py-10 text-center sm:px-12">
@@ -794,15 +784,15 @@ function FitSection() {
       <div className="container-wide">
         <header className="mx-auto max-w-[820px] text-center">
           <h2 className="text-[clamp(2.35rem,6vw,4rem)] font-medium leading-[1.05] tracking-[-0.055em]">
-            If any of these hit you, let us talk.
+            If any of the above apply to you then please get in touch.
           </h2>
           <p className="mt-5 text-lg leading-8 text-[#465163]">
-            The best Google Ads work happens when the campaign, landing page, tracking, and sales team are pointed at the same outcome.
+            Optimal Google Ads deployment requires that advertising, landing pages, monitoring and sales functions are all geared towards the same goal.
           </p>
         </header>
         <div className="mt-10 grid gap-6 lg:grid-cols-2">
-          <FitCard title="We are a strong fit if..." items={fitItems.strong} positive />
-          <FitCard title="Probably not a fit if..." items={fitItems.weak} />
+          <FitCard title="DFY is a good choice if:" items={fitItems.strong} positive />
+          <FitCard title="Unlikely to be a good choice if:" items={fitItems.weak} />
         </div>
       </div>
     </section>
@@ -816,7 +806,7 @@ function FaqSection({ faqs }: { faqs: Faq[] }) {
         <header className="max-w-[820px]">
           <p className="text-sm font-medium uppercase tracking-[0.18em] text-[#164E50]">FAQ</p>
           <h2 className="mt-6 text-[clamp(2.3rem,6vw,4rem)] font-medium leading-[1.05] tracking-[-0.055em]">
-            Google Ads questions, answered plainly.
+            Common Google Ads queries.
           </h2>
         </header>
         <div className="mt-10">
@@ -853,7 +843,7 @@ function CampaignMockup({ icon, title, index }: { icon: string; title: string; i
       <div className="flex items-center gap-2">
         <span className="grid size-6 place-items-center rounded-full bg-[#EEF8EE] text-[11px] font-medium text-[#164E50]">G</span>
         <span className="text-sm font-medium text-[#164E50]">{title}</span>
-        <span className="ml-auto text-[#667085]">...</span>
+        <span className="ml-auto text-[#667085]">…</span>
       </div>
       <div className="mt-4 grid min-h-[150px] place-items-center rounded-[10px] bg-white">
         <div className={`grid size-20 place-items-center rounded-[18px] ${index % 2 === 0 ? "bg-[#EEF8EE] text-[#164E50]" : "bg-[#164E50] text-white"}`}>
@@ -896,15 +886,15 @@ function DashboardVisual() {
 
 function TeamEngineCard() {
   const team = [
-    ["Account strategist", "Builds strategy and roadmap", "Strategy"],
-    ["Google Ads specialist", "Builds and optimizes campaigns", "Execution"],
-    ["Conversion analyst", "Turns clicks into qualified leads", "Optimization"],
-    ["Client success lead", "Reports insights and support", "Support"],
+    ["Account strategist", "Develops strategy and plan", "Strategy"],
+    ["Google Ads expert", "Develops and refines advertising", "Execution"],
+    ["Conversion analyst", "Converts website traffic into quality leads", "Optimisation"],
+    ["Client success leader", "Shares intelligence and provides support", "Support"],
   ];
 
   return (
     <article className="rounded-[18px] border border-[#dfe6df] bg-white p-6 shadow-[0_18px_55px_rgba(22,78,80,0.06)]">
-      <h3 className="text-2xl font-medium tracking-[-0.04em]">Our team, your growth engine</h3>
+      <h3 className="text-2xl font-medium tracking-[-0.04em]">Our team – your growth engine</h3>
       <div className="mt-6 space-y-3">
         {team.map(([role, text, tag], index) => (
           <div key={role} className="flex flex-col gap-3 rounded-[12px] border border-[#e4e8e5] p-4 sm:flex-row sm:items-center">
