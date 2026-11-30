@@ -14,6 +14,7 @@ export type CaseStudy = CaseStudyCard & {
   badge?: string;
   heroEyebrow?: string;
   heroSubtitle?: string;
+  heroSummary?: string;
   sectionCopy?: {
     challenge: { eyebrow: string; title: string };
     approach: { eyebrow: string; title: string };
@@ -28,7 +29,7 @@ export type CaseStudy = CaseStudyCard & {
   challenge: string;
   approach: string[];
   result: string;
-  quote?: { text: string; name: string; role: string };
+  quote?: { text: string; name: string; role: string; separator?: string };
   heroImage: CaseStudyImage;
   proofImages: CaseStudyImage[];
   datePublished: string;
@@ -87,41 +88,81 @@ export const caseStudies: CaseStudy[] = [
     slug: "nmims",
     brand: "NMIMS",
     sector: "Online MBA lead generation",
-    title: "NMIMS: Ad creative for online MBA enquiries",
+    title: "NMIMS – online MBA awareness and admissions",
+    heroSummary:
+      "Our online MBA advertising focussed around career development and admissions. Clients observed that lead quality had been enhanced, there was less inefficient spending and there was also greater transparency around the financial return on marketing investment.",
     metaTitle: "NMIMS Case Study: Online MBA Ad Creative",
     metaDescription:
       "See Done For You's NMIMS online MBA ad creative and client feedback on lead quality, ad spend, and revenue visibility.",
     summary:
       "Online MBA ads used career progression and admissions messaging. Client feedback reported better lead quality, less wasted spend, and clearer revenue impact.",
     cardMetric: "Online MBA campaign",
+    sectionCopy: {
+      challenge: { eyebrow: "Challenge", title: "Understanding NMIMS’ challenge" },
+      approach: { eyebrow: "DFY’s solution", title: "Methodology" },
+      resultsEyebrow: "Outcomes",
+      related: {
+        eyebrow: "Further outcomes",
+        title: "Additional DFY case studies",
+        linkLabel: "View case study",
+        cards: [
+          {
+            slug: "hobfit",
+            brand: "Hobfit",
+            sector: "Fitness and gym lead generation",
+            cardMetric: "3.8× ROAS · Profit of ₹28L+",
+            summary:
+              "A Shark Tank India fitness brand increased its ROAS 3.8x and generated profits in excess of ₹28L by optimising Meta Ads for real, not low cost, member sign up.",
+          },
+          {
+            slug: "talentz",
+            brand: "TalentZ",
+            sector: "Overseas recruitment lead generation",
+            cardMetric: "Qualified leads 23% ➝ 63%",
+            summary:
+              "New overseas registrations automatically entered a common tracking system. TalentZ successfully boosted qualified leads to 63% (4.8x ROI).",
+          },
+          {
+            slug: "reliance-animation",
+            brand: "Reliance Animation",
+            sector: "EdTech lead generation",
+            cardMetric: "Investment increased from ₹1L to ₹14.5L (14× ROAS)",
+            summary:
+              "Within one month, 2,645 paid clicks from a combined Google and Meta advertising campaign generated 100+ leads which resulted in almost 14x return on advertising investment.",
+          },
+        ],
+      },
+    },
     metrics: [
-      { value: "Improved", label: "Lead quality" },
-      { value: "Reduced", label: "Wasted spend" },
-      { value: "Clearer", label: "Revenue impact" },
+      { value: "Better", label: "Leads" },
+      { value: "Less", label: "Inefficient expenditure" },
+      { value: "Greater", label: "Transparency of financial return" },
     ],
     challenge:
-      "The ads needed to communicate why an online MBA was relevant to working professionals considering their next career step.",
+      "It was essential that the advertising illustrated the value of an online MBA for those in careers and seeking new career direction.",
     approach: [
-      "Showed how an online MBA could support career progression and a move into leadership.",
-      "Used different angles for working professionals and people already looking for admissions information.",
-      "Gave prospective students a clear next step with an application or enquiry call to action.",
+      "Demonstrate the value of the online MBA for career development and leadership transition.",
+      "Tailor advertising to suit both career-focused individuals and those who want admissions information.",
+      "Encourage potential customers to either apply or contact someone for further information.",
     ],
     result:
-      "Client feedback highlighted improved lead quality, less wasted spend, and a clearer view of the campaign’s revenue impact.",
+      "As previously mentioned, clients saw that lead quality was enhanced, there was less inefficient expenditure and there was also greater understanding around the financial return on a marketing investment.",
     quote: {
       text:
         "What stood out most was the quality of the system DFY built for us. Lead quality improved, wasted spend reduced, and the revenue impact became much more visible. Their processes and execution are phenomenal.",
       name: "Manish Agrawal",
       role: "NMIMS",
+      separator: " – ",
     },
     heroImage: {
       src: "/creative/in-house-creative-04.png",
-      alt: "NMIMS Online MBA ad with the headline Stop Reporting, Start Leading",
+      alt: "NMIMS’ ‘Stop Reporting, Start Leading’ Online MBA ad",
     },
     proofImages: [
-      { src: "/creative/in-house-creative-01.png", alt: "NMIMS Online MBA career progression ad" },
+      { src: "/creative/in-house-creative-01.png", alt: "NMIMS’ Online MBA career development advertising" },
     ],
     datePublished: "2026-11-24",
+    dateModified: "2026-11-30",
   },
   {
     slug: "talentz",

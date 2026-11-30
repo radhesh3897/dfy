@@ -90,7 +90,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             <h1 className="mt-5 text-[clamp(2.3rem,5.5vw,4rem)] font-black leading-[1.02] tracking-[-0.04em]">
               {study.title}
             </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-[#465163]">{study.summary}</p>
+            <p className="mt-6 max-w-2xl text-lg leading-8 text-[#465163]">{study.heroSummary ?? study.summary}</p>
             <div className="mt-8 grid gap-3 sm:grid-cols-3">
               {study.metrics.map((metric) => (
                 <div key={metric.label} className="rounded-[12px] border border-[#CDEECD] bg-white p-4">
@@ -178,7 +178,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                   <p className="text-xl font-medium leading-8 text-white">&ldquo;{study.quote.text}&rdquo;</p>
                   <footer className="mt-5 text-sm font-medium text-[#88DE7B]">
                     {study.quote.name}
-                    <span className="text-white/60"> &middot; {study.quote.role}</span>
+                    <span className="text-white/60">{study.quote.separator ?? " · "}{study.quote.role}</span>
                   </footer>
                 </blockquote>
               ) : null}
