@@ -221,7 +221,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
         eyebrow={closingCopy?.eyebrow}
         title={closingCopy?.title ?? `Want results like ${study.brand}?`}
         text={closingCopy?.text ?? "Book a call and we will review your ads, landing page, tracking, and CRM feedback loop, and show you where qualified pipeline is leaking."}
-        buttonLabel="Book a Call"
+        buttonLabel={closingCopy?.buttonLabel ?? "Book a Call"}
         buttonHref="/free-audit"
       />
     </>

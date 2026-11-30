@@ -27,7 +27,7 @@ export type CaseStudy = CaseStudyCard & {
     approach: { eyebrow: string; title: string };
     resultsEyebrow: string;
     related?: { eyebrow: string; title: string; linkLabel: string; cards: CaseStudyCard[] };
-    closing?: { eyebrow: string; title: string; text: string };
+    closing?: { eyebrow?: string; title: string; text: string; buttonLabel?: string };
   };
   title: string;
   metaTitle: string;
@@ -56,6 +56,11 @@ export const caseStudies: CaseStudy[] = [
       challenge: { eyebrow: "The problem", title: "Issues faced by Hobfit" },
       approach: { eyebrow: "How DFY helped", title: "Our method" },
       resultsEyebrow: "Outcomes",
+      closing: {
+        title: "Would you like to achieve the same as Hobfit?",
+        text: "We can analyse your advertising, web page, analytics and CRM re-action and identify where your lead generation is being lost.",
+        buttonLabel: "Book A Call",
+      },
     },
     title: "Hobfit – 3.8x ROAS and >₹28L profit via Meta Ads",
     metaTitle: "Hobfit Case Study: 3.8x ROAS Fitness Lead Generation",
