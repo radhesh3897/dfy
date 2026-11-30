@@ -181,9 +181,9 @@ export const blogPosts: BlogPost[] = [
     updated: "2026-10-18",
   },
   {
-    title: "How to Improve Lead Quality from Meta Ads",
+    title: "How to improve lead quality from Meta Ads",
     description:
-      "Poor lead quality from Meta Ads is almost always fixable. Here are the five specific changes that improve lead quality for B2B service businesses in India.",
+      "Generally, issues around lead quality can be resolved. In India, there are key ways to improve lead quality for B2B service providers.",
     href: "/resources/blog/how-to-improve-lead-quality-meta-ads",
     category: "Meta Ads",
     date: "2026-06-13",
