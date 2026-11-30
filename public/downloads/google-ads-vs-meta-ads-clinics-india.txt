@@ -1,0 +1,217 @@
+Marketing
+
+For Indian clinics, which advertising channel should be analysed? Consider search intent, search terms, online booking and face-to-face consultation. Compare Google Search and Meta advertising.
+
+Radhesh Agrawal
+
+Founder – Done For You
+
+Oct 19 2026
+
+Quick advice
+
+If patients search for clinics to book appointments, then Google Search is often a good initial channel. Meta can raise clinic or service awareness. Analyse based on search terms, face-to-face consultation and cost-per-acquisition. Healthcare related clinics cannot use Google’s lead form functionality. Instead, utilise an online booking system and Search ads containing call functionality.
+
+Download this guide
+
+Below
+
+01 Which advertising channel should be analysed?
+
+02 How does Google and Meta differ by search intent?
+
+03 Can clinics use Google’s lead form functionality?
+
+04 How should online booking and call functionality interact?
+
+05 What search terms should be targeted?
+
+06 How should online booking page conversion and consultation suitability be analysed?
+
+07 How should a clinic analyse its initial chosen advertising channel?
+
+08 FAQs
+
+09 References and additional information
+
+Which advertising channel should be analysed?
+
+Analyse the desired consultation/outcome.
+
+Analyse and ascertain the clinic’s viable geographical service area.
+
+Investigate whether or not the required service is already being searched for. There will be differing strategies when a local dental practice manages appointment calls and when a clinic launches a service that is currently not well known.
+
+Google Search – reply to search for a service/booking.
+
+Include reference to the service type and location (for example “dental clinic in Baner”) in the Search ad to ensure relevance. Clearly present appointment availability, location and consultancy charge.
+
+Whilst an individual may search for your service, this does not necessarily mean that they are able, willing and/or require to receive the clinic’s service – this has to be verified.
+
+Meta – encourage consideration of the clinic/service.
+
+Describe the physician/s, location and booking procedure. Ensure that accurate information and provenance is presented and that image usage is authorised.
+
+Analysis of Meta advertising for awareness differs from that for enquiry. As previously identified, the desired subsequent action is also different.
+
+Health is a particular area to consider when defining target audiences and analysing data. Google has specific rules about personalising advertising for health-related topics. Investigate the relevant service and advertising platform guidelines to analyse audiences and analyse data. Previous clinic attendance is not a blanket authorisation to target audiences relating to health.
+
+Can clinics use Google’s lead form functionality?
+
+No. As healthcare related advertising is prohibited, we would not implement an initial Google lead form strategy for a clinic wishing to advertise within this sector.
+
+Utilise a clinic’s online booking form as a means of requesting appointments. Again, observe advertising and data protection guidelines. Only ask for essential details to enable contact with a patient.
+
+Ensure that the clinic has the right clinical procedures in place for receiving patients. An online booking form and Google lead form are distinct.
+
+Google’s lead form functionality for non-healthcare related businesses is a different matter and should not be taken as an indication that this is permitted for healthcare related clinics.
+
+How should online booking and call functionality interact?
+
+Ensure that call functionality corresponds to reception availability.
+
+Google is phasing out pure call advertising. New pure call advertising is no longer able to be created from February 2026. Existing pure call advertising will also cease to be shown from February 2027. Formulate a strategy to reflect this change.
+
+Ensure that the telephone number used enables contact with those managing bookings.
+
+Clearly state clinic contact times and establish a policy for re-contacting patients who miss calls.
+
+Record if a booking was made as a consequence of a call. Simply clicking a call button does not confirm that someone actually engaged with or booked via a call.
+
+Provide sufficient information on the online booking page.
+
+Ensure that the page relates to the service and location promoted.
+
+Display verifiable information regarding physicians, clinic location, hours and the consultation process.
+
+Detail consultancy charges where possible (ensuring that these are correct). Avoid making unproven statements regarding therapy charges.
+
+Ensure that the online booking and call functionality is optimised for small screens.
+
+Clarify if an online booking form submission is automatically accepted or if re-contact is required.
+
+Analysing online booking form submissions is preferable to analysing individual button clicks as a source of leads. Refer to the online booking page conversion guide to analyse online booking page performance and lead quality.
+
+What search terms should be targeted?
+
+Whilst it is important to analyse the keywords you have targeted, also analyse actual search terms which resulted in advertising display. Google provides a search terms report which shows the difference between a search term and keyword. This can assist in analysing inappropriate searches. For privacy reasons, some low volume searches are not displayed.
+
+Examples of dental search terms and analysis of their relevance
+
+Search term	Area for analysis	Steps you may take
+
+Dental clinic near me	Location and appointment availability	Ensure that advertising and online booking page relate to the appropriate clinic
+
+Dentist jobs Pune	Pursuit of employment	Do not target these searches if running an advertising campaign for patient acquisition
+
+Dental course fees	Training	Do not target these searches if the clinic does not provide training
+
+Dental implant cost Pune	Information gathering potentially preceding a booking	Detail the consultancy process and analyse subsequent consultations
+
+Emergency dentist Pune	Immediate requirement and availability	Only advertise if the clinic is able to manage such situations
+
+After analysis of search terms, assess their relevance by examining the service offered and resultant searches. Remove inappropriate search terms accordingly.
+
+Before widening a clinic’s geographical service area, analyse whether the additional locations are relevant. Do not implement a blanket approach to removing search terms – analyse results instead.
+
+Constrain analysis to relevant search terms. Again, do not implement a blanket removal approach.
+
+How should online booking page conversion and consultation suitability be analysed?
+
+Establish a uniform understanding of what constitutes a website visit. Track searches through to online booking and then to face-to-face consultation. Online booking page conversion is useful as it shows how effectively relevant website visitors are engaging in actions. Its importance will depend on what action is taken.
+
+Example clinic conversion funnel (purely for analytical purposes)
+
+Stage/Metric	Example figure	Analysis
+
+Website visits for advertising campaign	1,000	Website visits during a defined acquisition period.
+
+Unique valid search enquiries for campaign	80	Unique search enquiries for members of this group.
+
+Online booking page conversion	8%	80 search enquiries / 1,000 website visits
+
+Bookings	40	40 bookings / 80 search enquiries = 50%
+
+Consultations	30	30 consultations / 40 bookings = 75%
+
+Cost per consultation (advertising related)	₹2,000	₹60,000 advertising campaign cost / 30 consultations
+
+Please note that the figures above are for analytical purposes only and are not representative of a real clinic.
+
+The figure of ₹2,000 does not include agency, production, software, reception and taxation costs – it purely reflects the advertising cost per consultation.
+
+Website visitation does not demonstrate that patients are fit for, or even willing to receive, the clinic’s service. Nor does it show whether patients are prepared to pay for such service. Therefore, this is not a complete analysis of the true cost of patient acquisition.
+
+Combine call and online booking enquiry tracking so that individuals utilising both are recognised as one search enquiry.
+
+Ensure that both call and online booking pages have equivalent consultation attendance analysis periods.
+
+If no consultations were attended, then enter a figure of zero and analyse the advertising cost. An acquisition cost figure of zero would be misleading.
+
+Maintain separation between patient data and advertising analysis.
+
+Avoid including patient symptoms, diagnosis and other patient sensitive information in analysis events, website addresses and advertising audience targeting.
+
+Confirm that proposed shared analysis is permitted prior to implementation.
+
+How should a clinic analyse its initial advertising channel?
+
+Analyse one service, geographical area and outcome. Confirm that the service, messaging and advertising type are all appropriate.
+
+Establish who will manage calls and online booking and the re-contact procedure.
+
+Formulate an affordable analysis budget. Prior to expenditure, confirm that the online booking form, mobile-optimised website and analysis are all in order.
+
+Analyse search term relevance, search enquiries, online bookings and consultation attendance. Maintain uniformity in lead groups and cost analysis.
+
+Address the most significant issue identified before introducing a second advertising channel. Further channels can then be added, provided there is supporting analysis and the clinic has the capacity to do so.
+
+Appropriate searches but low enquiry levels: analyse the online booking page.
+
+Bookings but poor consultation attendance: analyse the booking confirmation and reception re-contact procedures.
+
+Inappropriate search terms: refine advertising search intent. Then re-draft the online booking page as necessary.
+
+DFY’s clinic lead generation offering analyses advertising, online booking pages and re-contact as part of one process. Within this, Google Ads and Meta Ads management are two options for analysing advertising channels within the general appointment lifecycle.
+
+FAQs
+
+Is Google Ads always the superior advertising channel for clinics?
+
++
+
+Can clinics use Google lead form functionality?
+
++
+
+Should clinics still produce pure call advertising?
+
++
+
+What is an appropriate level of online booking page conversion?
+
++
+
+Should clinics simultaneously run Google and Meta advertising?
+
++
+
+References and additional information
+
+The references explain advertising guidelines and analysis principles. The analysis approaches set out represent editorial advice. Figures provided are for analytical purposes only and are not representative of real-world situations.
+
+1.
+
+Google Advertising Policies – Lead form
+
+2.
+
+Google Ads Help – Moving from call ads to call assets
+
+3.
+
+Google Ads Help – Understanding the search terms report
+
+4.
+
+Google Advertising Policies – Health in personalisation

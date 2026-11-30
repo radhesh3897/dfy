@@ -26,6 +26,7 @@ type BlogArticleProps = {
     contents?: string;
     exploreGuide?: string | null;
   };
+  guideDownloadHref?: string;
   ctaTitle?: string | null;
   ctaText?: string;
   ctaLabel?: string;
@@ -41,7 +42,7 @@ export function BlogSection({ id, title, children }: { id: string; title: string
 }
 
 export function BlogArticle({
-  path, title, description, category, published, updated, summary, contents, faqs, children, labels,
+  path, title, description, category, published, updated, summary, contents, faqs, children, labels, guideDownloadHref,
   ctaTitle = "Ready to connect your advertising to better leads?",
   ctaText = "Book a call with DFY to review your ads, landing pages, CRM stages, and follow-up. Bring your current reports so we can discuss what needs attention first.",
   ctaLabel = "Book a Call",
@@ -62,6 +63,7 @@ export function BlogArticle({
     publisher: { "@type": "Organization", "@id": absoluteUrl("/#organization"), name: "Done For You", url: absoluteUrl("/") },
     datePublished: published, dateModified: updated, inLanguage: "en",
   };
+  const guideHref = guideDownloadHref ?? (contents[0] ? `#${contents[0].id}` : undefined);
 
   return (
     <>
@@ -87,7 +89,7 @@ export function BlogArticle({
           <section aria-labelledby="quick-answer-heading" className="mt-8 rounded-[18px] border border-[#CDEECD] bg-[#EEF8EE] p-6 sm:p-8">
             <p id="quick-answer-heading" className="text-xs font-medium uppercase tracking-[0.16em] text-[#164E50]">{labels?.quickAnswer ?? "The quick answer"}</p>
             <p className="mt-3 max-w-[880px] text-lg leading-8 text-[#164E50] sm:text-xl sm:leading-9">{summary}</p>
-            {contents[0] && labels?.exploreGuide !== null && <a href={`#${contents[0].id}`} className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-[#164E50] underline underline-offset-4">{labels?.exploreGuide ?? "Explore the guide"} <span aria-hidden="true">↓</span></a>}
+            {guideHref && labels?.exploreGuide !== null && <a href={guideHref} download={guideDownloadHref ? true : undefined} className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-[#164E50] underline underline-offset-4">{labels?.exploreGuide ?? "Explore the guide"} <span aria-hidden="true">↓</span></a>}
           </section>
         </header>
         <div className="mx-auto mt-10 grid max-w-[1040px] gap-10 lg:mt-14 lg:grid-cols-[224px_minmax(0,1fr)] lg:gap-14">
