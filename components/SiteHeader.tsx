@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ButtonLink } from "@/components/ButtonLink";
+import { ResultsPageText } from "@/components/ResultsPageText";
 
 type MenuKey = "services" | "results" | "resources" | "company";
 
@@ -205,7 +206,7 @@ export function SiteHeader() {
             variant="primary"
             className="min-h-[48px] shrink-0 rounded-md px-4 text-sm sm:min-h-[52px] sm:px-7 sm:text-base"
           >
-            Book a Call
+            <ResultsPageText text="Book a Call" resultsText="Book A Call" />
           </ButtonLink>
 
           <button
