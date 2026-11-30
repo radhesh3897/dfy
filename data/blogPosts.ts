@@ -39,9 +39,9 @@ export const blogPosts: BlogPost[] = [
   {
     title: "Qualified Leads vs Cost Per Lead for B2B",
     description:
-      "Understand CPL, cost per qualified lead, and CAC with clear formulas, a worked rupee example, and a practical lead-quality reporting checklist for B2B teams.",
+      "Understand cost per lead (CPL), cost per qualified lead (CPQL) and customer acquisition cost (CAC). Alongside formulae, there is a rupee example and a B2B report template for assessing lead quality.",
     href: "/resources/blog/qualified-leads-vs-cost-per-lead-b2b",
-    category: "Lead quality",
+    category: "Quality leads",
     date: "2026-06-27",
     updated: "2026-10-18",
   },
