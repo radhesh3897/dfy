@@ -7,117 +7,243 @@ import { FAQ } from "@/components/FAQ";
 import { pageMetadata } from "@/lib/site";
 
 const path = "/resources/blog/good-leads-but-no-sales";
-const title = "Getting Good Leads but No Sales? How to Find the Conversion Problem";
-const description = "Find where qualified enquiries stop becoming customers. Check contact, meetings, proposals, lost reasons and CRM data before changing your ad budget.";
+const title = "Good leads but no sales";
+const description =
+  "Investigate where good quality leads are not converting. Review the sales pathway, including communication, appointments, proposals and sales. Investigate and document the issue, and allocate responsibility for implementing a solution. Consider the sales cycle.";
 const published = "2026-10-19";
-const updated = published;
+const updated = "2026-11-30";
 export const metadata: Metadata = pageMetadata({ title, description, path });
-const contents = [{"id": "qualified-definition", "label": "What makes a lead genuinely qualified?"}, {"id": "funnel-diagnosis", "label": "Where are qualified leads dropping out of the sales funnel?"}, {"id": "contact-and-response", "label": "Are leads receiving a useful response?"}, {"id": "meetings-and-offer", "label": "What if leads respond but still do not buy?"}, {"id": "worked-funnel", "label": "How do you calculate the rates without hiding the problem?"}, {"id": "crm-fields", "label": "What should the CRM record for every enquiry?"}, {"id": "first-fix", "label": "What should you fix first when good leads produce no sales?"}, {"id": "faqs", "label": "Frequently asked questions"}, {"id": "sources", "label": "Sources and further reading"}];
-const faqs = [{"question": "Why am I getting good leads but no sales?", "answer": "The leads may not meet a consistent qualification rule, or the problem may be in contact, scheduling, discovery, the offer or closing. Track one cohort through those stages, review conversations and allow for the sales cycle before identifying the cause."}, {"question": "Should I change my ads if leads are not converting?", "answer": "Change the ads when there is evidence of unsuitable traffic, an inaccurate promise or poor qualification. If suitable prospects are getting stuck after contact, address the observed sales or follow-up stage as well. A low CPL or a salesperson’s impression alone is not enough to decide."}, {"question": "What is a good qualified-lead-to-sale rate?", "answer": "There is no universal rate for every offer and sales process. Define qualified leads, use a consistent observation window and compare mature cohorts with similar deal sizes, channels and qualification criteria."}, {"question": "How do I calculate close rate?", "answer": "Name the denominator. Proposal win rate is won customers divided by proposals; qualified-lead-to-customer rate is won customers divided by qualified leads. Use the same cohort and time window, and report pending cases so recent opportunities are not mistaken for losses."}, {"question": "Can WhatsApp automation solve a sales problem?", "answer": "Automation can acknowledge enquiries, support agreed follow-up and help with scheduling. It cannot establish offer fit or resolve every buying objection. Obtain appropriate permission, respect opt-outs and measure conversations, bookings and customer outcomes."}];
-const sources = [{"label": "HubSpot Knowledge Base: Contact and company lifecycle stages", "href": "https://knowledge.hubspot.com/records/use-lifecycle-stages"}, {"label": "Google Ads Help: Qualified leads and converted leads", "href": "https://support.google.com/google-ads/answer/11459091?hl=en"}, {"label": "WhatsApp Business Messaging Policy", "href": "https://business.whatsapp.com/policy"}];
+
+const contents = [
+  { id: "qualified-definition", label: "Defining good quality leads" },
+  { id: "funnel-diagnosis", label: "Identifying where good quality leads are not converting" },
+  { id: "contact-and-response", label: "Is there a good response to leads?" },
+  { id: "meetings-and-offer", label: "Leads are responding but are not converting – why?" },
+  { id: "worked-funnel", label: "How to analyse conversion rates whilst investigating issues" },
+  { id: "crm-fields", label: "What information should be logged in CRM for leads?" },
+  { id: "first-fix", label: "What should be investigated initially if good leads are not converting?" },
+  { id: "faqs", label: "Frequently asked questions" },
+  { id: "sources", label: "References" },
+];
+
+const faqs = [
+  {
+    question: "I am receiving good leads but no sales – why?",
+    answer:
+      "Good leads may not be properly qualified. Alternatively, there could be an issue with communications, appointments, analysis or sales. Trace a lead group through the pathway. Analyse communications and bear in mind the sales cycle to establish the root cause.",
+  },
+  {
+    question: "Should I amend my advertising if leads are not converting?",
+    answer:
+      "Revise advertising if there is evidence of inappropriate traffic, incorrect advertising promise or if leads are not properly qualified. Where good quality leads are not progressing beyond the communication stage, also investigate and act upon the relevant sales or follow-up issue. Do not solely base decisions on a low CPL or subjective sales team views.",
+  },
+  {
+    question: "What would constitute a good qualified lead to customer conversion rate?",
+    answer:
+      "As this differs according to both the offering and sales processes, firstly define good quality leads. Then analyse using the same timescale. Compare more mature groups of leads in similar deal value, channels and qualification status.",
+  },
+  {
+    question: "How do I analyse my close rate?",
+    answer:
+      "Establish a denominator. The proposal close rate is the number of customers obtained divided by the number of proposals. Qualified lead to customer rate is customers obtained divided by qualified leads. Again, analyse the same group of leads over the same timescale. Provide details of outstanding leads to avoid erroneously analysing recently generated opportunities as losses.",
+  },
+  {
+    question: "Can sales issues be resolved through WhatsApp automation?",
+    answer:
+      "WhatsApp can be used to automatically respond to leads. It can also facilitate planned follow-up and appointment arrangements. However, it cannot assess proposal suitability or resolve all sales concerns. Always gain correct opt-in permissions. Respect opt-out requirements. Monitor communications, appointments and customer results.",
+  },
+];
+
+const sources = [
+  { label: "HubSpot Knowledge Base: Contact and company lifecycle stages", href: "https://knowledge.hubspot.com/records/use-lifecycle-stages" },
+  { label: "Google Ads Help: Qualified leads and converted leads", href: "https://support.google.com/google-ads/answer/11459091?hl=en" },
+  { label: "WhatsApp Business Messaging Policy", href: "https://business.whatsapp.com/policy" },
+];
+
 const articleLink = "font-medium text-[#164E50] underline decoration-[#CDEECD] underline-offset-4 transition hover:text-[#103D3F]";
+const articleList = "list-disc space-y-3 pl-6 marker:text-[#164E50]";
 
 export default function ArticlePage() {
   return (
-    <BlogArticle path={path} title={title} description={description} category={"Lead quality"} published={published} updated={updated}
-      summary={"When apparently good leads produce no sales, verify qualification first, then follow one lead cohort through contact, meetings, proposals and closing. Look for the stage where progress stops, record the reason and give a named owner a specific fix. Allow for the buying cycle before judging recent leads."} contents={contents} faqs={faqs}
-      ctaTitle={"Find where your leads stop moving towards a sale"} ctaText={"Bring a campaign report and a sample of anonymised CRM stages and lost reasons. DFY can help connect lead quality, follow-up and sales outcomes so your next change addresses the observed problem."}>
-      <BlogSection id="qualified-definition" title={"What makes a lead genuinely qualified?"}>
-        <p>A valid phone number and an interested reply do not establish that a prospect is ready to buy. Write a qualification rule that marketing and sales can apply to the same enquiry. A useful rule covers customer fit, a problem the offer can solve, a plausible buying process and a clear next step.</p>
-        <ul className="list-disc space-y-3 pl-6"><li>Fit: industry, location, business size or service requirements match what you can deliver.</li><li>Need: the person can explain the problem or outcome they want help with.</li><li>Commercial context: budget, decision involvement and timing are understood to the extent needed for this stage.</li><li>Evidence: the CRM records why the person qualifies, what is still unknown and what happens next.</li></ul>
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li>Use separate statuses for “not contacted”, “not ready yet” and “not a fit”.</li>
-          <li>Require evidence for qualification. A contact the team has never reached has not yet passed a meaningful sales qualification check.</li>
-          <li><Cite href={sources[0].href}>HubSpot’s lifecycle stages distinguish leads, qualified leads, opportunities and customers</Cite>. Adapt those stages to your process and define what each means.</li>
+    <BlogArticle
+      path={path}
+      title={title}
+      description={description}
+      category="Lead quality"
+      published={published}
+      updated={updated}
+      summary={"Investigate if leads are properly qualified and analyse a group to trace their sales journey. Identify at which point in the pathway the sale is not being made. Then document and allocate responsibility for solving the issue. Consider the sales cycle when analysing recent leads."}
+      contents={contents}
+      faqs={faqs}
+      labels={{
+        quickAnswer: "Key points",
+        exploreGuide: "Read more",
+        contents: "below",
+        byline: {
+          author: "Radhesh Agrawal",
+          role: "Founder - Done For You",
+          publishedLabel: "Published on",
+          publishedDate: "19th October 2026",
+        },
+      }}
+      ctaTitle="Find where your leads stop moving towards a sale"
+      ctaText="Bring a campaign report and a sample of anonymised CRM stages and lost reasons. DFY can help connect lead quality, follow-up and sales outcomes so your next change addresses the observed problem."
+    >
+      <BlogSection id={contents[0].id} title={contents[0].label}>
+        <p>Whilst a person may have a valid telephone number and express interest in the service offered, this does not necessarily mean they are sales-ready. Marketing and sales should both apply the same lead qualification criteria. Good quality leads should show that they:</p>
+        <ul className={articleList}>
+          <li>Are an appropriate customer (for example in terms of sector, area, company size and/or service requirements).</li>
+          <li>Have a defined issue or desired result that can be addressed.</li>
+          <li>And understand sufficient business information in order to progress at this sales stage.</li>
         </ul>
-        <p>If the definition is inconsistent, start with <Link className={articleLink} href="/resources/blog/qualified-leads-vs-cost-per-lead-b2b">CPL versus cost per qualified lead</Link>. That is a measurement problem to fix before deciding that sales or advertising has failed.</p>
+        <ul className={articleList}>
+          <li>Information regarding the lead’s qualification, plus any gaps in knowledge and onward action is also documented in CRM.</li>
+          <li>Allocate specific statuses for ‘yet to communicate with’, ‘sales ready’ and ‘not an appropriate customer’.</li>
+          <li>Lead qualification must be evidenced. Those that have not been communicated with have not had proper sales qualification undertaken.</li>
+        </ul>
+        <p>Like <Cite href={sources[0].href}>HubSpot</Cite>, leads, qualified leads, opportunities and customers can all be categorised. Adapt these categories for your business. Ensure that all involved understand what each category signifies.</p>
+        <p>If there are differing interpretations of these, initially analyse <Link className={articleLink} href="/resources/blog/qualified-leads-vs-cost-per-lead-b2b">CPL and cost per qualified lead</Link>. Solving this analysis issue should precede attributing failure to sales or advertising.</p>
       </BlogSection>
-      <BlogSection id="funnel-diagnosis" title={"Where are qualified leads dropping out of the sales funnel?"}>
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li>Start with leads created in one acquisition period and observe them for an appropriate follow-up window.</li>
-          <li>Keep recent leads separate from customers acquired through a much older campaign.</li>
-          <li>Count unique leads and record stage dates so stalled cases are visible.</li>
+
+      <BlogSection id={contents[1].id} title={contents[1].label}>
+        <ul className={articleList}>
+          <li>Analyse a group of leads generated within a particular lead generation period. Ensure that there is an appropriate timescale for follow-up.</li>
+          <li>Ensure that recently acquired customers are not analysed alongside leads generated by a vastly older campaign.</li>
+          <li>Log the number of leads and the date they were at each pathway stage. This will help to identify where progression is not occurring.</li>
         </ul>
-        <BlogComparisonTable caption={"Lead-to-sale diagnosis: use the symptom to choose the next check"} headers={["Observed symptom", "Check first", "Who needs to act"]} rows={[["Few genuine conversations", "Delivery, contact details, consent, ownership and response process", "Marketing operations and sales"], ["Conversations but few suitable prospects", "Qualification evidence, ad promise and customer fit", "Marketing and sales together"], ["Qualified prospects but few meetings", "Next-step clarity, scheduling and perceived value of the meeting", "Sales"], ["Meetings booked but not attended", "Confirmation, reminders, timing and rescheduling", "Sales or appointment team"], ["Meetings happen but few proposals", "Discovery, actual need, decision process and offer fit", "Sales and the service owner"], ["Proposals go out but few decisions", "Scope, price, proof, procurement, competition and timing", "Sales and business leadership"]]} />
-        <p>The table is a diagnostic framework, not proof of a cause. Read the relevant conversations and deal notes before changing the process. A low meeting rate might reflect a weak next step, or it might reveal that the qualification label was too generous.</p>
+        <BlogComparisonTable
+          caption="Issue / action to investigate"
+          headers={["Impact", "Initial investigation area", "Responsible for action"]}
+          rows={[
+            ["Low quality communications", "Communication, contact details, opt-in status and response", "Marketing operations and sales"],
+            ["Good communications but poor quality leads", "Qualification, advertising promise and appropriateness", "Marketing and sales"],
+            ["Good quality leads but poor appointments", "Definition of action required, appointment arrangement and value perception", "Sales"],
+            ["Appointments arranged but not attended", "Appointment confirmation, reconfirmation, timing and readjustment", "Sales or appointments team"],
+            ["Appointments held but poor quality proposals", "Analysis, requirement, decision making and proposal appropriateness", "Sales and service owner"],
+            ["Proposals issued but poor quality sales", "Definition, pricing, evidence, procurement process, competition and timing", "Sales and business leadership"],
+          ]}
+        />
+        <p>Note that this table provides an investigative structure only. Investigate relevant communications and deal notes prior to altering processes. Poor appointment levels may indicate poor definition of action or that leads were over-qualified.</p>
       </BlogSection>
-      <BlogSection id="contact-and-response" title={"Are leads receiving a useful response?"}>
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li>Confirm that every enquiry reaches the right person and the CRM records its source.</li>
-          <li>Check that the reply acknowledges the requested service; a fast but generic message can lose context.</li>
-          <li>Look for failed integrations, duplicate records and unassigned leads before blaming the campaign.</li>
+
+      <BlogSection id={contents[2].id} title={contents[2].label}>
+        <ul className={articleList}>
+          <li>Ensure that leads are being communicated with in the correct person and that source is logged in CRM.</li>
+          <li>Confirm that responses refer to the relevant service. Although speed is important, generic replies can lack relevance.</li>
+          <li>Investigate issues with CRM integration. Ensure that there are no duplicate lead entries and that leads are correctly allocated.</li>
         </ul>
-        <h3>Audit delivery and ownership</h3>
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li>Trace a sample from the original form submission or phone enquiry into the CRM.</li>
-          <li>Record arrival time, lead owner and the first meaningful contact attempt.</li>
-          <li>Separate an automated acknowledgement from an actual conversation.</li>
+        <h3>Investigate communications and ownership</h3>
+        <p>Follow-up a sample of leads back through to CRM, beginning with the initial form or phone lead.</p>
+        <p>Log:</p>
+        <ul className={articleList}>
+          <li>Date of receipt</li>
+          <li>Lead owner</li>
+          <li>First attempt to communicate with lead</li>
         </ul>
-        <h3>Agree the next contact step</h3>
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li>Set response expectations the team can meet during staffed hours.</li>
-          <li>Assign an owner to missed calls and unanswered enquiries.</li>
-          <li>Use agreed contact channels, respect opt-outs and change the sequence when the person replies or books.</li>
+        <p>Differentiate between automatic responses and real communications.</p>
+        <h3>Define action for follow-up</h3>
+        <ul className={articleList}>
+          <li>Establish clear, achievable response expectations for operatives working during trading hours.</li>
+          <li>Allocate responsibility for managing phone calls not answered and leads for which there has been no response.</li>
+          <li>Follow defined communication methods. Obey opt-out requirements. Where a lead responds or arranges an appointment, alter follow-up actions accordingly.</li>
         </ul>
-        <p>For WhatsApp, <Cite href={sources[2].href}>the Business Messaging Policy requires permission and respect for opt-outs, with template and customer-service-window rules for the Platform</Cite>. The <Link className={articleLink} href="/resources/blog/whatsapp-lead-nurture-service-businesses">WhatsApp nurture guide</Link> explains how follow-up can fit the conversation. More messages alone do not establish better sales.</p>
+        <p><Cite href={sources[2].href}>WhatsApp Business Messaging</Cite> must be used with opt-in and with respect for opt-out provisions. There are also guidelines for WhatsApp Platform use including templates and customer service hours. The <Link className={articleLink} href="/resources/blog/whatsapp-lead-nurture-service-businesses">WhatsApp nurturing guide</Link> demonstrates how nurturing can be appropriately integrated within communications. However, increased numbers of messages does not necessarily improve sales performance.</p>
       </BlogSection>
-      <BlogSection id="meetings-and-offer" title={"What if leads respond but still do not buy?"}>
-        <h3>Before the meeting: make its purpose worth attending</h3>
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li>Explain who the meeting is for, what it covers and how long it should take.</li>
-          <li>Tell the buyer whether someone else should join and give them a clear way to reschedule.</li>
-          <li>Check commitment: a calendar booking can be weak when the lead does not understand the next step.</li>
+
+      <BlogSection id={contents[3].id} title="Leads are responding but are not converting">
+        <h3>Pre-appointment</h3>
+        <ul className={articleList}>
+          <li>Define the appointment’s aim, agenda and duration.</li>
+          <li>Inform the buyer who else will attend and provide easy rebooking facilities.</li>
+          <li>Confirm a lead’s motivation to attend. Sometimes calendar appointments are not strongly endorsed where there is a lack of understanding of subsequent action.</li>
         </ul>
-        <h3>During discovery: test the buying problem</h3>
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li>Ask what prompted the enquiry, what the prospect has tried and what needs to change.</li>
-          <li>Understand how the proposal will be evaluated and who needs to make the decision.</li>
-          <li>Clarify the scope before sending a detailed quote.</li>
+        <h3>Analysis</h3>
+        <ul className={articleList}>
+          <li>Ascertain why a lead enquired. Establish what attempts have been previously made to resolve their issue and what should now change.</li>
+          <li>Investigate how a lead will assess a proposal and who will make decisions.</li>
+          <li>Only after analysis should a detailed quotation be provided, having first established scope.</li>
         </ul>
-        <h3>After the proposal: record why the decision stalled</h3>
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li>Record specific reasons: scope mismatch, budget not approved, timing moved, a competing option selected or no decision made.</li>
-          <li>Keep “reason unknown” when evidence is missing.</li>
-          <li>Do not assume silence proves that the price was too high.</li>
+        <h3>Post-proposal</h3>
+        <p>Log specific reasons for non-conversion. These may include:</p>
+        <ul className={articleList}>
+          <li>Inappropriate scope</li>
+          <li>Unauthorised budget</li>
+          <li>Altered timing</li>
+          <li>Alternative solution chosen</li>
+          <li>No decision reached</li>
         </ul>
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li><strong>Repeated rejection of the promise, scope or price:</strong> review the offer against what suitable prospects actually need.</li>
-          <li><strong>Suitable prospects without a current buying timeline:</strong> treat them as nurture opportunities rather than assuming near-term sales.</li>
-          <li><strong>Marketing and sales action:</strong> agree which of these patterns the evidence supports before changing the campaign or follow-up.</li>
+        <p>Log ‘unknown’ where evidence is lacking.</p>
+        <ul className={articleList}>
+          <li>Do not automatically assume that high pricing was the cause of non-conversion.</li>
+          <li>If leads repeatedly decline a promise, scope or pricing, assess whether the offer is in line with the requirements of good quality leads.</li>
+          <li>If good quality leads lack immediate sales timing, consider them as nurturing leads.</li>
+        </ul>
+        <p>Marketing and sales should jointly analyse which of these issues is supported by evidence. This should inform any alterations to advertising and follow-up.</p>
+      </BlogSection>
+
+      <BlogSection id={contents[4].id} title={contents[4].label}>
+        <p>Below is an exemplar analysis of 100 unique leads analysed over an agreed sales timescale. Within this example, there are no outstanding pathway stages. As with all examples, these are for illustration only and are not DFY results or conversion best practice indicators.</p>
+        <BlogComparisonTable
+          caption="Example pathway – always show denominators"
+          headers={["Pathway stage", "Number of leads", "Conversion rate"]}
+          rows={[
+            ["Unique leads", "100", "Initial group"],
+            ["Two-way communications", "70", "Contact rate = 70/100 = 70%"],
+            ["Sales qualified leads", "40", "Qualified leads from those contacted = 40/70 = 57.1%. Qualified leads from all leads = 40/100 = 40%"],
+            ["Appointments arranged", "20", "Qualified leads resulting in appointments = 20/40 = 50%"],
+            ["Appointments attended", "12", "Appointment attendance rate = 12/20 = 60%"],
+            ["Proposals issued", "8", "Proposals issued from appointments attended = 8/12 = 66.7%"],
+            ["Customers obtained", "2", "Customers obtained from proposals = 2/8 = 25%. Customers obtained from qualified leads = 2/40 = 5%"],
+          ]}
+        />
+        <p>Assume that media expenditure for this group of 100 leads was a hypothetical ₹40,000.</p>
+        <ul className={articleList}>
+          <li>CPL = ₹40,000 / 100 leads = ₹400.</li>
+          <li>CPQL = ₹40,000 / 40 qualified leads = ₹1,000.</li>
+          <li>Media expenditure per customer obtained = ₹40,000 / 2 customers = ₹20,000.</li>
+        </ul>
+        <p>This does not include costs for agencies, media production, software and sales. Therefore it does not fully represent CAC.</p>
+        <ul className={articleList}>
+          <li>Where there are no customers, state the expenditure level, plus zero customer obtains and remaining leads.</li>
+          <li>Avoid displaying a per-customer cost where there are no customers.</li>
+          <li>Detail outstanding leads. Bear in mind that conversion may not be instant. Compare an active group with a more mature one.</li>
         </ul>
       </BlogSection>
-      <BlogSection id="worked-funnel" title={"How do you calculate the rates without hiding the problem?"}>
-        <p>The following is a hypothetical cohort of 100 unique enquiries observed over an agreed sales window. The stages are nested, and no stages remain pending in this simplified example. These are arithmetic examples, not DFY results or recommended conversion benchmarks.</p>
-        <BlogComparisonTable caption={"Illustrative funnel: keep each denominator explicit"} headers={["Stage", "Count", "Relevant conversion rate"]} rows={[["Unique enquiries", "100", "Starting cohort"], ["Reached in a two-way conversation", "70", "70 ÷ 100 = 70% contact rate"], ["Sales-qualified after contact", "40", "40 ÷ 70 = 57.1% of reached leads; 40% of all enquiries"], ["Meetings booked", "20", "20 ÷ 40 = 50% of qualified leads"], ["Meetings attended", "12", "12 ÷ 20 = 60% attendance rate"], ["Proposals sent", "8", "8 ÷ 12 = 66.7% of attended meetings"], ["Customers won", "2", "2 ÷ 8 = 25% proposal win rate; 2 ÷ 40 = 5% qualified-to-customer rate"]]} />
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li>Assume a hypothetical ₹40,000 in media spend for the 100-enquiry cohort.</li>
-          <li>Media CPL = ₹40,000 ÷ 100 enquiries = ₹400.</li>
-          <li>Media CPQL = ₹40,000 ÷ 40 qualified leads = ₹1,000.</li>
-          <li>Media spend per won customer = ₹40,000 ÷ 2 customers = ₹20,000.</li>
-          <li>These calculations exclude agency fees, creative, tools and sales costs. The final figure is not fully loaded CAC.</li>
+
+      <BlogSection id={contents[5].id} title="Information to log in CRM for leads">
+        <p>Maintain a concise logging structure so that team members can easily explain progression. Compared to a large CRM database, a streamlined process with accurate logging is more valuable.</p>
+        <ul className={articleList}>
+          <li>Lead source, campaign and generation date. Include a unique identifier for each lead.</li>
+          <li>Lead owner, initial communication attempt, successful communication date and planned action date.</li>
+          <li>Lead qualification status, reason for qualification and areas for development.</li>
+          <li>Dates for appointments arrangement and attendance (where relevant).</li>
+          <li>Proposal date, value and anticipated decision date.</li>
+          <li>Customer obtain, loss or outstanding status. Log a documented reason for obtain/loss and the date on which this occurred.</li>
         </ul>
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li>With zero customers, report the ₹40,000 spend, zero wins and remaining pipeline.</li>
-          <li>Do not show a finite cost per customer when the customer count is zero.</li>
-          <li>Show pending cases and allow for conversion lag before comparing a live cohort with a mature one.</li>
-        </ul>
+        <p>Ensure pathway stage categorisations are uniform for like campaigns.</p>
+        <p><Cite href={sources[1].href}>Google Ads allows setting objectives for qualified and converted leads</Cite> and offline results can be analysed.</p>
+        <p>Only send authorised information via suitable CRM integration. Before employing this information to inform media bidding, check that data is correctly aligned, that there are no duplicates and that full coverage is achieved.</p>
+        <p>Refer to the <Link className={articleLink} href="/resources/blog/crm-tracking-setup-for-service-businesses">CRM logging guidance</Link> for details of logging. For enhanced advertising insights, see <Link className={articleLink} href="/resources/blog/crm-based-optimization-meta-ads-b2b">using Meta Ads for optimisation based on CRM data</Link>.</p>
       </BlogSection>
-      <BlogSection id="crm-fields" title={"What should the CRM record for every enquiry?"}>
-        <p>Use a small set of fields that lets the team explain what happened. A large CRM with empty stages is less useful than a consistent process with reliable records.</p>
-        <ul className="list-disc space-y-3 pl-6"><li>Source, campaign and acquisition date, with a deduplicated lead identifier.</li><li>Owner, first response attempt, successful contact date and next action date.</li><li>Qualification status, the reason and what remains unknown.</li><li>Meeting booked and attended dates, where those stages apply.</li><li>Proposal date, value, scope and expected decision date.</li><li>Won, lost or pending status, with an evidence-based reason and outcome date.</li></ul>
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li>Keep stage definitions stable across campaign comparisons.</li>
-          <li><Cite href={sources[1].href}>Google Ads supports qualified-lead and converted-lead goals using offline outcomes</Cite>.</li>
-          <li>Send only permitted data through an appropriate integration, and validate matching, duplicates and coverage before using it to guide bidding.</li>
-        </ul>
-        <p>The <Link className={articleLink} href="/resources/blog/crm-tracking-setup-for-service-businesses">CRM tracking setup guide</Link> covers the recording process. For deeper advertising feedback, see <Link className={articleLink} href="/resources/blog/crm-based-optimization-meta-ads-b2b">CRM-based Meta Ads optimisation</Link>.</p>
+
+      <BlogSection id={contents[6].id} title={contents[6].label}>
+        <ol className="list-decimal space-y-3 pl-6">
+          <li>Establish a common lead qualification standard and jointly analyse a sample. Amend lead status where evidence is lacking.</li>
+          <li>Identify the first pathway stage at which there is either a significant or delayed issue. Analyse actual communications and communications logs.</li>
+          <li>Allocating specific responsibility for action (for example, for re-directing leads or refining appointment confirmation) will enable solutions to be implemented.</li>
+          <li>Continuously monitor a subsequent similar group using identical pathway stage categorisations. Ensure that there is sufficient time for progression.</li>
+        </ol>
+        <p>Subsequent customer results should also be analysed. Do not conclude that improved contact or appointment levels represent total success. Avoid basing decisions purely on a low CPL. Likewise, do not cease a campaign merely because recently received leads have not yet completed a lengthy sales cycle. Again, utilise the same evidence to analyse <Link className={articleLink} href="/services/crm-tracking-nurture">CRM, follow-up procedures</Link> and <Link className={articleLink} href="/lead-quality-improvement">lead quality</Link>.</p>
       </BlogSection>
-      <BlogSection id="first-fix" title={"What should you fix first when good leads produce no sales?"}>
-        <ol className="list-decimal space-y-3 pl-6"><li>Agree what counts as qualified and review a sample together. Reclassify records when evidence is missing.</li><li>Find the earliest stage with a meaningful drop or delay. Check actual conversations and delivery records.</li><li>Give one owner a specific change, such as correcting routing or clarifying the appointment invitation.</li><li>Track the next comparable cohort with the same stage definitions and enough time to progress.</li><li>Review later customer outcomes before treating a higher contact or booking rate as the final success.</li></ol>
-        <p>Do not scale spend simply because the CPL is low while the funnel remains unexplained. Equally, do not stop a campaign solely because recent enquiries have not yet completed a long buying process. Use the same evidence to review the <Link className={articleLink} href="/services/crm-tracking-nurture">CRM and follow-up system</Link> and the <Link className={articleLink} href="/lead-quality-improvement">lead-quality process</Link>.</p>
+
+      <BlogSection id={contents[7].id} title={contents[7].label}>
+        <FAQ faqs={faqs} />
       </BlogSection>
-      <BlogSection id="faqs" title="Frequently asked questions"><FAQ faqs={faqs} /></BlogSection>
-      <BlogSection id="sources" title="Sources and further reading"><p>The references support platform rules and measurement concepts. The decision frameworks are editorial guidance; any worked numbers are explicitly hypothetical.</p><SourceList sources={sources} /></BlogSection>
+
+      <BlogSection id={contents[8].id} title={contents[8].label}>
+        <p>The references support platform rules and measurement concepts. The decision frameworks are editorial guidance; any worked numbers are explicitly hypothetical.</p>
+        <SourceList sources={sources} />
+      </BlogSection>
     </BlogArticle>
   );
 }
