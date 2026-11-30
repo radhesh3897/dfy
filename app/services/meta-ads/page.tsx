@@ -472,7 +472,7 @@ function HeroSection() {
         </div>
 
         <article className="mt-8 rounded-[18px] border border-[#CDEECD] bg-white p-5 shadow-[0_22px_70px_rgba(22,78,80,0.08)] lg:p-8">
-          <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+          <div className="grid gap-8 xl:grid-cols-[0.9fr_1.1fr] xl:items-center">
             <div>
               <h2 className="inline-flex rounded-md bg-[#EEF8EE] px-4 py-2 text-sm font-medium uppercase tracking-[0.1em] text-[#164E50]">
                 Featured Project
@@ -964,7 +964,7 @@ function CreativeTile({ card, compact = false }: { card: CreativeCard; compact?:
       <div className="absolute inset-0 bg-gradient-to-br from-[#164E50]/92 via-[#164E50]/70 to-transparent" />
       <div className="relative flex min-w-0 flex-col justify-between gap-5 p-5 text-white [grid-area:1/1]">
         <div>
-          <h3 className="max-w-[230px] text-[clamp(1.35rem,3vw,2rem)] font-medium leading-[1.08] tracking-[-0.04em]">{copy.title}</h3>
+          <h3 className="max-w-[230px] text-[clamp(1.35rem,3vw,2rem)] font-medium leading-[1.08] tracking-[-0.04em] [overflow-wrap:anywhere]">{copy.title}</h3>
           <span className="mt-5 block h-1 w-10 rounded-full bg-[#88DE7B]" />
         </div>
         <div>
