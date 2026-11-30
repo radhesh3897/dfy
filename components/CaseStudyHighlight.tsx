@@ -6,7 +6,7 @@ type CaseStudyHighlightProps = {
   slug: string;
   copy?: {
     eyebrow: string;
-    title: string;
+    title: string | null;
     summary: string;
     metrics: CaseStudyMetric[];
     linkLabel: string;
@@ -22,10 +22,13 @@ export function CaseStudyHighlight({ slug, copy }: CaseStudyHighlightProps) {
   const study = getCaseStudy(slug);
   if (!study) return null;
 
+  const title = copy ? copy.title : study.title;
+  const Eyebrow = title ? "p" : "h2";
+
   return (
     <section className="bg-white py-14 sm:py-16">
       <div className="container-wide">
-        <p className="eyebrow text-[#164E50]">{copy?.eyebrow ?? "Proof — a real client result"}</p>
+        <Eyebrow className="eyebrow text-[#164E50]">{copy?.eyebrow ?? "Proof — a real client result"}</Eyebrow>
         <div className="mt-5 grid items-center gap-8 rounded-[18px] border border-[#dfe9dc] bg-[#fbfbf8] p-6 sm:p-8 lg:grid-cols-2">
           <div>
             {study.badge ? (
@@ -33,9 +36,9 @@ export function CaseStudyHighlight({ slug, copy }: CaseStudyHighlightProps) {
                 {study.badge}
               </span>
             ) : null}
-            <h2 className="mt-4 text-2xl font-black leading-tight tracking-[-0.025em] sm:text-3xl">
-              {copy?.title ?? study.title}
-            </h2>
+            {title && (
+              <h2 className="mt-4 text-2xl font-black leading-tight tracking-[-0.025em] sm:text-3xl">{title}</h2>
+            )}
             <p className="mt-3 text-base leading-7 text-[#465163]">{copy?.summary ?? study.summary}</p>
             <div className="mt-6 grid grid-cols-3 gap-3">
               {(copy?.metrics ?? study.metrics).map((metric) => (
