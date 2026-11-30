@@ -1,120 +1,168 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BlogArticle, BlogSection } from "@/components/BlogArticle";
+import { BlogComparisonTable } from "@/components/BlogComparisonTable";
 import { FAQ } from "@/components/FAQ";
 import { pageMetadata } from "@/lib/site";
 
 const path = "/resources/blog/b2b-meta-ads-agency-cost-india";
-const title = "Meta Ads Agency Cost in India: Fees, Ad Spend & Budget";
-const description = "Separate agency fees from ad spend, compare pricing models, and build your budget with an itemized rupee example and a quote checklist.";
+const title = "Meta Ads Agency Cost";
+const description = "Outline elements of a quote and then detail a rupee budget. Compare different ways of charging and use an example. Also, refer to an essential quote content list.";
+const published = "2026-06-27";
+const updated = "2026-10-19";
+
 export const metadata: Metadata = pageMetadata({ title, description, path });
 
+const contents = [
+  { id: "the-two-costs-you-are-actually-paying-for", label: "Quote content" },
+  { id: "india-management-fees-by-tier-in-real-rupees", label: "Rupee budget detail" },
+  { id: "what-a-healthy-ad-budget-looks-like-in-india", label: "Appropriate budget" },
+  { id: "the-pricing-models-and-the-trade-off-in-each", label: "Retainer, percentage and mixed" },
+  { id: "what-actually-moves-the-price-up-or-down", label: "Factors impacting agency costs" },
+  { id: "what-a-good-agency-delivers-that-a-cheap-one-does-not", label: "Assessing value and quotes" },
+  { id: "do-not-forget-the-18-percent-gst-on-ad-spend", label: "Taxes and invoicing" },
+  { id: "what-founders-ask-about-meta-ads-agency-cost-in-india", label: "Common questions on costs" },
+  { id: "sources", label: "Example details" },
+];
+
+const budgetRows = [
+  ["Meta Ads media cost", "50,000", "Monthly media cost"],
+  ["Management", "20,000", "Strategy and campaign management plus reporting."],
+  ["External creative", "10,000", "Additional to the retainer if applicable."],
+  ["Technology and reports", "2,000", "Additional to the retainer if applicable."],
+];
+
+const pricingRows = [
+  ["Retainer", "Fixed fee for a specific service scope", "Campaigns, creative, reporting and rework allowances."],
+  ["Percentage of media cost", "Charge related to media expenditure", "Minimum charge; incremental charges; impact of increased media costs."],
+  ["Mixed/metric", "Core fee and predetermined supplementary charges", "Target metrics; attribution; duplication; payment arrangements."],
+];
+
 const faqs = [
-  { question: "How much does a Meta Ads agency cost in India?", answer: "There is no single fee for every account. Compare a written quote for management, creative, landing pages, tracking, and reporting, with media spend shown separately. This guide uses an illustrative ₹82,000 monthly budget before taxes and a ₹15,000 one-time setup cost to explain the calculation. Those figures are not DFY prices or an India-wide market benchmark." },
-  { question: "Is the agency fee included in my Meta ad spend?", answer: "Do not assume it is included. Ask the proposal to separate the amount paid to Meta from agency management fees, creative production, software, setup costs, and applicable taxes or billing charges." },
-  { question: "Can I start with a ₹50,000 total monthly budget?", answer: "Ask for a scope that fits the entire ₹50,000, including management and any production or tools. If ₹20,000 were allocated to management, only ₹30,000 would remain for media and other costs before taxes. This is an arithmetic example, not a quote or a minimum budget recommendation." },
-  { question: "Is a percentage-of-spend fee better than a fixed retainer?", answer: "Neither model is automatically better. A retainer gives an agreed fee for a defined scope; a percentage fee rises as media spend increases. Compare minimum fees, deliverables, creative limits, setup costs, and exit terms using the same media budget." },
-  { question: "How do I know whether the agency fee is worth it?", answer: "Compare qualified leads and sales opportunities against the costs included in your calculation. Report media-only cost per qualified lead separately from acquisition costs that include management, production, and tools. A lower raw cost per lead does not establish better value." },
-  { question: "What should I share to get a DFY proposal?", answer: "Share your offer, target customer and geography, total budget, current lead and sales outcomes, and the work your team can handle. DFY can then discuss a scope for campaigns, creative, landing pages, tracking, and follow-up." },
+  {
+    question: "What is the cost of a Meta Ads agency in India?",
+    answer: "Whilst there is no universal rate, you would receive a quote detailing fees for management, creative, webpages, tracking and reporting. In addition, media costs would be shown as a separate charge. Based on the sample given in this guide, an indicative monthly cost (pre-tax) is 82,000 rupees. There is also a sample one off set up cost of 15,000 rupees. These are neither DFY rates nor an industry Indian standard.",
+  },
+  {
+    question: "Does the agency cost form part of my Meta ad costs?",
+    answer: "Do not presume this is the case. Request that the quote details how media costs are distinguished from management, creative, technology and set up fees together with relevant taxes and invoicing.",
+  },
+  {
+    question: "Can I restrict myself to a 50,000 rupee monthly budget?",
+    answer: "Request a scope which utilises your entire 50,000 rupee budget (encompassing management and potentially production and/or technology). Were management to cost 20,000 rupees then only 30,000 rupees would remain for media and other costs (again pre-tax). Please note that this is simply an illustration and is neither a quote nor a suggested minimal budget.",
+  },
+  {
+    question: "Is a percentage of media costs charging method preferable to a retainer?",
+    answer: "Both have their own merits. A retainer is a fixed cost for a designated service scope. Percentage charging sees fees rise in line with media costs. To effectively compare these, analyse minimum charges, service provision, creative rework allowances, set up costs and termination conditions for equal media expenditure.",
+  },
+  {
+    question: "How can I judge if an agency cost is good value?",
+    answer: "Compare lead and sales prospect data with your cost calculations. Again, detail media only and then overall (incorporating management, production and technology) costs per qualified lead. Lower media only costs per lead do not necessarily represent greater value for money.",
+  },
+  {
+    question: "What information should I provide to receive a DFY quote?",
+    answer: "Please supply details of your proposition, profile and location. Also state your total budget together with existing lead and sales performance. Finally, describe the tasks your team can undertake. DFY can then explore campaign, creative, webpage, tracking and nurturing scopes.",
+  },
 ];
-const costs = [
-  ["Media spend paid to Meta", "₹50,000", "Monthly advertising budget"],
-  ["Agency management", "₹20,000", "Campaign planning, management and reporting"],
-  ["Creative production", "₹10,000", "Separate only if not included in the retainer"],
-  ["Tools and reporting", "₹2,000", "Separate only if required and not already included"],
-];
-const models = [
-  ["Fixed retainer", "An agreed fee for a defined scope", "Included campaigns, creative, reporting and revision limits"],
-  ["Percentage of spend", "A fee calculated from managed media spend", "Minimum fee, fee tiers and what happens as spend grows"],
-  ["Hybrid or outcome-linked", "A base fee plus agreed variable charges", "Which outcome counts, attribution, duplicates and payment rules"],
-];
-const linkClass = "font-medium text-[#164E50] underline decoration-[#CDEECD] underline-offset-4";
+
+const articleLink = "font-medium text-[#164E50] underline decoration-[#CDEECD] underline-offset-4";
 
 export default function B2bMetaAdsAgencyCostIndiaArticle() {
   return (
-    <BlogArticle path={path} title={title} description={description} category="Pricing" published="2026-06-27" updated="2026-10-19"
-      summary="Your Meta Ads budget needs to cover media spend plus agency management and any separately billed creative, tools or setup. For example, ₹50,000 in media + ₹20,000 in management + ₹10,000 in creative + ₹2,000 in tools equals ₹82,000 per month before taxes. This is an illustrative planning example, not a DFY quote or market rate."
-      contents={[
-        { id: "the-two-costs-you-are-actually-paying-for", label: "What costs should a quote include?" },
-        { id: "india-management-fees-by-tier-in-real-rupees", label: "An itemized budget in rupees" },
-        { id: "what-a-healthy-ad-budget-looks-like-in-india", label: "How much should you budget?" },
-        { id: "the-pricing-models-and-the-trade-off-in-each", label: "Retainer vs percentage vs hybrid" },
-        { id: "what-actually-moves-the-price-up-or-down", label: "What changes the agency fee?" },
-        { id: "what-a-good-agency-delivers-that-a-cheap-one-does-not", label: "How to compare value and quotes" },
-        { id: "do-not-forget-the-18-percent-gst-on-ad-spend", label: "Taxes and billing charges" },
-        { id: "what-founders-ask-about-meta-ads-agency-cost-in-india", label: "Agency cost FAQs" },
-        { id: "sources", label: "About the examples" },
-      ]} faqs={faqs} ctaTitle="Get a scope for your Meta Ads budget" ctaText="Share your offer, target market, total monthly budget and current lead outcomes. We’ll discuss which work belongs with your team and which campaign, creative, landing-page and CRM work DFY should cover." ctaLabel="Discuss my budget">
-      <BlogSection id="the-two-costs-you-are-actually-paying-for" title="What costs should a Meta Ads agency quote include?">
-        <p><strong>Separate the agency fee from the money used to buy ads.</strong> Then list any creative production, landing pages, tracking setup and software billed outside the management scope. This makes two quotes comparable.</p>
+    <BlogArticle
+      path={path}
+      title={title}
+      description={description}
+      category="Pricing"
+      published={published}
+      updated={updated}
+      summary={"Besides media and management, an agency may also charge for creative, webpages and technology. For example, monthly media costs could be ₹50k, management fees could be 20k, creative fees 10k and technology/ reports 2k – totalling ₹82k. Again, this is just a sample and not a DFY quote or industry standard rate."}
+      contents={contents}
+      faqs={faqs}
+      labels={{
+        quickAnswer: "Quick answer",
+        contents: "Contents of this page",
+        byline: {
+          author: "Radhesh Agrawal",
+          publishedDate: "27 June, 2026",
+          updatedDate: "19 October, 2026",
+          updatedLabel: "Last updated",
+        },
+      }}
+      ctaTitle={null}
+    >
+      <BlogSection id={contents[0].id} title={"What should be detailed in a Meta Ads agency quote?"}>
+        <p>Clearly identify the core management cost. Then detail any external fees for creative, webpages and technology in addition to this. This enables fair comparison between quotes.</p>
         <ul className="list-disc space-y-2 pl-6">
-          <li><strong>Management:</strong> strategy, campaign setup, optimisation and reporting.</li>
-          <li><strong>Media:</strong> the budget spent in your advertising account.</li>
-          <li><strong>Production and setup:</strong> agreed creative assets, page work and tracking implementation.</li>
-          <li><strong>Ongoing tools:</strong> any CRM, landing-page or reporting subscriptions you need.</li>
+          <li>Management services – strategy, campaign management, optimisation and reporting.</li>
+          <li>Media – funds used on Meta Ads.</li>
+          <li>Webpage and creative production and technology/ tracking installation.</li>
+          <li>Applicable subscriptions such as for CRM, webpages and/or reporting.</li>
         </ul>
-        <p>A bundled retainer can include several of these items. Ask what is included so you do not count the same cost twice. Our <Link className={linkClass} href="/services/b2b-meta-ads-agency">B2B Meta Ads service page</Link> explains the delivery scope to discuss.</p>
+        <p>A retainer can incorporate many of these services. Ensure you understand what is contained within a quote to prevent double charging. Our <Link href="/services/b2b-meta-ads-agency" className={articleLink}>B2B Meta Ads services page</Link> demonstrates the comprehensive range of services we provide.</p>
       </BlogSection>
-      <BlogSection id="india-management-fees-by-tier-in-real-rupees" title="What does an itemized monthly budget look like in rupees?">
-        <p>The following example shows the calculation, not a recommended minimum or an average Indian agency fee. Replace every amount with your actual quote.</p>
-        <div role="region" aria-label="Illustrative monthly Meta Ads budget" tabIndex={0} className="overflow-x-auto rounded-xl border border-[#CDEECD] focus-visible:outline-2 focus-visible:outline-[#164E50]">
-          <table className="w-full min-w-[520px] border-collapse text-left">
-            <caption className="bg-[#EEF8EE] p-4 text-left font-medium text-[#164E50]">Illustrative budget · taxes excluded · not a DFY price list</caption>
-            <thead><tr className="bg-[#fbfbf8]"><th scope="col" className="p-4">Cost item</th><th scope="col" className="p-4">Amount</th><th scope="col" className="p-4">Assumption</th></tr></thead>
-            <tbody>{costs.map(([item, amount, note]) => <tr key={item} className="border-t border-[#dfe6df]"><th scope="row" className="p-4">{item}</th><td className="whitespace-nowrap p-4">{amount}</td><td className="p-4">{note}</td></tr>)}</tbody>
-            <tfoot><tr className="border-t border-[#CDEECD] bg-[#EEF8EE]"><th scope="row" className="p-4">Monthly total</th><td className="whitespace-nowrap p-4 font-medium">₹82,000</td><td className="p-4">Before taxes and one-time setup</td></tr></tfoot>
-          </table>
-        </div>
-        <p>If a separate <strong>₹15,000 one-time setup</strong> is needed, the first month becomes <strong>₹97,000 before taxes</strong>. The next month returns to ₹82,000 only if the scope and recurring costs stay the same.</p>
-        <p>Ask the agency for both numbers: the first-month cash requirement and the recurring monthly amount.</p>
+
+      <BlogSection id={contents[1].id} title={"What might a rupee budget look like?"}>
+        <p id="sources" className="scroll-mt-36">Please note this is again a sample only. It is neither the suggested minimum nor average Indian agency cost. Replace the numbers with those from your quote.</p>
+        <BlogComparisonTable
+          labelledBy={`${contents[1].id}-heading`}
+          headers={["Quote element", "Rupee value", "Notes"]}
+          rows={budgetRows}
+          totalRow={["Total monthly cost", "82,000", "Pre-tax. Excludes set up costs."]}
+        />
+        <p>If there is also an additional one off charge of 15,000 then the first month’s pre-tax cost will be 97,000. Following months will return to 82,000, assuming identical scope and continuing costs.</p>
+        <p>Find out from the agency the initial and then regular monthly costs.</p>
       </BlogSection>
-      <BlogSection id="what-a-healthy-ad-budget-looks-like-in-india" title="How much should you budget before hiring an agency?">
-        <p>Start with your total affordable test budget, then work backwards from the scope. A media-only budget is not the same as your total acquisition budget.</p>
-        <h3>If your total budget is ₹50,000</h3>
-        <p>An illustrative ₹20,000 management fee leaves ₹30,000 for media and any other costs before taxes. Spending the full ₹50,000 on media would require additional money for management. Agree this split before work begins.</p>
-        <h3>If you are choosing between channels</h3>
-        <p>Define the buyer, offer and sales process before dividing money between platforms. Read <Link className={linkClass} href="/resources/blog/meta-ads-vs-google-ads-b2b-india">Meta Ads vs Google Ads for B2B in India</Link> to compare the roles each channel can play.</p>
-        <h3>If the budget cannot support the proposed scope</h3>
-        <p>Narrow the initial offer, campaign scope or production requirements. Agree what the test should teach you, what evidence will justify further spend, and when to review it. No fixed budget guarantees qualified leads or sales.</p>
+
+      <BlogSection id={contents[2].id} title={"What budget should you prepare for?"}>
+        <p>Start with your total allowable test budget. Then reverse engineer this to determine the appropriate scope. Note that media expenditure is not synonymous with total acquisition costs.</p>
+        <h3>Sample situation where total budget equals 50,000 rupees</h3>
+        <p>With a sample management cost of 20,000 rupees there would be 30,000 rupees available for media and other costs (pre-tax). Should you wish to fully utilise your 50,000 rupee budget for media then extra funds would also be needed to pay for management. Ensure this is discussed and agreed before commencing.</p>
+        <h3>If deciding which channels to use</h3>
+        <p>Prior to allocating funds to different channels, clearly identify who your customers are, what you are selling and how sales occur. Refer to our <Link href="/resources/blog/meta-ads-vs-google-ads-b2b-india" className={articleLink}>guide comparing Meta and Google Ads for B2B in India</Link> for information on the part each can play.</p>
+        <h3>Where the budget fails to match the intended scope</h3>
+        <p>Refine your proposition, scope and/or creative needs. In advance, agree what insights you want from testing, what supporting evidence will underpin investment decisions and when reviews should occur. Unfortunately, a specific budget does not assuredly result in suitable leads and/or sales.</p>
       </BlogSection>
-      <BlogSection id="the-pricing-models-and-the-trade-off-in-each" title="Should you choose a retainer, percentage fee or hybrid?">
-        <p>Compare the total cost at the same media budget and scope. The name of the pricing model does not tell you what work is included.</p>
-        <div role="region" aria-label="Agency pricing model comparison" tabIndex={0} className="overflow-x-auto rounded-xl border border-[#CDEECD] focus-visible:outline-2 focus-visible:outline-[#164E50]">
-          <table className="w-full min-w-[520px] text-left"><caption className="sr-only">How agency pricing models differ</caption><thead className="bg-[#EEF8EE]"><tr><th scope="col" className="p-4">Model</th><th scope="col" className="p-4">How it works</th><th scope="col" className="p-4">What to check</th></tr></thead><tbody>{models.map(([model, basis, check]) => <tr key={model} className="border-t border-[#dfe6df]"><th scope="row" className="p-4">{model}</th><td className="p-4">{basis}</td><td className="p-4">{check}</td></tr>)}</tbody></table>
-        </div>
-        <p>For example, a hypothetical 15% fee on ₹1,00,000 media spend is ₹15,000. If that contract has a ₹20,000 minimum, you pay ₹20,000. Both numbers are illustrative; check the actual contract.</p>
+
+      <BlogSection id={contents[3].id} title={"Which charging structure should you use? Retainer, percentage or mixed?"}>
+        <p>Using the same media cost and scope, analyse the overall costs involved using each structure. As with the names, the charging type does not reveal the services offered.</p>
+        <BlogComparisonTable caption={"Retainer, percentage and mixed charging methods"} rows={pricingRows} />
+        <p>For instance, on a hypothetical 15% basis, media costs of 1,00,000 rupees would incur a 15,000 rupee charge. However, if there is a minimum charge of 20,000 rupees then this amount would apply. Once again, these are merely sample values – please refer to the relevant contract for precise details.</p>
       </BlogSection>
-      <BlogSection id="what-actually-moves-the-price-up-or-down" title="What changes the agency fee?">
-        <p>Complexity and responsibility matter alongside spend. Several offers, audiences or regions can need more work than one focused campaign, even at the same budget.</p>
+
+      <BlogSection id={contents[4].id} title={"What factors affect costs?"}>
+        <p>Whilst media expenditure is important, so too are intricacy and accountability. Even for equivalent media costs, several products, audience segments and/or geographical areas can demand much greater effort than a single campaign.</p>
         <ul className="list-disc space-y-2 pl-6">
-          <li>Creative formats, production volume and revision limits.</li>
-          <li>Whether your team supplies a working page or needs <Link className={linkClass} href="/services/landing-page-cro">landing-page improvements</Link>.</li>
-          <li>Whether conversion tracking and <Link className={linkClass} href="/services/crm-tracking-nurture">CRM and nurture workflows</Link> already exist.</li>
-          <li>The reporting detail, review cadence and sales-team coordination included.</li>
+          <li>Number and type of creatives.</li>
+          <li>Whether or not your team already has suitable webpages, or if <Link href="/services/landing-page-cro" className={articleLink}>webpage enhancements</Link> are needed.</li>
+          <li>Whether <Link href="/services/crm-tracking-nurture" className={articleLink}>conversion tracking, CRM and nurturing processes</Link> are already in place.</li>
+          <li>Previous reporting practise, review frequency and synergy with the sales team.</li>
         </ul>
-        <p>Weak <Link className={linkClass} href="/resources/blog/landing-page-conversion-rate-service-businesses">landing-page conversion</Link> or <Link className={linkClass} href="/resources/blog/how-to-improve-lead-quality-meta-ads">lead qualification</Link> can waste media even when the management fee is low.</p>
+        <p>Sub-optimal <Link href="/resources/blog/landing-page-conversion-rate-service-businesses" className={articleLink}>webpage conversion</Link> and/or <Link href="/resources/blog/how-to-improve-lead-quality-meta-ads" className={articleLink}>lead quality</Link> will obviously render media investment ineffective, irrespective of low management costs.</p>
       </BlogSection>
-      <BlogSection id="what-a-good-agency-delivers-that-a-cheap-one-does-not" title="How do you compare agency value and written quotes?">
-        <h3>Compare the same definition of cost</h3>
-        <p>If the example above produced 50 qualified leads in one month, media-only CPQL would be ₹50,000 ÷ 50 = <strong>₹1,000</strong>. Including the ₹82,000 recurring acquisition costs gives <strong>₹1,640 per qualified lead</strong>. Those are hypothetical outcomes, not a forecast. The latter still excludes setup, taxes and sales-team costs; it is not fully loaded customer acquisition cost.</p>
-        <p>Record qualification rules and the reporting window before comparing agencies. When there are zero qualified leads, CPQL cannot be calculated. Use our <Link className={linkClass} href="/resources/blog/qualified-leads-vs-cost-per-lead-b2b">CPL vs qualified-lead cost guide</Link> for the definitions.</p>
-        <h3>Use this proposal checklist</h3>
+
+      <BlogSection id={contents[5].id} title={"How to assess agency value using quotes"}>
+        <h3>Ensure consistent cost description</h3>
+        <p>Continuing from the above sample, if 50 qualified leads were obtained in a month then the media only cost per qualified lead would be 50,000 divided by 50 = 1,000 rupees. Adding the regular 82,000 rupees acquisition cost produces a cost per qualified lead of 1,640 rupees. As previously noted, these are entirely hypothetical and in no way represent predictions. Furthermore, this does not yet factor in set up, taxes or sales team costs. Thus it remains an incomplete customer acquisition cost.</p>
+        <p>Before evaluating different agencies, document lead quality criteria and reporting timescales. Where no qualified leads are obtained then it will not be possible to calculate cost per qualified lead. Please consult our <Link href="/resources/blog/qualified-leads-vs-cost-per-lead-b2b" className={articleLink}>CPL and qualified lead cost guide</Link> for further information on these metrics.</p>
+        <h3>Utilise this quote enquiry list</h3>
         <ol className="list-decimal space-y-2 pl-6">
-          <li>Is media spend separate from the management fee?</li>
-          <li>Which creative, page, tracking and CRM deliverables are included?</li>
-          <li>What is one-time, recurring, optional or billed as an overage?</li>
-          <li>Who owns the ad account, creative, landing pages and customer data?</li>
-          <li>How are qualified leads, opportunities and sales reported?</li>
-          <li>What are the review cadence, payment terms, notice period and handover obligations?</li>
+          <li>Is media cost distinct from management fees?</li>
+          <li>What creative, webpage, tracking and CRM services are being offered?</li>
+          <li>Which services are single, regular, discretionary and/or overage?</li>
+          <li>Who is responsible for the Meta Ads account, creatives, webpages and customer data?</li>
+          <li>How are qualified leads, sales prospects and sales reported?</li>
+          <li>What are the review, payment, notice and transition arrangements?</li>
         </ol>
-        <p>For the broader hiring decision, see <Link className={linkClass} href="/resources/blog/how-to-choose-b2b-meta-ads-agency-india">how to choose a B2B Meta Ads agency</Link>.</p>
+        <p>To further inform your agency search, please also refer to our <Link href="/resources/blog/how-to-choose-b2b-meta-ads-agency-india" className={articleLink}>guidance on selecting a B2B Meta Ads agency</Link>.</p>
       </BlogSection>
-      <BlogSection id="do-not-forget-the-18-percent-gst-on-ad-spend" title="How should you account for taxes and billing charges?">
-        <p>The worked examples exclude taxes and billing charges. Ask for the actual amounts payable on the agency, platform and software invoices, including whether each quote is tax-inclusive. Confirm the treatment for your business with your accountant.</p>
+
+      <BlogSection id={contents[6].id} title={"How should you account for taxes and invoicing?"}>
+        <p>As mentioned earlier, taxes and invoicing are not included in the samples. Please enquire regarding the exact taxes and invoicing that will apply to agency, platform and technology invoices. Specifically, ascertain whether quoted fees are pre or post tax. Validate with your accountant how these will apply to your business.</p>
       </BlogSection>
-      <BlogSection id="what-founders-ask-about-meta-ads-agency-cost-in-india" title="FAQs about Meta Ads agency costs in India"><FAQ faqs={faqs} /></BlogSection>
-      <BlogSection id="sources" title="How to use the examples in this guide">
-        <p>The rupee amounts and 50-qualified-lead scenario are constructed examples to explain budgeting and cost definitions. They are not taken from a client account, a market-rate survey or a DFY rate card. Request a current written proposal for your own scope.</p>
+
+      <BlogSection id={contents[7].id} title={"Common questions on Indian Meta Ads agency costs"}>
+        <FAQ faqs={faqs} />
       </BlogSection>
     </BlogArticle>
   );
