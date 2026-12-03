@@ -1,0 +1,164 @@
+@reference "../app/globals.css";
+
+.mumbai-hero {
+  @apply bg-[#fbfbf8] py-16 text-[#050505] sm:py-24;
+}
+
+.mumbai-hero-grid {
+  @apply grid gap-8 lg:grid-cols-[minmax(0,1fr)_390px] lg:items-center;
+}
+
+.mumbai-hero h1 {
+  @apply mt-5 text-[clamp(2.65rem,7vw,5.25rem)] font-black leading-[0.96] tracking-[-0.055em];
+}
+
+.mumbai-intro {
+  @apply mt-6 max-w-3xl text-lg leading-8 text-[#465163] sm:text-xl sm:leading-9;
+}
+
+.mumbai-actions {
+  @apply mt-8 flex flex-col gap-3 sm:flex-row;
+}
+
+.mumbai-card,
+.mumbai-grid > li,
+.mumbai-services > a {
+  @apply min-w-0 rounded-xl border border-[#dfe9dc] bg-white p-5 shadow-[0_18px_45px_rgba(5,5,5,0.05)];
+}
+
+.mumbai-card h3,
+.mumbai-grid h3,
+.mumbai-faqs h3 {
+  @apply text-xl font-black tracking-[-0.02em] text-[#164E50];
+}
+
+.mumbai-card p:not(.eyebrow),
+.mumbai-grid p:not(.eyebrow),
+.mumbai-context p,
+.mumbai-faqs p {
+  @apply mt-3 leading-7 text-[#465163];
+}
+
+.mumbai-card p.mumbai-lead {
+  @apply text-2xl font-black leading-tight text-[#164E50];
+}
+
+.mumbai-context {
+  @apply mb-6 max-w-3xl;
+}
+
+.mumbai-grid {
+  @apply grid gap-5;
+}
+
+.mumbai-grid-two {
+  @apply lg:grid-cols-2;
+}
+
+.mumbai-grid-three {
+  @apply md:grid-cols-2 xl:grid-cols-3;
+}
+
+.mumbai-grid-four {
+  @apply sm:grid-cols-2 xl:grid-cols-4;
+}
+
+.mumbai-steps {
+  list-style-position: inside;
+  list-style-type: decimal-leading-zero;
+}
+
+.mumbai-steps li::marker {
+  @apply font-black text-[#164E50];
+}
+
+.mumbai-services > a {
+  @apply transition hover:border-[#88DE7B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#164E50];
+}
+
+.mumbai-proof-image {
+  @apply my-4 h-auto w-full rounded-md;
+}
+
+.mumbai-tags {
+  @apply flex flex-wrap gap-2;
+}
+
+.mumbai-tags > li {
+  @apply rounded-full bg-[#EEF8EE] px-4 py-2 text-sm font-semibold text-[#164E50];
+}
+
+.mumbai-system {
+  @apply font-semibold leading-7 text-[#164E50];
+}
+
+.mumbai-faqs {
+  @apply max-w-4xl divide-y divide-[#dfe9dc] rounded-xl border border-[#dfe9dc];
+}
+
+.mumbai-faqs article {
+  @apply p-5 sm:p-6;
+}
+
+.mumbai-faq-links {
+  @apply flex flex-wrap gap-x-4;
+}
+
+.mumbai-link,
+.mumbai-faqs a {
+  @apply mt-3 inline-block text-sm font-semibold text-[#164E50] underline underline-offset-4;
+}
+
+.mumbai-section {
+  @apply bg-white py-20 text-[#050505] sm:py-28;
+}
+
+.mumbai-section[data-tone="light"] {
+  background: #f6f5f1;
+}
+
+.mumbai-section[data-tone="dark"] {
+  background: #164e50;
+  color: white;
+}
+
+.mumbai-section header {
+  @apply mb-10 max-w-4xl;
+}
+
+.mumbai-section header .eyebrow {
+  color: #164e50;
+}
+
+.mumbai-section[data-tone="dark"] header .eyebrow {
+  color: #88de7b;
+}
+
+.mumbai-section header h2 {
+  @apply mt-4 text-4xl font-black leading-[0.98] sm:text-5xl lg:text-6xl;
+}
+
+.mumbai-section header p:not(.eyebrow) {
+  @apply mt-6 max-w-3xl text-lg leading-8 sm:text-xl;
+}
+
+.mumbai-button {
+  @apply inline-flex min-h-12 items-center justify-center rounded-full px-5 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-4;
+  background: #164e50;
+  color: white;
+  transition: background-color 0.2s;
+}
+
+.mumbai-button:hover {
+  background: #103d3f;
+}
+
+.mumbai-button-light {
+  border: 1px solid #d7dce5;
+  background: white;
+  color: #164e50;
+}
+
+.mumbai-button-light:hover {
+  background: #eef8ee;
+}

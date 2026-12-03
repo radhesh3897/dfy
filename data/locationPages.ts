@@ -6,7 +6,7 @@ export type LocationPage = {
   context: string[];
   problems: Array<{ title: string; text: string }>;
   processNotes: string[];
-  faqs: Array<{ question: string; answer: string }>;
+  faqs: Array<{ question: string; answer: string; serviceHref?: string }>;
 };
 
 export const serviceLinks = [
@@ -331,62 +331,67 @@ export const locationPages: LocationPage[] = [
   {
     city: "Mumbai",
     slug: "mumbai",
-    sectors: ["Finance", "Education", "Clinics", "Travel", "Consulting", "Real estate services", "Premium services"],
+    sectors: ["Finance", "Education", "Clinics", "Travel", "Consultancy", "Real estate", "Luxury", "EdTech"],
     uniqueAngle:
       "Mumbai businesses need lead quality because high ad costs make wasted sales calls expensive.",
     context: [
-      "Mumbai service businesses often compete in high-value categories such as finance, education, clinics, travel, consulting, real estate services, and premium services. When ad costs are high, low-quality calls become expensive quickly.",
-      "DFY helps Mumbai-focused businesses reduce wasted follow-up by improving targeting, landing page clarity, qualification, and CRM visibility.",
+      "Many Mumbai service businesses operate in high-value sectors such as finance, education, clinics, travel, consultancy, real estate and luxury. Poor-quality leads can soon prove costly when advertising is expensive.",
+      "We improve follow-up for Mumbai companies by refining targeting, landing pages and lead qualification, with the results recorded in the CRM.",
     ],
     problems: [
       {
-        title: "High CPL makes poor fit painful",
-        text: "When the market is expensive, every unqualified lead costs both media budget and sales time.",
+        title: "Unqualified leads drive up costs",
+        text: "In expensive markets, unqualified leads drain both advertising and sales resources.",
       },
       {
-        title: "Premium buyers need stronger positioning",
-        text: "Finance, consulting, real estate services, and healthcare need trust signals before prospects engage.",
+        title: "High-value sectors need stronger brand trust",
+        text: "In finance, consultancy, real estate and healthcare, potential customers need to trust a company before they enquire.",
       },
       {
-        title: "Sales teams need better lead context",
-        text: "Without source, intent, budget, and timeline data, calls become inefficient and hard to prioritize.",
+        title: "Sales teams need more insight into each lead",
+        text: "Knowing where leads come from, what they want, their budget and their timeline helps sales teams decide who to follow up with first.",
       },
     ],
     processNotes: [
-      "Build qualification around budget, need, authority, and urgency signals.",
-      "Improve landing page proof and objections for premium-service categories.",
-      "Tie ad source and CRM status together so wasted calls are easier to reduce.",
+      "Define the service offer and ideal customer profile before increasing spend.",
+      "Separate campaigns that capture search intent, generate demand on Meta and retarget interested buyers.",
+      "Test ads that address customer concerns and reflect feedback from sales.",
+      "Optimise landing pages to make it easier for suitable prospects to enquire.",
+      "Set up CRM, tracking and nurture workflows. Refine campaigns each week using sales and CRM data.",
     ],
     faqs: [
       {
-        question: "What should I look for in a lead generation company serving Mumbai?",
+        question: "What should I look for in a Mumbai lead generation agency?",
         answer:
-          "Ask how the agency will reach buyers in the parts of Mumbai you serve, what it counts as a qualified enquiry, and how it reports booked calls and opportunities. For a clinic, check whether the report shows attended appointments. For a B2B service, ask for leads that fit your buyer profile and turn into sales conversations. Request a sample report and a case study with the channel, timeframe, and results.",
+          "Ask how the agency will reach people in the parts of Mumbai you serve, how it defines a qualified lead and how it reports appointments and sales opportunities. If you run a clinic, check whether its reports show attended appointments. If you sell B2B services, ask how it identifies leads that fit your customer profile and moves them into sales conversations. Request a sample report and a case study showing the channels, timeframe and results.",
       },
       {
-        question: "Do you provide lead generation services in Mumbai?",
+        question: "Do you offer lead generation services to Mumbai companies?",
         answer:
-          "Yes. DFY helps service businesses targeting customers in Mumbai improve lead quality through Google Ads, Meta Ads, landing pages, CRM, and tracking.",
+          "Yes. DFY helps Mumbai-focused service businesses improve lead quality through Google and Meta advertising, landing pages, CRM and tracking.",
       },
       {
-        question: "Can DFY run Google Ads for businesses in Mumbai?",
+        question: "Can you manage Google Ads for Mumbai companies?",
         answer:
-          "Yes. We focus Google Ads around high-intent search demand, stronger qualification, and clearer reporting for Mumbai-focused services.",
+          "Yes. Our Google Ads strategy focuses on high-intent searches, stronger lead qualification and clearer reporting for Mumbai service companies.",
+        serviceHref: "/services/google-ads",
       },
       {
-        question: "Do you manage Meta Ads and Facebook Ads for Mumbai-based businesses?",
+        question: "Can you also handle Meta and Facebook advertising for Mumbai companies?",
         answer:
-          "Yes. Meta Ads can help Mumbai businesses generate and qualify demand when creative, form flow, and follow-up are built carefully.",
+          "Yes. Mumbai companies can use Meta Ads to generate interest and qualify enquiries through their creative, forms and follow-up.",
+        serviceHref: "/services/meta-ads",
       },
       {
-        question: "How do you improve lead quality for service businesses in Mumbai?",
+        question: "How do you boost the lead quality of Mumbai service companies?",
         answer:
-          "We reduce wasted enquiries by improving ad targeting, offer clarity, landing pages, form questions, CRM tracking, and sales feedback loops.",
+          "We improve lead quality by refining ad targeting, the service offer, landing pages and forms. We also improve CRM tracking and sales follow-up.",
       },
       {
-        question: "Do you provide CRM, tracking, and nurture setup for businesses in Mumbai?",
+        question: "Do you set up CRM, tracking and nurturing for Mumbai companies?",
         answer:
-          "Yes. CRM and nurture setup helps Mumbai teams prioritize serious prospects and understand which campaigns create qualified opportunities.",
+          "Yes. CRM and nurture workflows help Mumbai sales teams prioritise serious prospects and see which campaigns generate qualified opportunities.",
+        serviceHref: "/services/crm-tracking-nurture",
       },
     ],
   },
