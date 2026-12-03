@@ -168,7 +168,7 @@ const routes: Route[] = [
     path: "/resources/blog/do-meta-google-partner-badges-matter",
     changeFrequency: "monthly",
     priority: 0.66,
-    lastModified: "2026-10-18",
+    lastModified: "2026-12-03",
   },
   { path: "/resources/lead-quality-checklist", changeFrequency: "monthly", priority: 0.7 },
   { path: "/resources/meta-ads-for-service-businesses", changeFrequency: "monthly", priority: 0.68 },
