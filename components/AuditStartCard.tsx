@@ -18,7 +18,26 @@ const COUNTRY_CODES: [string, string][] = [
   ["MX", "+52"], ["JP", "+81"], ["CN", "+86"], ["HK", "+852"], ["KR", "+82"],
 ];
 
-export function AuditStartCard({ sourcePath = "/" }: { sourcePath?: "/" | "/free-audit" }) {
+const defaultCopy = {
+  step: "Step 1 of 2",
+  title: "Book a Call",
+  introduction: "We run your Meta and Google Ads to generate your own leads. We do not sell leads, lead lists, or databases.",
+  adsLabel: "Are you running Meta or Google Ads?",
+  spendLabel: "Monthly Ad Spend",
+  spendPlaceholder: "Select monthly spend",
+  verticalLabel: "Your Vertical",
+  verticalPlaceholder: "Select vertical",
+  submitLabel: "Book a Call",
+  reassurance: "No commitment. We'll tell you exactly what's leaking in your current campaigns.",
+};
+
+export function AuditStartCard({
+  sourcePath = "/",
+  copy = defaultCopy,
+}: {
+  sourcePath?: "/" | "/free-audit";
+  copy?: typeof defaultCopy;
+}) {
   const [status, setStatus] = useState<Status>("idle");
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -73,13 +92,13 @@ export function AuditStartCard({ sourcePath = "/" }: { sourcePath?: "/" | "/free
       ) : (
         <>
           <span className="inline-flex rounded-[10px] bg-[#164E50] px-4 py-2.5 text-sm font-medium text-white shadow-[0_10px_22px_rgba(22,78,80,0.24)] sm:px-5 sm:py-3 sm:text-base">
-            Step 1 of 2
+            {copy.step}
           </span>
           <h2 className="mt-7 text-2xl font-medium tracking-[-0.03em] text-[#111827] sm:mt-8 sm:text-3xl">
-            Book a Call
+            {copy.title}
           </h2>
           <p className="mt-3 text-sm leading-6 text-[#5f6877]">
-            We run your Meta and Google Ads to generate your own leads. We do not sell leads, lead lists, or databases.
+            {copy.introduction}
           </p>
           <form className="mt-6 grid gap-5 sm:mt-7 sm:gap-6" onSubmit={handleSubmit}>
             <input type="hidden" name="sourcePath" value={sourcePath} />
@@ -114,7 +133,7 @@ export function AuditStartCard({ sourcePath = "/" }: { sourcePath?: "/" | "/free
               />
             </label>
             <label className="grid gap-3 text-base font-medium text-[#111827]">
-              Are you running Meta or Google Ads?
+              {copy.adsLabel}
               <select
                 name="runningAds"
                 required
@@ -127,14 +146,14 @@ export function AuditStartCard({ sourcePath = "/" }: { sourcePath?: "/" | "/free
               </select>
             </label>
             <label className="grid gap-3 text-base font-medium text-[#111827]">
-              Monthly Ad Spend
+              {copy.spendLabel}
               <select
                 name="monthlyAdSpend"
                 required
                 defaultValue=""
                 className="min-h-[56px] rounded-md border border-[#cfd6e2] bg-white px-4 text-base font-normal text-[#111827] outline-none transition focus:border-[#164E50] focus:ring-4 focus:ring-[#164E50]/10 sm:min-h-[62px] sm:px-5 sm:text-lg"
               >
-                <option value="" disabled>Select monthly spend</option>
+                <option value="" disabled>{copy.spendPlaceholder}</option>
                 <option value="Below INR 1L">Below INR 1L</option>
                 <option value="INR 1L - INR 5L">INR 1L - INR 5L</option>
                 <option value="INR 5L - INR 15L">INR 5L - INR 15L</option>
@@ -142,14 +161,14 @@ export function AuditStartCard({ sourcePath = "/" }: { sourcePath?: "/" | "/free
               </select>
             </label>
             <label className="grid gap-3 text-base font-medium text-[#111827]">
-              Your Vertical
+              {copy.verticalLabel}
               <select
                 name="vertical"
                 required
                 defaultValue=""
                 className="min-h-[56px] rounded-md border border-[#cfd6e2] bg-white px-4 text-base font-normal text-[#111827] outline-none transition focus:border-[#164E50] focus:ring-4 focus:ring-[#164E50]/10 sm:min-h-[62px] sm:px-5 sm:text-lg"
               >
-                <option value="" disabled>Select vertical</option>
+                <option value="" disabled>{copy.verticalPlaceholder}</option>
                 <option value="EdTech">EdTech</option>
                 <option value="Gym / Fitness">Gym / Fitness</option>
                 <option value="Clinic / Healthcare">Clinic / Healthcare</option>
@@ -192,12 +211,12 @@ export function AuditStartCard({ sourcePath = "/" }: { sourcePath?: "/" | "/free
               disabled={status === "loading"}
               className="mt-2 inline-flex min-h-[58px] items-center justify-center gap-4 rounded-md bg-[#164E50] px-5 text-lg font-medium text-white shadow-[0_18px_36px_rgba(136,222,123,0.28)] transition hover:bg-[#103D3F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#164E50] disabled:opacity-60 sm:min-h-[66px] sm:px-6 sm:text-xl"
             >
-              {status === "loading" ? "Sending…" : "Book a Call"}
+              {status === "loading" ? "Sending…" : copy.submitLabel}
               {status !== "loading" && <span aria-hidden="true">-&gt;</span>}
             </button>
           </form>
           <p className="mt-5 text-sm leading-6 text-[#5f6877]">
-            No commitment. We&apos;ll tell you exactly what&apos;s leaking in your current campaigns.
+            {copy.reassurance}
           </p>
         </>
       )}
