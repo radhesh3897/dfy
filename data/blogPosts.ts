@@ -127,13 +127,13 @@ export const blogPosts: BlogPost[] = [
     updated: "2026-12-03",
   },
   {
-    title: "Real Estate Lead Generation in India: Qualified Buyer Leads",
+    title: "Real Estate Lead Generation",
     description:
-      "Real estate lead generation in India done right: how to get qualified buyer leads from Meta and Google Ads, qualify them early, and book more site visits.",
+      "How to acquire good quality buyer leads via Meta and Google Ads and increase viewings and sales.",
     href: "/resources/blog/real-estate-lead-generation-india",
-    category: "Real estate",
+    category: "Real Estates",
     date: "2026-06-27",
-    updated: "2026-10-18",
+    updated: "2026-12-03",
   },
   {
     title: "B2B SaaS Lead Generation in India: Demos That Close",
