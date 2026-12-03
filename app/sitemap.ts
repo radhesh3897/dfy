@@ -144,7 +144,7 @@ const routes: Route[] = [
     path: "/resources/blog/how-to-evaluate-marketing-agency-case-studies",
     changeFrequency: "monthly",
     priority: 0.66,
-    lastModified: "2026-10-18",
+    lastModified: "2026-12-03",
   },
   {
     path: "/resources/blog/media-buying-expertise-b2b-ads-agency",

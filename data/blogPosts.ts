@@ -82,13 +82,13 @@ export const blogPosts: BlogPost[] = [
     updated: "2026-12-03",
   },
   {
-    title: "How to Evaluate a Marketing Agency's Case Studies",
+    title: "Evaluate your marketing agencies’ case studies and results",
     description:
-      "How to evaluate marketing agency case studies: separate vanity metrics from real business outcomes, the exact questions to ask, and the red flags that hide weak results.",
+      "A number of areas must be considered when reviewing case studies. Consider what changed and what was then realised as a result. Also establish how representative the client is of your own business. Even large numbers require interpretation.",
     href: "/resources/blog/how-to-evaluate-marketing-agency-case-studies",
-    category: "Agency selection",
+    category: "Agency Selection",
     date: "2026-06-28",
-    updated: "2026-10-18",
+    updated: "2026-12-03",
   },
   {
     title: "What Media Buying Expertise Looks Like in an Agency",

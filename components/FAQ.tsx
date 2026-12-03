@@ -1,7 +1,8 @@
+import type { ReactNode } from "react";
 import type { Faq } from "@/lib/schema";
 
 type FAQProps = {
-  faqs: Faq[];
+  faqs: (Faq & { content?: ReactNode })[];
 };
 
 export function FAQ({ faqs }: FAQProps) {
@@ -13,7 +14,11 @@ export function FAQ({ faqs }: FAQProps) {
             {faq.question}
             <span className="text-3xl font-light text-[#164E50] transition group-open:rotate-45">+</span>
           </summary>
-          <p className="mt-4 max-w-3xl text-sm leading-6 text-neutral-650">{faq.answer}</p>
+          {faq.content ? (
+            <div className="mt-4 max-w-3xl space-y-3 text-sm leading-6 text-neutral-650">{faq.content}</div>
+          ) : (
+            <p className="mt-4 max-w-3xl text-sm leading-6 text-neutral-650">{faq.answer}</p>
+          )}
         </details>
       ))}
     </div>
