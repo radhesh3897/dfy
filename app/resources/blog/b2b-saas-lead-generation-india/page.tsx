@@ -1,151 +1,162 @@
-import { BlogArticle, BlogSection } from "@/components/BlogArticle";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BlogArticle, BlogSection } from "@/components/BlogArticle";
 import { Cite, SourceList } from "@/components/Citations";
 import { FAQ } from "@/components/FAQ";
 import { pageMetadata } from "@/lib/site";
+
 const path = "/resources/blog/b2b-saas-lead-generation-india";
-const description = "B2B SaaS lead generation in India: how to get demos that actually close, qualify trials before sales chases them, and connect ad spend to pipeline.";
+const title = "Generating high quality B2B SaaS leads and converting to closed demos";
+const description = "How to pre-qualify trial leads and then pass onto sales. And how to attribute ad investment to sales pipeline.";
+const published = "2026-06-27";
+const updated = "2026-12-03";
+
 export const metadata: Metadata = pageMetadata({
-    title: "B2B SaaS Lead Generation in India: Demos That Close",
-    description,
-    path,
-    keywords: [
-        "b2b saas lead generation india",
-        "saas demo leads",
-        "b2b saas marketing india",
-        "saas google ads",
-        "saas pipeline generation",
-    ],
+  title,
+  description,
+  path,
+  keywords: [
+      "b2b saas lead generation india",
+      "saas demo leads",
+      "b2b saas marketing india",
+      "saas google ads",
+      "saas pipeline generation",
+  ],
 });
-const faqs = [
-    {
-        question: "What is a good MQL to SQL conversion rate for B2B SaaS?",
-        answer: "Around 13 percent is the B2B SaaS benchmark, according to First Page Sage. If you are well below that, the issue is usually loose lead definitions or marketing and sales disagreeing on what a qualified lead is. Fix the definition before spending more on ads.",
-    },
-    {
-        question: "Is Google Ads or Meta Ads better for B2B SaaS leads?",
-        answer: "Google Search is usually the first channel for B2B SaaS because buyers search for the category, a competitor, or an alternative when they have a problem. Meta and LinkedIn work for demand creation and retargeting. For most Indian SaaS companies, Google captures the highest-intent demo requests and the others build awareness around it.",
-    },
-    {
-        question: "How long is the B2B SaaS sales cycle?",
-        answer: "It varies by deal size, but most B2B software deals take one to three months, and enterprise deals take longer. The practical takeaway is that you cannot judge a campaign by leads alone. You have to track which leads became opportunities and which became customers over that window.",
-    },
-    {
-        question: "Why are my SaaS leads not converting to demos?",
-        answer: "Usually one of three reasons: the ad attracts curiosity clicks instead of buyers with a problem, the landing page sells features instead of the outcome, or the demo request form asks for too much too early. Tighten targeting, lead with the problem you solve, and reduce form friction.",
-    },
-    {
-        question: "How do you track B2B SaaS leads back to revenue?",
-        answer: "Connect your ad platforms to your CRM so demo requests, qualified opportunities, and closed deals flow back as conversion events. Without that loop, the algorithm optimises for cheap form fills instead of real pipeline. With it, you can see cost per qualified opportunity, not just cost per lead.",
-    },
+
+const contents = [
+  { id: "why-b2b-saas-lead-generation-is-different-from-lead-gen-for-services", label: "Introduction to the differences between generating service and B2B SaaS leads" },
+  { id: "which-channel-works-best-for-b2b-saas-demo-requests", label: "What is the best marketing channel for B2B SaaS trial leads?" },
+  { id: "how-to-qualify-saas-leads-before-your-sales-team-chases-them", label: "How to pre-qualify leads for sales to pass on" },
+  { id: "why-you-must-track-saas-leads-all-the-way-to-closed-revenue", label: "Why it is essential to attribute SaaS leads to sales and then to closed revenue" },
+  { id: "what-the-data-says-about-b2b-saas-buying", label: "Statistics on B2B SaaS purchasing behaviour" },
+  { id: "common-questions-about-b2b-saas-lead-generation", label: "Frequently asked questions around B2B SaaS lead generation" },
+  { id: "sources", label: "References" },
 ];
+
+const faqs = [
+  {
+    question: "What is a good conversion rate from MQL to SQL for B2B SaaS?",
+    answer: "According to First Page Sage, the industry average is around 13%. Poor conversion rates are often due to either inconsistent lead qualification processes or to variations between the marketing and sales teams’ understanding of what constitutes a qualified lead. Prior to increasing marketing expenditure, address issues with lead qualification.",
+  },
+  {
+    question: "Is it better to run Google or Meta ads for B2B SaaS leads?",
+    answer: "As mentioned above, Google Search is generally the main marketing channel for B2B SaaS. People search for either a sector, a competitor or a substitute for current software when they recognise that they have a need. Meta and LinkedIn are valuable for stimulating and re-engaging customers. For the majority of Indian SaaS firms, Google is best at capturing high-intent trial leads. The social media channels add surrounding market awareness.",
+  },
+  {
+    question: "How long is the sales cycle for B2B SaaS?",
+    answer: "Whilst this will depend upon the sale value, the majority of B2B software sales occur over 1-3 months. Enterprise sales generally take longer. As such, it is not sufficient to assess marketing success purely on the basis of lead data. It is essential to analyse which leads developed into sales opportunities and then into customers within this timeframe.",
+  },
+  {
+    question: "Why are my SaaS leads failing to convert to trial enquiries?",
+    answer: "Typically this is due to either: adverts not relating to those with needs, landing pages emphasising features rather than benefits, or a trial enquiry web form requesting excessive information. Refine your ad targeting. Ensure that you are communicating the benefits of your offering and simplify web forms.",
+  },
+  {
+    question: "How do you attribute B2B SaaS leads to revenue?",
+    answer: "Integrate advertising and CRM platforms so that trial leads, sales opportunities and sales can all be recognised as conversions. Without this integration, algorithms will optimise for low-cost web form completions. However, with integration, you can analyse the cost of achieving sales opportunities.",
+  },
+];
+
+const sources = [
+  { label: "India SaaS Report 2022 Bain & Company", href: "https://www.bain.com/insights/india-saas-report-2022/" },
+  { label: "Turning India into a SaaS power SaaSBoomi + McKinsey (2021)", href: "https://www.mckinsey.com/industries/technology-media-and-telecommunications/our-insights/turning-india-into-a-saas-power" },
+  { label: "MQL to SQL Conversion Rate by Industry 2026 First Page Sage", href: "https://firstpagesage.com/seo-blog/mql-to-sql-conversion-rate-by-industry/" },
+  { label: "SQL to Closed Won Conversion Rate by Industry 2026 First Page Sage", href: "https://firstpagesage.com/seo-blog/sql-to-closed-won-conversion-rate-by-industry/" },
+  { label: "The B2B Buying Journey Gartner", href: "https://www.gartner.com/en/sales/insights/b2b-buying-journey" },
+];
+
+const relatedArticles = [
+  {
+    href: "/resources/blog/b2b-lead-generation-benchmarks-india",
+    title: "B2B lead generation – India 2026",
+    description: "What are good cost per lead and conversion figures for B2B lead generation? Which costs are pertinent across different sectors and how can valid inter-sector comparison be made? Although useful, references should not set definitive targets for B2B marketing activity within India.",
+  },
+  {
+    href: "/resources/blog/meta-ads-vs-google-ads-b2b-india",
+    title: "Comparison of Meta and Google advertising for business to business lead generation within India",
+    description: "Whilst both Meta and Google advertising can be used to generate B2B leads, the most appropriate (or indeed optimal combination of) channels will depend on factors including market demand, product/ service appropriateness and the client qualification economic model. There is no single universally ideal marketing channel.",
+  },
+  {
+    href: "/resources/blog/crm-based-optimization-meta-ads-b2b",
+    title: "Optimising Meta ads for sales – Why agencies should concentrate on sales not leads",
+    description: "Meta ads can be optimised for sales. Rather than optimising for web form completion, the algorithm analyses who is most likely to make a purchase. Find out why and how this can be achieved.",
+  },
+];
+
+const articleLink = "font-medium text-[#164E50] underline decoration-[#CDEECD] underline-offset-4 transition hover:text-[#103D3F]";
+
 export default function B2bSaasLeadGenerationIndiaArticle() {
-    return (<BlogArticle path={path} title={"B2B SaaS Lead Generation in India: How to Get Demos That Actually Close"} description={description} category={"B2B SaaS lead gen"} published="2026-06-27" updated="2026-10-18" summary={"Build SaaS lead generation around qualified demos, opportunities, and customers. Choose channels around buyer intent, qualify the use case and company fit, and keep acquisition source attached through the sales cycle."} contents={[
-            {
-                "id": "why-b2b-saas-lead-generation-is-different-from-lead-gen-for-services",
-                "label": "Why B2B SaaS lead generation is different from lead-gen for services"
-            },
-            {
-                "id": "which-channel-works-best-for-b2b-saas-demo-requests",
-                "label": "Which channel works best for B2B SaaS demo requests?"
-            },
-            {
-                "id": "how-to-qualify-saas-leads-before-your-sales-team-chases-them",
-                "label": "How to qualify SaaS leads before your sales team chases them"
-            },
-            {
-                "id": "why-you-must-track-saas-leads-all-the-way-to-closed-revenue",
-                "label": "Why you must track SaaS leads all the way to closed revenue"
-            },
-            {
-                "id": "what-the-data-says-about-b2b-saas-buying",
-                "label": "What the data says about B2B SaaS buying"
-            },
-            {
-                "id": "common-questions-about-b2b-saas-lead-generation",
-                "label": "Common questions about B2B SaaS lead generation"
-            },
-            {
-                "id": "sources",
-                "label": "Sources"
-            }
-        ]} faqs={faqs} ctaTitle={"Review your SaaS acquisition funnel"} ctaText={"Book a call and we will review your targeting, landing pages, demo form, and CRM feedback loop to find where qualified pipeline is leaking."}>
-    <BlogSection id="why-b2b-saas-lead-generation-is-different-from-lead-gen-for-services" title="Why B2B SaaS lead generation is different from lead-gen for services">
-          <div className="max-w-3xl space-y-5 text-lg leading-8 text-[#465163]">
-            <p>
-              SaaS buyers do most of their evaluation before they ever talk to you. They read reviews, compare alternatives, and shortlist tools on their own. By the time someone books a demo, they have usually already decided you are worth a look, which makes the demo request a much higher-value event than a typical service enquiry.
-            </p>
-            <p>
-              The Indian SaaS market has grown into a serious category, which means more competition for that same evaluation. Indian SaaS reached roughly{" "}
-              <Cite href="https://www.bain.com/insights/india-saas-report-2022/">US$12 to 13 billion in annual recurring revenue</Cite>, a fourfold jump over five years, per Bain and Company. The bar for getting shortlisted keeps rising.
-            </p>
-          </div>
-        </BlogSection>
+  return (
+    <BlogArticle
+      path={path}
+      title={title}
+      description={description}
+      published={published}
+      updated={updated}
+      contents={contents}
+      faqs={faqs}
+      relatedArticles={relatedArticles}
+      category={"B2B SaaS"}
+      summary={"Generate SaaS leads by focusing on pre-qualified trial leads and customers. Select marketing channels aligned to buyer need. Pre-qualify leads based on company profile and need. And attribute marketing channels to leads throughout the sales process."}
+      labels={{
+        journalLabel: "Journal",
+        categoryEyebrow: "B2B SaaS",
+        quickAnswer: "One sentence summary",
+        exploreGuide: "Read the guide",
+        contents: "Below",
+        relatedHeading: "Further reading",
+        ctaEyebrow: "Speak to US",
+        previousArticleLabel: "<< Previous article",
+        previousArticleTitle: "Real Estate Lead Generation in India – Generating Qualified Buyer Leads",
+        nextArticleHeaderLabel: "Next article",
+        nextArticleLabel: "Next article >",
+        nextArticleTitle: "Interior Design Lead Generation in India – Improving Project Leads",
+        byline: {
+          author: "Radhesh Agrawal",
+          role: "Founder, Done For You",
+          publishedLabel: "Published:",
+          publishedDate: "Jun 27, 2026",
+          updatedLabel: "Revised:",
+          updatedDate: "Oct 18, 2026",
+          updatedDateTime: "2026-10-18",
+        },
+      }}
+      ctaTitle={"Analyse your SaaS lead generation process"}
+      ctaText={"Book a call and we will analyse your marketing channels, web pages, trial enquiry form and CRM integration to highlight where quality leads may be slipping away."}
+      ctaLabel={"Book a call"}
+    >
+      <BlogSection id={contents[0].id} title={"Introduction to the differences between generating service and B2B SaaS leads"}>
+        <p>Potential buyers carry out extensive research before engaging with you. They analyse products, read online reviews and identify a short-list. People tend to come to you for a trial only after they have decided that you are a viable option. Therefore a trial lead is of much greater value than a service lead.</p>
+        <p>As the Indian SaaS sector has matured, so has the level of competition. Indian SaaS had an annual recurring revenue of c.US$12-13 billion in 2021 – a fourfold increase in 5 years. So the bar for being included in people’s short-list continues to rise (<Cite href={sources[0].href}>Bain &amp; Company</Cite>).</p>
+      </BlogSection>
 
-    <BlogSection id="which-channel-works-best-for-b2b-saas-demo-requests" title="Which channel works best for B2B SaaS demo requests?">
-          <div className="max-w-3xl space-y-5 text-lg leading-8 text-[#465163]">
-            <p>
-              Google Search is usually the first channel. When a buyer has a problem, they search for the category, a competitor name, or alternatives to a tool they already use. Capturing those searches brings the highest-intent demo requests.
-            </p>
-            <p>
-              Meta and LinkedIn are for demand creation and retargeting. They put your product in front of the right job titles before they search, and they bring back visitors who read a page but did not convert. For most Indian SaaS companies, Google captures ready demand while the social channels widen the top of the funnel around it.
-            </p>
-          </div>
-        </BlogSection>
+      <BlogSection id={contents[1].id} title={"What is the best marketing channel for B2B SaaS trial leads?"}>
+        <p>Whilst Google Search is typically the primary marketing channel, people search for a sector, rival or substitute for existing software when they identify a need. Marketing channels should therefore seek to capture this search behaviour to gain the highest-intent trial leads. Meta and LinkedIn are used for market stimulation and re-targeting. These channels ensure that your product is shown to the correct professional roles prior to a search. They also re-engage people who viewed webpages but failed to convert. In most cases, Google is best at capturing high-intent trial leads. The social media channels then add to the market awareness.</p>
+      </BlogSection>
 
-    <BlogSection id="how-to-qualify-saas-leads-before-your-sales-team-chases-them" title="How to qualify SaaS leads before your sales team chases them">
-          <div className="max-w-3xl space-y-5 text-lg leading-8 text-[#465163]">
-            <p>
-              Not every demo request is worth a sales call. Qualify on company size, role of the person enquiring, the problem they are trying to solve, and rough timeline. A few of these on the form, the rest in a short qualification step, keeps your sales team focused on real opportunities.
-            </p>
-            <p>
-              The benchmark to watch is the move from marketing-qualified lead to sales-qualified lead. For B2B SaaS that sits around{" "}
-              <Cite href="https://firstpagesage.com/seo-blog/mql-to-sql-conversion-rate-by-industry/">13 percent</Cite>, with roughly{" "}
-              <Cite href="https://firstpagesage.com/seo-blog/sql-to-closed-won-conversion-rate-by-industry/">12 percent</Cite> of those qualified leads closing, according to First Page Sage. If your numbers are far below these, the lead definition needs work before the budget does.
-            </p>
-          </div>
-        </BlogSection>
+      <BlogSection id={contents[2].id} title={"How to pre-qualify leads for sales to pass on"}>
+        <p>Not all trial leads should be passed to sales. Pre-qualification can be carried out based on company profile, role and need. Sales can then hone in on quality leads. A few criteria can be included on a web form and the remainder addressed in a brief further qualification stage.</p>
+        <p>Critical is the conversion from marketing qualified to sales qualified leads. For B2B SaaS this stands at around <Cite href={sources[2].href}>13%</Cite>. Of these, c.<Cite href={sources[3].href}>12%</Cite> go on to close. If your conversion rate is well below this, then it is likely that there is an issue with lead qualification. This should be addressed before increasing marketing investment.</p>
+      </BlogSection>
 
-    <BlogSection id="why-you-must-track-saas-leads-all-the-way-to-closed-revenue" title="Why you must track SaaS leads all the way to closed revenue">
-          <div className="max-w-3xl space-y-5 text-lg leading-8 text-[#465163]">
-            <p>
-              SaaS deals take time. Most close over one to three months, and enterprise deals take longer, so leads alone tell you very little about whether a campaign worked. You have to follow each lead through to opportunity and closed deal.
-            </p>
-            <p>
-              That means connecting your ad platforms to your CRM so demo requests, qualified opportunities, and won deals flow back as conversion events. Without that feedback loop, the algorithm optimises for the cheapest signups. With it, you can optimise for cost per qualified opportunity, which is the number that actually maps to revenue.
-            </p>
-            <p>
-              Use our <Link href="/b2b-lead-generation-agency#weekly-lead-generation-report">sample weekly B2B lead generation report</Link> to track the same group of leads from demo request to sales opportunity.
-            </p>
-          </div>
-        </BlogSection>
+      <BlogSection id={contents[3].id} title={"Why it is essential to attribute SaaS leads to sales and then to closed revenue"}>
+        <p>Sales cycles for SaaS can be lengthy. Typically they last 1-3 months, and are even longer for enterprise sales. Consequently, examining just lead data provides very limited insight into the success or otherwise of your marketing. It is therefore essential to attribute leads to both sales opportunities and subsequently to customers.</p>
+        <p>Integration between advertising and CRM platforms allows trial leads, sales opportunities and closed sales to be recognised as conversion points. Without such integration, algorithms will optimise for low-cost web form completions. However, if integrated, you can instead optimise for cost per sales opportunity. This metric is the one that truly correlates to revenue.</p>
+        <p>Refer to our <Link href="/b2b-lead-generation-agency#weekly-lead-generation-report" className={articleLink}>example B2B lead generation report</Link> to monitor a cohort of leads from trial enquiry through to sales opportunity.</p>
+      </BlogSection>
 
-    <BlogSection id="what-the-data-says-about-b2b-saas-buying" title="What the data says about B2B SaaS buying">
-          <div className="max-w-3xl space-y-5 text-lg leading-8 text-[#465163]">
-            <p>
-              Buyers spend most of their journey away from your sales team. Gartner found that B2B buyers spend only{" "}
-              <Cite href="https://www.gartner.com/en/sales/insights/b2b-buying-journey">17 percent of the buying journey meeting with potential suppliers</Cite>, and far less with any single vendor when comparing options. Your content and landing pages do the selling before the demo.
-            </p>
-            <p>
-              The opportunity is large. The 2021 SaaSBoomi and{" "}
-              <Cite href="https://www.mckinsey.com/industries/technology-media-and-telecommunications/our-insights/turning-india-into-a-saas-power">McKinsey</Cite> analysis projected Indian SaaS could generate around US$1 trillion in value by 2030. Competing for that means being the clearest, best-documented answer when a buyer is evaluating, not just the loudest ad.
-            </p>
-          </div>
-        </BlogSection>
+      <BlogSection id={contents[4].id} title={"Statistics on B2B SaaS purchasing behaviour"}>
+        <p>The majority of a B2B customer’s purchasing process does not involve your sales function. <Cite href={sources[4].href}>Gartner</Cite> states that only 17% of B2B customers engage with prospective suppliers. Even less engage with an individual supplier during the selection process. Customers educate themselves and then use your content and web pages to sell your offering.</p>
+        <p>There is significant potential within the Indian SaaS market. Analysis by <Cite href={sources[1].href}>SaaSBoomi and McKinsey</Cite> in 2021 predicted that it could create value of c.US$1 trillion by 2030. To stand out within this market, you must provide the clearest and most well evidenced solution for customers during their research process. It is not enough simply to be the most visible through advertising.</p>
+      </BlogSection>
 
-    <BlogSection id="common-questions-about-b2b-saas-lead-generation" title="Common questions about B2B SaaS lead generation">
-          <FAQ faqs={faqs}/>
-        </BlogSection>
+      <BlogSection id={contents[5].id} title={"Commonly asked questions around generating B2B SaaS leads"}>
+        <FAQ faqs={faqs} />
+      </BlogSection>
 
-    <BlogSection id="sources" title="Sources">
-          <SourceList sources={[
-            { label: "India SaaS Report 2022 — Bain & Company", href: "https://www.bain.com/insights/india-saas-report-2022/" },
-            { label: "Turning India into a SaaS power — SaaSBoomi + McKinsey (2021)", href: "https://www.mckinsey.com/industries/technology-media-and-telecommunications/our-insights/turning-india-into-a-saas-power" },
-            { label: "MQL to SQL Conversion Rate by Industry (2026) — First Page Sage", href: "https://firstpagesage.com/seo-blog/mql-to-sql-conversion-rate-by-industry/" },
-            { label: "SQL to Closed Won Conversion Rate by Industry (2026) — First Page Sage", href: "https://firstpagesage.com/seo-blog/sql-to-closed-won-conversion-rate-by-industry/" },
-            { label: "The B2B Buying Journey — Gartner", href: "https://www.gartner.com/en/sales/insights/b2b-buying-journey" },
-        ]}/>
-        </BlogSection>
- </BlogArticle>);
+      <BlogSection id={contents[6].id} title={"References"}>
+        <SourceList sources={sources} />
+      </BlogSection>
+    </BlogArticle>
+  );
 }

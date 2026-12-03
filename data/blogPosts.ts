@@ -136,13 +136,13 @@ export const blogPosts: BlogPost[] = [
     updated: "2026-12-03",
   },
   {
-    title: "B2B SaaS Lead Generation in India: Demos That Close",
+    title: "Generating high quality B2B SaaS leads and converting to closed demos",
     description:
-      "B2B SaaS lead generation in India: how to get demos that actually close, qualify trials before sales chases them, and connect ad spend to pipeline.",
+      "How to pre-qualify trial leads and then pass onto sales. And how to attribute ad investment to sales pipeline.",
     href: "/resources/blog/b2b-saas-lead-generation-india",
     category: "B2B SaaS",
     date: "2026-06-27",
-    updated: "2026-10-18",
+    updated: "2026-12-03",
   },
   {
     title: "Interior Design Lead Generation in India: Better Project Leads",
