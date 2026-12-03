@@ -178,7 +178,7 @@ const routes: Route[] = [
   { path: "/company/process", changeFrequency: "monthly", priority: 0.6, lastModified: "2026-12-03" },
   { path: "/company/careers", changeFrequency: "monthly", priority: 0.45 },
   { path: "/free-audit", changeFrequency: "monthly", priority: 0.8, lastModified: "2026-12-03" },
-  { path: "/locations", changeFrequency: "monthly", priority: 0.78 },
+  { path: "/locations", changeFrequency: "monthly", priority: 0.78, lastModified: "2026-12-03" },
   ...locationPages.map((location): Route => ({
     path: `/locations/${location.slug}`,
     changeFrequency: "monthly",
