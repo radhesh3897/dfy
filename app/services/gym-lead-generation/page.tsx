@@ -3,13 +3,15 @@ import { ButtonLink } from "@/components/ButtonLink";
 import { CTASection } from "@/components/CTASection";
 import { JsonLd } from "@/components/JsonLd";
 import { Section } from "@/components/Section";
-import { breadcrumbSchema, serviceSchema, webPageSchema } from "@/lib/schema";
+import { breadcrumbSchema, faqSchema, serviceSchema, webPageSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/site";
+
+const description =
+  "Done For You develops bespoke lead generation for gyms, fitness studios and personal trainers. This involves Meta and Google Ads, geo-localised advertising and WhatsApp nurture to transform leads into fee-paying members.";
 
 export const metadata: Metadata = pageMetadata({
   title: "Gym Lead Generation Agency in India: Fill Classes",
-  description:
-    "Done For You builds Meta Ads and Google Ads systems for gyms and fitness studios in India that generate qualified membership leads and reduce cost per member acquisition.",
+  description,
   path: "/services/gym-lead-generation",
   keywords: [
     "gym lead generation agency India",
@@ -22,99 +24,107 @@ export const metadata: Metadata = pageMetadata({
   ],
 });
 
-const gymFaqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "What Meta Ads CPL should a gym or fitness studio expect in India?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text:
-          "Gyms and fitness studios in India typically see Meta Ads CPL between ₹150 and ₹500 per lead depending on whether you are offering a free trial, a discounted membership, or a premium fitness program. Boutique gyms and specialized fitness concepts like CrossFit and functional training tend to see higher CPL with significantly better lead quality.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Should gyms use Meta Lead Ads or send traffic to a landing page?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text:
-          "For free trial offers with simple qualification, Meta Lead Ads generate high volume quickly. For premium memberships or specialized programs above ₹5,000 per month, a dedicated landing page with photos of the gym, trainer credibility, and a specific offer converts better-quality leads. Done For You tests both formats for new gym accounts.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How do you prevent tire-kickers from filling gym membership forms?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text:
-          "We use qualification questions in forms asking about fitness goals, current activity level, and membership budget. The landing page copy and ad creative also pre-qualify by being specific about who the gym is for. Vague ads attract vague leads. Specific positioning attracts people who are actually ready to join.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How important is local targeting for gym ads?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text:
-          "Critical. Members almost always live or work within 3 to 5 kilometres of the gym. Done For You sets geographic radius targeting tightly around the gym location and uses location-specific messaging. Broad city targeting wastes budget on people who will never commute to your location.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Can you help with gym membership retention campaigns, not just new member acquisition?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text:
-          "Yes. Retargeting campaigns aimed at current and lapsed members, re-engagement nurture sequences for members who enquired but did not join, and referral campaigns to existing members are all part of the system Done For You builds for gyms.",
-      },
-    },
-  ],
-};
+const highlights = [
+  "Geo-localised advertising",
+  "Free trial and membership advertising",
+  "WhatsApp nurture",
+  "Google Ads for local search",
+  "Seasonality",
+];
 
 const problems = [
   {
-    title: "Leads from a 30km radius who never visit",
-    text: "Broad targeting fills forms with people too far away to become members. Local radius targeting is often set too loosely or not at all.",
+    text: "Unsuitably large geographical areas – whilst many people complete online leads forms for gyms, they often live outside the appropriate catchment area. Typically, geo-location is either incorrectly or insufficiently defined.",
   },
   {
-    title: "Free trial leads that ghost after joining",
-    text: "Free trial campaigns generate volume but most free trial members do not convert to paid memberships. The offer attracts the wrong intent level.",
+    title: "Unconverted free trial leads",
+    text: "Although free trial advertising can be high volume, the majority of free trial leads do not then move on to become fee-paying members. Moreover, the free trial offer does not always reflect the correct consumer intent.",
   },
   {
-    title: "Seasonal campaign gaps",
-    text: "New Year and monsoon season drive very different demand patterns. Running the same campaign all year wastes budget in low-intent periods.",
+    title: "Failure to adapt to seasonal trends",
+    text: "People’s fitness needs change dramatically through the year – for instance, during New Year and the monsoon. Advertising the same campaign throughout the year results in wastage of funds during less relevant times.",
   },
   {
-    title: "No WhatsApp or SMS follow-up system",
-    text: "Most gym enquiries need 3 to 5 follow-ups to convert to a visit. Without automated WhatsApp reminders, the sales team cannot follow up consistently.",
+    title: "No WhatsApp or SMS nurture",
+    text: "Generally, 3-5 points of contact are required to successfully turn leads into gym visitors. Where there is no WhatsApp auto-nurture tool, the sales team is unable to maintain even contact with leads.",
   },
   {
-    title: "Generic creative with no local feel",
-    text: "Ads showing generic stock fitness photos do not build trust for a local gym. Members want to see the actual space, trainers, and community.",
+    title: "Non-relevant imagery",
+    text: "Generic fitness images are not effective for promoting a local gym. People wish to view real images of a gym’s facilities, plus its trainers and community.",
   },
   {
-    title: "No Google Ads for high-intent search",
-    text: "Searches like \"gym near me\" and \"personal trainer [city]\" are high-intent and highly convertible. Most gyms only run Meta Ads and miss this channel entirely.",
+    title: "No Google Ads for high intent local search",
+    text: "High-intent searches include ‘gym near me’ and ‘personal trainer [city]’. Most gyms only utilise Meta Ads and so overlook this highly-convertible advertising avenue.",
   },
 ];
 
 const approach = [
-  { title: "Tight local radius targeting", text: "Geographic targeting set to 3 to 5km from the gym with location-specific ad copy and landing page messaging." },
-  { title: "Offer-first campaign structure", text: "Separate campaigns for free trials, membership offers, and premium programs so each audience sees the most relevant offer." },
-  { title: "Real gym creative", text: "Ads featuring the actual gym space, trainers, and members outperform stock photos. We brief and structure the creative shoot to match ad angles." },
-  { title: "WhatsApp nurture sequences", text: "Automated follow-up via WhatsApp from enquiry to first visit to membership conversion with qualification questions built in." },
-  { title: "Google Ads for near-me searches", text: "Search campaigns targeting high-intent local queries like gym near me, personal trainer, and fitness studio with location-matched landing pages." },
-  { title: "Seasonal campaign calendar", text: "Budget and creative strategy adjusted for New Year, monsoon, and festive season demand patterns so you capitalize on intent spikes." },
+  {
+    title: "Geo-localised advertising",
+    text: "Advertising and landing pages are location specific. The geo-fencing is defined as 3-5km from the gym.",
+  },
+  {
+    title: "Offer based advertising",
+    text: "Different advertising is produced for free trial, membership and premium programmes to ensure that each consumer section sees the most relevant offer.",
+  },
+  {
+    title: "Authentic advertising",
+    text: "Advertising which displays real gym facilities, trainers and members proves more effective than generic images. Our team develops and organises photography in line with advertising themes.",
+  },
+  {
+    title: "WhatsApp nurture",
+    text: "WhatsApp is used for automated post-enquiry, pre-visit and post-visit nurturing. Qualifying questions are included within the nurture flow.",
+  },
+  {
+    title: "Google Ads for local search",
+    text: "High intent local search advertising includes terms such as ‘gym near me’, ‘personal trainer’ and ‘fitness studio’. Landing pages are again locally focussed.",
+  },
+  {
+    title: "Seasonal",
+    text: "Both spend and advertising are tailored to suit the differing demand trends for New Year, monsoon and festive seasons, so that you can exploit increased consumer intent.",
+  },
 ];
 
 const processSteps = [
-  { title: "Audit", text: "Review current campaigns, local targeting, offer structure, follow-up system, and CPM cost vs. lead quality to find the leaks." },
-  { title: "Strategy", text: "Define the audience segments, offer hierarchy, creative brief, and geographic targeting radius for the next 90 days." },
-  { title: "Launch", text: "Build and launch Meta Ads, Google Ads, landing pages, and WhatsApp nurture sequences aligned to your membership process." },
-  { title: "Improve", text: "Use visit-to-join conversion data to optimize targeting, creative, and offer every two weeks." },
+  {
+    title: "Analysis",
+    text: "We analyse your existing advertising, geo-location definition, offer types, nurture procedure and value for money (CPM) to identify areas of lead generation loss.",
+  },
+  {
+    title: "Planning",
+    text: "We plan the target market, offer levels, advertising theme and geo-fencing for the next 90 days.",
+  },
+  {
+    title: "Deployment",
+    text: "We then create and deploy Meta and Google Ads, landing pages and WhatsApp nurture. All are developed to fit your membership procedure.",
+  },
+  {
+    title: "Development",
+    text: "Every two weeks we refine advertising, geo-location and offers based on statistics relating to your gym’s visit-to-membership conversion rate.",
+  },
+];
+
+const faqs = [
+  {
+    question: "What Meta Ads CPL should gyms and fitness studios expect in India?",
+    answer: "Generally, Indian gyms and fitness studios experience a Meta Ads CPL of between ₹150-500 per lead. Again, this varies depending on whether you are providing free trials, discounted or premium (greater than ₹5,000/month) membership or fitness programmes. Boutique gyms and niche fitness studios (for example CrossFit and functional fitness) usually experience a higher CPL, but with vastly improved lead standard.",
+  },
+  {
+    question: "Should gyms employ Meta Lead Ads or divert leads to a landing page?",
+    answer: "Where there is a free trial offer and basic qualifying criteria, Meta Lead Ads are an effective, high volume option. However, for premium memberships or premium fitness programmes, a specialised landing page containing gym images, evidence of trainer expertise and a defined offer is more successful at producing high standard leads. We test both methods for new gym clients.",
+  },
+  {
+    question: "How do you avoid ‘tire kickers’ completing gym membership forms?",
+    answer: "Qualifying questions are added to online forms to determine a lead’s fitness aims, present exercise regime and membership expenditure. Furthermore, advertising and landing pages are themselves pre-qualifying tools. Specificity is key – generalist advertising draws in similarly general leads. By contrast, precise definitions encourage those genuinely prepared to become members.",
+  },
+  {
+    question: "How important is geo-targeting for gym advertising?",
+    answer: "Very. Almost all members either live or work within 3-5km of a gym. We precisely geo-target ads around a gym and also tailor advertising to a locality. Wide city geo-targeting causes funds to be spent on leads from people who will never travel to your gym.",
+  },
+  {
+    question: "Can you also advise on gym membership re-engagement and retention?",
+    answer: "Yes. We can develop re-targeting advertising for current and ex-members and also design re-engagement WhatsApp nurturing for leads who enquired but did not join. Further still, we can devise referral schemes to encourage current members to refer others. These elements are all integrated within the lead generation system we devise for gyms.",
+  },
 ];
 
 export default function GymLeadGenerationPage() {
@@ -124,7 +134,7 @@ export default function GymLeadGenerationPage() {
         data={webPageSchema(
           "/services/gym-lead-generation",
           "Gym Lead Generation Agency India",
-          "Done For You builds paid acquisition systems for gyms and fitness studios in India.",
+          description,
         )}
       />
       <JsonLd
@@ -144,30 +154,30 @@ export default function GymLeadGenerationPage() {
           areaServed: "India",
         })}
       />
-      <JsonLd data={gymFaqSchema} />
+      <JsonLd data={faqSchema(faqs)} />
 
       <section className="bg-[#fbfbf8] py-16 text-[#050505] sm:py-24">
         <div className="container-wide grid gap-8 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
           <div>
-            <p className="eyebrow text-[#164E50]">Gym and fitness lead generation</p>
+            <p className="eyebrow text-[#164E50]">Gym &amp; Fitness lead generation</p>
             <h1 className="mt-5 text-[clamp(2.65rem,7vw,5.25rem)] font-medium leading-[0.96] tracking-[-0.055em]">
-              Lead Generation Agency for Gyms and Fitness Studios in India.
+              India gym and fitness Lead Generation Agency.
             </h1>
             <p className="mt-6 max-w-3xl text-lg leading-8 text-[#465163] sm:text-xl sm:leading-9">
-              Done For You builds local lead generation systems for gyms, fitness studios, and personal training businesses using Meta Ads, Google Ads, tightly targeted local campaigns, and WhatsApp nurture to turn enquiries into paid members.
+              {description}
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href="/free-audit" variant="primary">Book a Call</ButtonLink>
-              <ButtonLink href="/services/meta-ads" variant="secondary">Meta Ads Service</ButtonLink>
+              <ButtonLink href="/free-audit" variant="primary">Book A Call</ButtonLink>
+              <ButtonLink href="/services/meta-ads" variant="secondary">Meta Ads</ButtonLink>
             </div>
           </div>
           <aside className="rounded-[18px] border border-[#CDEECD] bg-white p-6 shadow-[0_22px_70px_rgba(22,78,80,0.08)]">
-            <p className="text-sm font-medium uppercase tracking-[0.18em] text-[#164E50]">Fitness focus</p>
+            <p className="text-sm font-medium uppercase tracking-[0.18em] text-[#164E50]">For fitness</p>
             <p className="mt-4 text-xl font-medium leading-tight tracking-[-0.03em] text-[#164E50]">
-              More members. Lower cost per join. Better leads from your local area.
+              Increase your membership numbers and reduce the cost per place. Plus boost the relevance of your local leads.
             </p>
             <ul className="mt-5 space-y-3">
-              {["Local radius targeting", "Free trial and membership funnels", "WhatsApp follow-up automation", "Google Ads for near-me searches", "Seasonal campaign planning"].map((item) => (
+              {highlights.map((item) => (
                 <li key={item} className="flex items-center gap-3 text-sm text-[#465163]">
                   <span className="grid size-5 shrink-0 place-items-center rounded-full bg-[#EEF8EE] text-[#164E50]">
                     <svg className="size-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
@@ -182,19 +192,19 @@ export default function GymLeadGenerationPage() {
         </div>
       </section>
 
-      <Section tone="white" eyebrow="Why gym ads underperform" title="The problems most gyms face with paid ad lead generation.">
+      <Section tone="white" title="Many gyms fail in lead generation via ads for these reasons:">
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {problems.map((problem, index) => (
-            <article key={problem.title} className="rounded-[14px] border border-[#dfe9dc] bg-white p-5 shadow-[0_18px_45px_rgba(5,5,5,0.05)]">
+            <article key={problem.title ?? problem.text} className="rounded-[14px] border border-[#dfe9dc] bg-white p-5 shadow-[0_18px_45px_rgba(5,5,5,0.05)]">
               <p className="text-sm font-medium text-[#164E50]">{String(index + 1).padStart(2, "0")}</p>
-              <h3 className="mt-4 text-lg font-medium tracking-[-0.02em]">{problem.title}</h3>
+              {problem.title && <h3 className="mt-4 text-lg font-medium tracking-[-0.02em]">{problem.title}</h3>}
               <p className="mt-3 text-sm leading-6 text-[#4b4b4b]">{problem.text}</p>
             </article>
           ))}
         </div>
       </Section>
 
-      <Section tone="light" eyebrow="DFY approach" title="How Done For You builds gym membership lead generation systems.">
+      <Section tone="light" eyebrow="DFY solution" title="How we develop lead generation for gyms.">
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {approach.map((item) => (
             <article key={item.title} className="rounded-[14px] border border-[#dfe9dc] bg-white p-5 shadow-[0_18px_45px_rgba(5,5,5,0.05)]">
@@ -205,7 +215,7 @@ export default function GymLeadGenerationPage() {
         </div>
       </Section>
 
-      <Section tone="white" eyebrow="Process" title="How we launch and scale your gym's lead generation.">
+      <Section tone="white" eyebrow="Process" title="Our method for deploying and developing your gym’s lead generation.">
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
           {processSteps.map((step, index) => (
             <article key={step.title} className="rounded-[14px] border border-[#dfe9dc] bg-white p-5 shadow-[0_18px_45px_rgba(5,5,5,0.05)]">
@@ -217,21 +227,22 @@ export default function GymLeadGenerationPage() {
         </div>
       </Section>
 
-      <Section tone="light" eyebrow="FAQs" title="Common questions about gym lead generation.">
+      <Section tone="light" eyebrow="FAQs" title="Typical queries regarding gym lead generation.">
         <div className="mx-auto max-w-4xl divide-y divide-[#dfe9dc] rounded-[16px] border border-[#dfe9dc] bg-white">
-          {gymFaqSchema.mainEntity.map((item) => (
-            <article key={item.name} className="p-6">
-              <h3 className="text-lg font-medium tracking-[-0.02em] text-[#164E50]">{item.name}</h3>
-              <p className="mt-3 text-base leading-7 text-[#465163]">{item.acceptedAnswer.text}</p>
+          {faqs.map((item) => (
+            <article key={item.question} className="p-6">
+              <h3 className="text-lg font-medium tracking-[-0.02em] text-[#164E50]">{item.question}</h3>
+              <p className="mt-3 text-base leading-7 text-[#465163]">{item.answer}</p>
             </article>
           ))}
         </div>
       </Section>
 
       <CTASection
-        title="Ready to fill your gym with the right members?"
-        text="Book a call about your current gym ads, targeting, and follow-up system. We will show you where new member acquisition is leaking."
-        buttonLabel="Book a Call"
+        eyebrow="Next Steps"
+        title="Looking to attract the ideal members to your gym?"
+        text="Book a consultation to examine your current advertising, geo-targeting and nurturing procedures. We will highlight areas where your gym is currently losing leads."
+        buttonLabel="Book A Call"
         buttonHref="/free-audit"
       />
     </>
