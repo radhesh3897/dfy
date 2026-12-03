@@ -72,7 +72,7 @@ const routes: Route[] = [
     path: "/resources/blog/landing-page-conversion-rate-service-businesses",
     changeFrequency: "monthly",
     priority: 0.65,
-    lastModified: "2026-10-18",
+    lastModified: "2026-12-03",
   },
   {
     path: "/resources/blog/whatsapp-lead-nurture-service-businesses",

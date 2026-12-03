@@ -163,13 +163,13 @@ export const blogPosts: BlogPost[] = [
     updated: "2026-12-03",
   },
   {
-    title: "Landing Page Conversion Rate Benchmarks India",
+    title: "Landing Page Conversion rates for Indian service sector businesses",
     description:
-      "What conversion rate should your landing page hit? Here are the benchmarks for service businesses running paid ads in India, and how to close the gap if you are below them.",
+      "Find out what your ideal landing page conversion rate is and how to boost yours if it falls short for businesses in India who use paid digital advertising.",
     href: "/resources/blog/landing-page-conversion-rate-service-businesses",
     category: "Landing page CRO",
     date: "2026-06-20",
-    updated: "2026-10-18",
+    updated: "2026-12-03",
   },
   {
     title: "Creating a closed loop for service companies using online adverts",
