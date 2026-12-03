@@ -19,7 +19,7 @@ const routes: Route[] = [
   { path: "/b2b-lead-generation-agency", changeFrequency: "monthly", priority: 0.85 },
   { path: "/services/meta-ads", changeFrequency: "monthly", priority: 0.85 },
   { path: "/services/google-ads", changeFrequency: "monthly", priority: 0.85 },
-  { path: "/services/b2b-meta-ads-agency", changeFrequency: "monthly", priority: 0.84, lastModified: "2026-10-19" },
+  { path: "/services/b2b-meta-ads-agency", changeFrequency: "monthly", priority: 0.84, lastModified: "2026-12-03" },
   { path: "/services/crm-tracking-nurture", changeFrequency: "monthly", priority: 0.82 },
   { path: "/services/landing-page-cro", changeFrequency: "monthly", priority: 0.82 },
   { path: "/services/edtech-lead-generation", changeFrequency: "monthly", priority: 0.8 },
