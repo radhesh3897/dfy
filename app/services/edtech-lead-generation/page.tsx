@@ -6,10 +6,12 @@ import { Section } from "@/components/Section";
 import { breadcrumbSchema, faqSchema, serviceSchema, webPageSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/site";
 
+const description =
+  "We create paid lead generation systems for EdTech businesses. These include Meta and Google Ads, plus funnel and CRM systems, along with nurturing processes which reflect your admissions process and course offering.";
+
 export const metadata: Metadata = pageMetadata({
   title: "EdTech Lead Generation Agency India: More Enrolments",
-  description:
-    "Done For You builds Meta Ads and Google Ads systems for EdTech companies in India that generate qualified enrolment leads, reduce CPL, and improve show-up rates.",
+  description,
   path: "/services/edtech-lead-generation",
   keywords: [
     "EdTech lead generation agency India",
@@ -22,85 +24,108 @@ export const metadata: Metadata = pageMetadata({
   ],
 });
 
-const faqs = [
-  {
-    question: "What Meta Ads CPL should an EdTech company expect in India?",
-    answer:
-      "For online courses and training programs in India, Meta Ads CPL typically ranges from ₹200 to ₹600 per lead depending on the course price, target audience age group, and whether you are using lead forms or landing pages. Programs targeting working professionals above ₹30,000 course value typically see higher CPL with stronger lead quality.",
-  },
-  {
-    question: "Should EdTech companies use Meta Lead Ads or website landing pages?",
-    answer:
-      "For lower-cost courses below ₹10,000, Meta Lead Ads generate higher volume at lower CPL. For higher-ticket programs, a dedicated landing page produces stronger intent signals and better show-up rates. Done For You recommends testing both for new EdTech accounts and scaling the format that generates higher course-to-admission conversion.",
-  },
-  {
-    question: "How do you improve show-up rates for webinars and demo calls?",
-    answer:
-      "Show-up rates improve through three systems: a multi-touch nurture sequence sent between registration and the session, reminders at 24 hours, 1 hour, and 15 minutes before, and a qualification question on the form that filters out low-intent registrations before they clog your CRM.",
-  },
-  {
-    question: "Can you run ads during peak admission seasons?",
-    answer:
-      "Yes. Done For You plans campaign budgets and creative calendars around EdTech seasonal cycles including Q1 (January intake), April-May (board results and admission season), and October-November (Q3 cohort starts). Budget allocation and creative themes are adjusted to match demand peaks.",
-  },
-  {
-    question: "Do you work with both recorded course platforms and live cohort programs?",
-    answer:
-      "Yes. The acquisition strategy differs: recorded course platforms benefit from evergreen campaigns and retargeting funnels, while live cohorts benefit from time-bound urgency campaigns and webinar funnels. Done For You builds the system that matches your delivery model.",
-  },
+const highlights = [
+  "Funnel",
+  "Webinar and cohort funnels",
+  "Seasonal planning",
+  "Admissions funnel and CRM",
+  "Google and Meta Ads",
 ];
-
-const edtechFaqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqs.map((faq) => ({
-    "@type": "Question",
-    name: faq.question,
-    acceptedAnswer: { "@type": "Answer", text: faq.answer },
-  })),
-};
 
 const problems = [
   {
-    title: "High CPL, low enrolment rate",
-    text: "You are generating plenty of form fills but very few convert to actual paid enrolments. The gap lives in targeting, nurture, and the quality of the follow-up system.",
+    title: "Poor cost per lead and poor admissions conversion",
+    text: "Whilst many leads complete a form, very few then progress onto paid admissions. Incorrect targeting, nurturing and/or poor CRM follow-up can cause this issue.",
   },
   {
-    title: "Low webinar and demo show-up rates",
-    text: "Registrations look promising but only 20 to 30 percent show up. Without automated reminders and a strong pre-event nurture sequence, most registrations go cold.",
+    title: "Poor webinar and demo turnout",
+    text: "Although you may see high numbers of people registering for webinars or demos, only between 20-30% attend. Most leads become ‘lost’ without automated prompts and good webinar pre-nurture.",
   },
   {
-    title: "Seasonal budget waste",
-    text: "EdTech demand peaks sharply at admission season. Running the same budget structure year-round wastes spend in off-peak months and under-invests during high-intent windows.",
+    title: "Unsuitable year round spending",
+    text: "Demand for EdTech services is highly seasonal, particularly around admissions periods. Spending equally throughout the year therefore sees money wasted during off-peak times and fails to sufficiently invest in periods of high consumer interest.",
   },
   {
-    title: "Untargeted broad audience",
-    text: "Ads reaching students, parents, and working professionals with the same creative and message convert poorly. Each audience needs a different hook and a different offer framing.",
+    title: "Undifferentiated messaging",
+    text: "Marketing to students, parents and professionals with the same ad and messaging does not yield great results. Each of these groups requires a unique proposition and motivator.",
   },
   {
-    title: "No CRM or admission pipeline tracking",
-    text: "Leads sit in a spreadsheet without stage visibility. The team cannot see which leads are close to enrolling and which went cold three weeks ago.",
+    title: "Lack of CRM and admissions funnel insight",
+    text: "Leads are often held within a CRM spreadsheet, yet it can be difficult to ascertain which are hot and which became lost several weeks previously.",
   },
   {
-    title: "Competitor-heavy keyword landscape",
-    text: "Google Ads for education keywords are expensive and competitive. Without tight match types, negative keywords, and strong landing pages, budget drains fast with low return.",
+    title: "High competition for education related keywords",
+    text: "Google Ads for educational keywords can be costly. Poorly managed match types, lack of negative keywords and/or non-ideal landing pages can all contribute to rapid budget expenditure with limited returns.",
   },
 ];
 
 const approach = [
-  { title: "Audience segmentation by intent", text: "Separate campaigns for students, working professionals, and career-switchers with tailored creative and landing pages for each segment." },
-  { title: "Funnel-matched creative", text: "Top-of-funnel hooks focus on aspiration and outcome. Retargeting creative addresses objections around price, time commitment, and credibility." },
-  { title: "Webinar and cohort funnels", text: "Registration pages, confirmation sequences, multi-touch reminders, and post-webinar nurture built specifically for EdTech admission flows." },
-  { title: "Seasonal campaign planning", text: "Budget and creative calendars built around EdTech admission peaks so you scale spend when intent is high and preserve budget in off-peak windows." },
-  { title: "CRM and admission pipeline", text: "Lead stages from enquiry to enrolled with automated nurture at each stage so no qualified lead goes cold without a follow-up." },
-  { title: "Google Ads for high-intent search", text: "Search campaigns targeting course and career keywords with tight ad groups, strong negative keyword lists, and landing pages aligned to search intent." },
+  {
+    title: "Intent based audience definition",
+    text: "Students, professionals and career changers are targeted through distinct advertising and landing page content.",
+  },
+  {
+    title: "Intent-appropriate creative",
+    text: "Top of funnel creative is driven by motivation and end goals. Retargeting creative then responds to concerns around cost, time and trust.",
+  },
+  {
+    title: "Webinar and cohort funnels",
+    text: "Customised registration, confirmation, prompting and post webinar nurturing – all designed to fit EdTech admissions processes.",
+  },
+  {
+    title: "Seasonal planning",
+    text: "Spending and content calendars are planned in line with EdTech admissions seasonality so that investment can be increased during periods of high consumer interest, and retained during off-peak times.",
+  },
+  {
+    title: "CRM and admissions funnel",
+    text: "Automated nurturing is provided at each admissions funnel stage meaning that no suitable lead is left without follow-up.",
+  },
+  {
+    title: "High intent search Google Ads",
+    text: "Course and career focussed search advertising, alongside well organised ad groups, negative keyword lists and landing pages which are relevant to the searched term, are used.",
+  },
 ];
 
 const processSteps = [
-  { title: "Audit", text: "Review current campaigns, CPL, show-up rates, enrolment conversion, and tracking setup to find where leads and budget are leaking." },
-  { title: "Strategy", text: "Define the audience segments, funnel stages, campaign structure, creative angles, and admission calendar for the next 90 days." },
-  { title: "Launch", text: "Build campaigns, landing pages, webinar funnels, CRM pipeline, and nurture sequences aligned to your enrolment process." },
-  { title: "Improve", text: "Use enrolment conversion data and sales feedback to sharpen targeting, creative, and nurture every two weeks." },
+  {
+    title: "Analysis",
+    text: "Current campaigns, CPL, attendance and admissions conversion are analysed. Combined with analysis of your CRM, this allows us to identify areas where leads and money may be escaping.",
+  },
+  {
+    title: "Planning",
+    text: "Future 90 day audience, funnel, advertising, content and admissions period definitions are established.",
+  },
+  {
+    title: "Implementation",
+    text: "Customised advertising, landing pages, webinar and cohort funnels, CRM admissions funnel and nurturing are developed in line with your admissions process.",
+  },
+  {
+    title: "Optimisation",
+    text: "Every fortnight, lead generation targeting, content and nurturing is refined based on admissions conversion and sales comments.",
+  },
+];
+
+const faqs = [
+  {
+    question: "What cost per lead should an EdTech company expect from Meta Ads in India?",
+    answer: "Generally, cost per lead for Meta Ads in India for online courses and training falls between between ₹200 and ₹600. This is affected by course price, and the age of your target audience. Leads for higher value (>₹30,000) professional focussed programmes tend to have a higher cost per lead, but are of a higher calibre.",
+  },
+  {
+    question: "Should EdTech companies advertise via Meta Lead Ads and/or landing pages?",
+    answer: "For cheaper (<₹10,000) courses, Meta Lead Ads provide greater volume and lower cost per lead. However, for more expensive courses, a custom landing page provides improved indicators of consumer interest and increases attendee numbers. DFY advises testing both methods for new EdTech clients and then expanding the more successful option for maximising admissions to course start.",
+  },
+  {
+    question: "How can webinars and demo call turnout be boosted?",
+    answer: "Good webinar and demo attendance is achieved by employing a pre-webinar nurturing programme, 24, 1 and 15 minute pre-event prompts and a form qualifying question which excludes those with low interest. This prevents uninterested leads entering your CRM.",
+  },
+  {
+    question: "Is it possible to advertise in peak admissions periods?",
+    answer: "Yes. DFY creates advertising spending and content plans to fit EdTech admissions seasonality. These include Q1 (for January admissions), April/May (when board results and admissions occur) and Oct/Nov (for Q3 cohort starts). Spend and content are adapted to fit with differing levels of consumer interest.",
+  },
+  {
+    question: "Do you support both online and live cohort EdTech offerings?",
+    answer: "Yes. Online provision is well suited to running perpetual advertising and retargeting funnels. Live cohorts however respond well to limited time offers and webinar funnels. DFY designs a system best suited to your method of provision.",
+  },
 ];
 
 export default function EdtechLeadGenerationPage() {
@@ -110,7 +135,7 @@ export default function EdtechLeadGenerationPage() {
         data={webPageSchema(
           "/services/edtech-lead-generation",
           "EdTech Lead Generation Agency India",
-          "Done For You builds paid acquisition systems for EdTech companies in India to generate qualified enrolment leads.",
+          description,
         )}
       />
       <JsonLd
@@ -130,30 +155,29 @@ export default function EdtechLeadGenerationPage() {
           areaServed: "India",
         })}
       />
-      <JsonLd data={edtechFaqSchema} />
+      <JsonLd data={faqSchema(faqs)} />
 
       <section className="bg-[#fbfbf8] py-16 text-[#050505] sm:py-24">
         <div className="container-wide grid gap-8 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
           <div>
-            <p className="eyebrow text-[#164E50]">EdTech lead generation</p>
-            <h1 className="mt-5 text-[clamp(2.65rem,7vw,5.25rem)] font-medium leading-[0.96] tracking-[-0.055em]">
-              Lead Generation Agency for EdTech Companies in India.
+            <h1 className="text-[clamp(2.65rem,7vw,5.25rem)] font-medium leading-[0.96] tracking-[-0.055em]">
+              EdTech lead generation
             </h1>
             <p className="mt-6 max-w-3xl text-lg leading-8 text-[#465163] sm:text-xl sm:leading-9">
-              Done For You builds paid acquisition systems for EdTech companies using Meta Ads, Google Ads, enrolment funnels, CRM tracking, and nurture sequences designed around your admission process and course calendar.
+              {description}
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <ButtonLink href="/free-audit" variant="primary">Book a Call</ButtonLink>
-              <ButtonLink href="/services/meta-ads" variant="secondary">Meta Ads Service</ButtonLink>
+              <ButtonLink href="/services/meta-ads" variant="secondary">Meta Ads</ButtonLink>
             </div>
           </div>
           <aside className="rounded-[18px] border border-[#CDEECD] bg-white p-6 shadow-[0_22px_70px_rgba(22,78,80,0.08)]">
-            <p className="text-sm font-medium uppercase tracking-[0.18em] text-[#164E50]">EdTech focus</p>
+            <p className="text-sm font-medium uppercase tracking-[0.18em] text-[#164E50]">EdTech</p>
             <p className="mt-4 text-xl font-medium leading-tight tracking-[-0.03em] text-[#164E50]">
-              More enrolments. Lower CPL. Fewer leads that ghost after the webinar.
+              Increase your numbers of admissions and reduce your cost per lead. Plus, decrease the number of leads who fail to follow-up after a webinar.
             </p>
             <ul className="mt-5 space-y-3">
-              {["Enrolment funnel setup", "Webinar and cohort flows", "Seasonal campaign planning", "Admission pipeline CRM", "Meta Ads and Google Ads"].map((item) => (
+              {highlights.map((item) => (
                 <li key={item} className="flex items-center gap-3 text-sm text-[#465163]">
                   <span className="grid size-5 shrink-0 place-items-center rounded-full bg-[#EEF8EE] text-[#164E50]">
                     <svg className="size-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
@@ -168,7 +192,7 @@ export default function EdtechLeadGenerationPage() {
         </div>
       </section>
 
-      <Section tone="white" eyebrow="Why EdTech lead gen fails" title="The problems most EdTech companies face with paid ads.">
+      <Section tone="white" eyebrow="Why EdTech lead generation doesn’t work" title="Common issues experienced by EdTech firms in their paid lead generation:">
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {problems.map((problem, index) => (
             <article key={problem.title} className="rounded-[14px] border border-[#dfe9dc] bg-white p-5 shadow-[0_18px_45px_rgba(5,5,5,0.05)]">
@@ -180,7 +204,7 @@ export default function EdtechLeadGenerationPage() {
         </div>
       </Section>
 
-      <Section tone="light" eyebrow="DFY approach" title="How Done For You builds EdTech lead generation systems.">
+      <Section tone="light" eyebrow="DFY methodology" title="How we create a lead generation system for EdTech businesses.">
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {approach.map((item) => (
             <article key={item.title} className="rounded-[14px] border border-[#dfe9dc] bg-white p-5 shadow-[0_18px_45px_rgba(5,5,5,0.05)]">
@@ -191,7 +215,7 @@ export default function EdtechLeadGenerationPage() {
         </div>
       </Section>
 
-      <Section tone="white" eyebrow="Process" title="How we launch and improve your EdTech campaigns.">
+      <Section tone="white" eyebrow="Process" title="How we implement and optimise your EdTech lead generation.">
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
           {processSteps.map((step, index) => (
             <article key={step.title} className="rounded-[14px] border border-[#dfe9dc] bg-white p-5 shadow-[0_18px_45px_rgba(5,5,5,0.05)]">
@@ -203,7 +227,7 @@ export default function EdtechLeadGenerationPage() {
         </div>
       </Section>
 
-      <Section tone="light" eyebrow="FAQs" title="Common questions about EdTech lead generation.">
+      <Section tone="light" eyebrow="FAQs" title="Answers to typical queries about EdTech lead generation.">
         <div className="mx-auto max-w-4xl divide-y divide-[#dfe9dc] rounded-[16px] border border-[#dfe9dc] bg-white">
           {faqs.map((faq) => (
             <article key={faq.question} className="p-6">
@@ -215,8 +239,9 @@ export default function EdtechLeadGenerationPage() {
       </Section>
 
       <CTASection
-        title="Ready to grow enrolments with paid ads that actually convert?"
-        text="Book a call about your current EdTech campaigns, landing pages, and follow-up system. We will show you exactly where enrolments are leaking."
+        eyebrow="Next Steps"
+        title="Looking to boost admissions via effective paid advertising?"
+        text="Book a consultation to assess your existing EdTech advertising, landing pages and nurturing. We will then clearly demonstrate where admissions are being lost."
         buttonLabel="Book a Call"
         buttonHref="/free-audit"
       />
