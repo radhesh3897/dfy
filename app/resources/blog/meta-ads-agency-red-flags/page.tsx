@@ -1,262 +1,158 @@
-import { BlogArticle, BlogSection } from "@/components/BlogArticle";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BlogArticle, BlogSection } from "@/components/BlogArticle";
 import { Cite, SourceList } from "@/components/Citations";
 import { FAQ } from "@/components/FAQ";
 import { pageMetadata } from "@/lib/site";
+
 const path = "/resources/blog/meta-ads-agency-red-flags";
-const description = "Meta ads agency red flags every B2B founder should check: CPL-only reporting, ad account ownership grabs, guaranteed leads, no CRM loop, and lock-in contracts.";
-export const metadata: Metadata = pageMetadata({
-    title: "Meta Ads Agency Red Flags: 6 Signs to Walk Away",
-    description,
-    path,
-});
-const faqs = [
-    {
-        question: "What are the biggest red flags when hiring a Meta ads agency?",
-        answer: "The ones that hurt B2B founders most are reporting that stops at cost per lead and reach, an agency that wants to own your ad account or Business Manager, no feedback loop from your CRM, promises of a guaranteed number of leads, untested outsourced creative, and long lock-in contracts. Each of these hides the one thing you actually pay for, which is qualified pipeline.",
-    },
-    {
-        question: "Should a Meta ads agency own my ad account?",
-        answer: "No. You should own your Business Manager and ad account, and add the agency as a partner with the permissions they need. Meta's own setup is built this way so partners can manage your assets without taking ownership of them. If the agency owns the account, your pixel data, audiences, and ad history leave with them when the relationship ends.",
-    },
-    {
-        question: "Can a Meta ads agency guarantee a number of leads?",
-        answer: "Not honestly. Lead volume depends on your offer, budget, market, and conversion path, none of which an agency fully controls. A guaranteed number usually means the agency will chase cheap, low-intent leads to hit the count, which is exactly what wrecks B2B pipeline. Look for agencies that commit to process and qualified-lead targets, not a fixed number.",
-    },
-    {
-        question: "Why is cost per lead a bad metric for B2B?",
-        answer: "A falling cost per lead feels like a win, but if those leads do not qualify, the cost has not gone away, it has just moved to a place that is harder to track. B2B sales cycles are long, so a cheap lead that never becomes a customer is more expensive than a pricier lead that closes. The metric that matters is cost per qualified lead, tied back to your CRM.",
-    },
-    {
-        question: "What should be in a Meta ads agency contract?",
-        answer: "A clear definition of a qualified lead, a reasonable notice period rather than a long lock-in, confirmation that you own the ad account and pixel, and a commitment to share raw account access and reporting. Avoid contracts that bury asset ownership or make the exit terms punishing. The exit clause tells you how confident the agency is in its own work.",
-    },
+const title = "Metas Ads – 6 warning signs";
+const description = "Warning signs include a sole focus on cost per lead (CPL), the desire to take control of your Meta ad account or Business Manager, the absence of CRM integration, a specified lead generation figure and untested third party creatives. Demand clarity on roles, information and proof.";
+const published = "2026-06-27";
+const updated = "2026-12-03";
+
+export const metadata: Metadata = pageMetadata({ title, description, path });
+
+const contents = [
+  { id: "red-flag-1-reporting-stops-at-cost-per-lead-and-reach", label: "Warning sign 1 – focusing solely on CPL and reach" },
+  { id: "red-flag-2-the-agency-wants-to-own-your-ad-account-or-business-manager", label: "Warning sign 2 – desire to gain control of your ad account or Business Manager" },
+  { id: "red-flag-3-no-feedback-loop-from-your-crm", label: "Warning sign 3 – lack of CRM integration" },
+  { id: "red-flag-4-a-guaranteed-number-of-leads", label: "Warning sign 4 – a specific lead generation figure is set" },
+  { id: "red-flag-5-outsourced-untested-creative", label: "Warning sign 5 – untested third party creatives" },
+  { id: "red-flag-6-long-lock-in-contracts-and-no-transparency", label: "Warning sign 6 – extended contract period and a lack of visibility" },
+  { id: "what-the-data-says-about-cheap-leads", label: "Evidence on low cost leads" },
+  { id: "what-founders-ask-before-they-sign", label: "Founder queries to ask an agency" },
+  { id: "sources", label: "References" },
 ];
+
+const faqs = [
+  {
+    question: "What are the key warning signs to look for in a Meta ads agency?",
+    answer: "Primarily for B2B founders, the most damaging warning signs are those relating to single CPL/reach reporting; the desire for an agency to control your ad account or Business Manager; a lack of CRM integration; a lead generation figure; untested third party creatives and extended contracts. Each obscures the true value for money aspect – quality pipeline creation.",
+  },
+  {
+    question: "Should my ad account be controlled by an agency?",
+    answer: "No. You should continue to control your Business Manager and ad account. The agency can then be granted ‘partner’ status with appropriate access levels. Again, this is the method endorsed by Meta for allowing partners to effectively manage your assets without gaining control over them. Should an agency wish to control your ad account then it will also be able to take away your pixels, audiences and advertising history.",
+  },
+  {
+    question: "Can a Meta ads agency guarantee lead generation?",
+    answer: "No honestly. As previously explained, lead generation is influenced by your proposition, budget, market and conversion process. Again, most of these are areas outside of an agency’s control. To achieve a specified lead generation figure, an agency is likely to specifically target low cost (and frequently, low intent) leads. Once more, this is precisely how non-converting lead volumes are created. Seek out agencies that are transparent about their processes and quality lead generation goals.",
+  },
+  {
+    question: "Why is CPL not a good measure for B2Bs?",
+    answer: "Whilst a reduction in CPL is seen positively, if the leads are not of high quality then cost is not in fact being reduced. It is however being relocated to a more complex area for analysis. Given that B2B sales processes are typically lengthy, a low cost lead which never progresses to a sale can in reality prove more costly than a higher cost lead which does make a sale. Cost per quality lead is therefore the key performance measurement and should be analysed against your CRM data.",
+  },
+  {
+    question: "What should be included in a Meta ads agency contract?",
+    answer: "A formal definition of a quality lead. A sensible contract exit period. Confirmation of your continued control of your ad account and pixels. And finally, access to underlying ad account data and reporting. Avoid contracts which obscure asset ownership or contain severe exit conditions. The exit provision demonstrates how confident an agency is in its own performance.",
+  },
+];
+
+const sources = [
+  { label: "Add partners to your business portfolio – Meta Business Help Centre", href: "https://www.facebook.com/business/help/708679622611131" },
+  { label: "B2B Cost Per Lead Benchmarks – Belkins [US/global]", href: "https://belkins.io/blog/b2b-cost-per-lead" },
+];
+
+const relatedArticles = [
+  {
+    href: "/resources/blog/freelancer-vs-marketing-agency-india",
+    title: "Freelancer versus Marketing Agency in India – Which should manage your ads?",
+    description: "Consider the scope, skills, overall cost, accountability and asset control aspects of both a freelancer and a marketing agency. Plus, access our easy to use recruitment guide for paid advertising.",
+  },
+  {
+    href: "/resources/blog/how-to-choose-b2b-meta-ads-agency-india",
+    title: "How to Select a B2B Meta Ads Agency in India",
+    description: "If you are seeking to appoint a B2B Meta ads agency in India then below are six key questions to ask along with ideal responses. Also, we explore the fees charged by agencies.",
+  },
+  {
+    href: "/resources/blog/b2b-meta-ads-agency-cost-india",
+    title: "Meta Ads Agency Cost",
+    description: "Provide an overview of what should be included within a quote and then give a detailed rupee cost indication. Contrast differing fee structures and include an example. Also, highlight an essential quote content list.",
+  },
+];
+
+const articleLink = "font-medium text-[#164E50] underline decoration-[#CDEECD] underline-offset-4 transition hover:text-[#103D3F]";
+
 export default function MetaAdsAgencyRedFlagsArticle() {
-    return (<BlogArticle path={path} title={"Meta Ads Agency Red Flags: 6 Signs to Walk Away"} description={description} category={"Agency Selection"} published="2026-06-27" updated="2026-10-18" summary={"Investigate unclear account ownership, CPL-only reporting, missing sales feedback, unsupported outcome guarantees, weak creative testing, and opaque contract terms. Ask for clear responsibilities, accessible data, and evidence before committing your budget."} contents={[
-            {
-                "id": "red-flag-1-reporting-stops-at-cost-per-lead-and-reach",
-                "label": "Red flag 1: Reporting stops at cost per lead and reach"
-            },
-            {
-                "id": "red-flag-2-the-agency-wants-to-own-your-ad-account-or-business-manager",
-                "label": "Red flag 2: The agency wants to own your ad account or Business Manager"
-            },
-            {
-                "id": "red-flag-3-no-feedback-loop-from-your-crm",
-                "label": "Red flag 3: No feedback loop from your CRM"
-            },
-            {
-                "id": "red-flag-4-a-guaranteed-number-of-leads",
-                "label": "Red flag 4: A guaranteed number of leads"
-            },
-            {
-                "id": "red-flag-5-outsourced-untested-creative",
-                "label": "Red flag 5: Outsourced, untested creative"
-            },
-            {
-                "id": "red-flag-6-long-lock-in-contracts-and-no-transparency",
-                "label": "Red flag 6: Long lock-in contracts and no transparency"
-            },
-            {
-                "id": "what-the-data-says-about-cheap-leads",
-                "label": "What the data says about cheap leads"
-            },
-            {
-                "id": "what-founders-ask-before-they-sign",
-                "label": "What founders ask before they sign"
-            },
-            {
-                "id": "sources",
-                "label": "Sources"
-            }
-        ]} faqs={faqs} ctaTitle={"Get a second view of your acquisition setup"} ctaText={"Book a call for a no-pressure review of your Meta ads account and reporting. We will show you who owns your assets, whether your cost per qualified lead is being tracked, and where the gaps are."}>
-    <BlogSection id="red-flag-1-reporting-stops-at-cost-per-lead-and-reach" title="Red flag 1: Reporting stops at cost per lead and reach">
-          <div className="max-w-3xl space-y-5 text-lg leading-8 text-[#465163]">
-            <p>
-              What it looks like: every monthly deck leads with reach, impressions, and a cost per
-              lead that keeps dropping. The agency celebrates a falling CPL as the headline win, and
-              there is no mention of how many of those leads became sales conversations or revenue.
-            </p>
-            <p>
-              Why it hurts you: a falling cost per lead feels like progress, but if the leads do not
-              qualify, the cost has not disappeared, it has just moved somewhere harder to track.{" "}
-              <Cite href="https://belkins.io/blog/b2b-cost-per-lead">
-                Belkins puts B2B cost per lead anywhere from 420 to 3,080 dollars depending on the
-                sector, and notes that a low-quality lead means the cost has not reduced, it has
-                simply moved somewhere harder to track
-              </Cite>
-              . In a long B2B sales cycle, that gap can hide for months.
-            </p>
-            <p>
-              What a good agency does instead: it reports cost per qualified lead and pipeline, not
-              just raw volume. We dig into the difference in{" "}
-              <Link href="/resources/blog/qualified-leads-vs-cost-per-lead-b2b" className="font-medium text-[#164E50] underline decoration-[#CDEECD] underline-offset-4 transition hover:text-[#103D3F]">
-                qualified leads versus cost per lead for B2B
-              </Link>
-              , and in how you should{" "}
-              <Link href="/resources/blog/how-to-measure-marketing-agency-performance" className="font-medium text-[#164E50] underline decoration-[#CDEECD] underline-offset-4 transition hover:text-[#103D3F]">
-                measure marketing agency performance
-              </Link>
-              .
-            </p>
-          </div>
-        </BlogSection>
+  return (
+    <BlogArticle
+      path={path}
+      title={title}
+      description={description}
+      showDescription={false}
+      published={published}
+      updated={updated}
+      summary={description}
+      contents={contents}
+      faqs={faqs}
+      relatedArticles={relatedArticles}
+      category={"Selecting an agency"}
+      labels={{
+        byline: null,
+        journalLabel: "Journal",
+        categoryEyebrow: "Selecting an agency | Journal",
+        quickAnswer: null,
+        exploreGuide: "Read on",
+        contents: "Below are the sections covered:",
+        relatedHeading: "Continue reading",
+        ctaEyebrow: "Speak to Done For You",
+        previousArticleLabel: "Previous article",
+        previousArticleTitle: "How to Assess Marketing Agency Performance",
+        nextArticleLabel: "Next article",
+        nextArticleTitle: "Does Your B2B Ads Agency Have Industry Knowledge?",
+      }}
+      ctaTitle={"Obtain a second opinion on your acquisition set up"}
+      ctaText={"Book a call to receive a relaxed review of your Meta ads account and reporting. We will demonstrate who controls your assets, whether your cost per quality lead is being analysed and highlight any areas for improvement."}
+      ctaLabel={"Book a Call"}
+    >
+      <BlogSection id={contents[0].id} title={contents[0].label}>
+        <p>This is when each month’s report highlights the number of leads, along with reach and CPL. The agency is pleased by decreasing CPL. However, there is no indication of how many of these leads went on to have sales discussions and still fewer move on to sales.</p>
+        <p><strong>What’s wrong:</strong> Although a fall in CPL appears positive, if the leads are not quality then cost is not in fact being reduced. Instead, it is being shifted to somewhere even more difficult to analyse. Across sectors, <Cite href={sources[1].href}>B2B CPL varies between 420 and 3,080 dollars according to Belkins</Cite>. Poor quality leads are therefore not actually cheaper, merely more difficult to analyse. In the lengthy sales process typical for B2B, this can go undetected for some time.</p>
+        <p><strong>What a good agency does:</strong> Reports are generated on cost per quality lead and pipeline development. We analyse the <Link href="/resources/blog/qualified-leads-vs-cost-per-lead-b2b" className={articleLink}>distinction between quality leads and CPL</Link> and <Link href="/resources/blog/how-to-measure-marketing-agency-performance" className={articleLink}>how best to assess an agency’s performance</Link>.</p>
+      </BlogSection>
 
-    <BlogSection id="red-flag-2-the-agency-wants-to-own-your-ad-account-or-business-manager" title="Red flag 2: The agency wants to own your ad account or Business Manager">
-          <div className="max-w-3xl space-y-5 text-lg leading-8 text-[#465163]">
-            <p>
-              What it looks like: the agency offers to create the ad account and Business Manager for
-              you, or asks you to transfer ownership of an existing one so they can manage it more
-              easily. It sounds like a convenience. It is the most expensive shortcut in this list.
-            </p>
-            <p>
-              Why it hurts you: when an agency owns the assets, your pixel data, custom audiences, ad
-              history, and even your Facebook Page can leave with them. By then you can be locked out
-              of your own account, and getting it back is slow and painful.
-            </p>
-            <p>
-              What a good agency does instead: you create and own your Business Manager and ad
-              account, then add the agency as a partner with only the permissions they need.{" "}
-              <Cite href="https://www.facebook.com/business/help/708679622611131">
-                Meta&apos;s own Business Help Center is built around this, where you add partners to your
-                business portfolio so they can manage your assets without taking ownership of them
-              </Cite>
-              . You keep the billing on your own card, and you can revoke access the day the
-              relationship ends. If an agency resists this, ask why.
-            </p>
-          </div>
-        </BlogSection>
+      <BlogSection id={contents[1].id} title={contents[1].label}>
+        <p>Here, the agency may either set up your ad account and Business Manager for you, or seek to move control of an already existing account onto itself for greater ease of management. Although this may seem convenient, it is in fact the most costly of the warning signs.</p>
+        <p><strong>What’s wrong:</strong> An agency with control of your ad account can also take away your pixels, audiences and advertising history. Equally your Facebook Page can also be removed. At this point you may even become locked out of your account and the process of regaining access is both slow and unpleasant.</p>
+        <p><strong>What a good agency does:</strong> You retain control of your Business Manager and ad account. The agency is then added as a ‘partner’ with just the right level of access. This is the approach that <Cite href={sources[0].href}>Meta itself recommends within its Business Help Centre</Cite>. Partners can thus be granted the ability to manage your assets but without gaining control over them. Billing remains on your card and on termination of the partnership you can immediately remove the agency’s access. If an agency is reluctant to adopt this approach, ask them to explain their reasoning.</p>
+      </BlogSection>
 
-    <BlogSection id="red-flag-3-no-feedback-loop-from-your-crm" title="Red flag 3: No feedback loop from your CRM">
-          <div className="max-w-3xl space-y-5 text-lg leading-8 text-[#465163]">
-            <p>
-              What it looks like: the agency optimises purely on what Meta reports inside the ad
-              account. Nobody asks your sales team which leads were junk, which booked a call, or
-              which closed. The campaign and your CRM live in two separate worlds.
-            </p>
-            <p>
-              Why it hurts you: without that loop, Meta keeps optimising toward whatever is cheapest
-              to capture, not whatever actually closes. Six months later the pipeline is full of
-              people who never had any intention of buying, and the spend that produced them is gone.
-            </p>
-            <p>
-              What a good agency does instead: it sends lead quality and sales outcomes back into the
-              campaign, so the algorithm learns from real qualified leads. That is the whole point of{" "}
-              <Link href="/services/crm-tracking-nurture" className="font-medium text-[#164E50] underline decoration-[#CDEECD] underline-offset-4 transition hover:text-[#103D3F]">
-                CRM tracking and nurture
-              </Link>
-              , and it is the single biggest lever most B2B accounts are missing.
-            </p>
-          </div>
-        </BlogSection>
+      <BlogSection id={contents[2].id} title={contents[2].label}>
+        <p>Only Meta account related data is analysed for optimisation. There is no discussion with your sales team to ascertain which leads were of poor quality, which arranged a sales call and which made a sale. Consequently, the ad campaign and CRM are effectively separate entities.</p>
+        <p><strong>What’s wrong:</strong> Without integration, Meta continues to optimise for the lowest cost leads irrespective of whether these leads result in sales. Consequently, after six months for instance, your pipeline may be filled with people who had never had any interest in purchasing. Furthermore, the media spend which attracted them has also been lost.</p>
+        <p><strong>What a good agency does:</strong> It feeds back information relating to lead and sales performance into the ad campaign. Therefore the algorithm can effectively learn from quality leads. This is what <Link href="/services/crm-tracking-nurture" className={articleLink}>CRM integration and nurturing</Link> are all about. Lack of this is in fact the biggest oversight in the majority of B2B accounts.</p>
+      </BlogSection>
 
-    <BlogSection id="red-flag-4-a-guaranteed-number-of-leads" title="Red flag 4: A guaranteed number of leads">
-          <div className="max-w-3xl space-y-5 text-lg leading-8 text-[#465163]">
-            <p>
-              What it looks like: a pitch that promises a fixed number of leads per month, sometimes
-              wrapped in a money-back guarantee with fine print you will never qualify under. It is
-              comforting, and that is the point.
-            </p>
-            <p>
-              Why it hurts you: an honest agency cannot guarantee an exact outcome before
-              understanding your offer, budget, market, and conversion path, because most of those
-              variables sit outside its control. A guaranteed count almost always means the agency
-              will chase the cheapest possible leads to hit the number, which is precisely how you end
-              up with volume that never converts.
-            </p>
-            <p>
-              What a good agency does instead: it commits to a clear process and to qualified-lead
-              targets based on real benchmarks, not a magic number. It will talk about ranges,
-              assumptions, and what it needs from you, rather than selling certainty it cannot
-              deliver.
-            </p>
-          </div>
-        </BlogSection>
+      <BlogSection id={contents[3].id} title={contents[3].label}>
+        <p>Often accompanied by a no-quibble money back policy that is in fine print and which you will never satisfy, this can provide great reassurance.</p>
+        <p><strong>What’s wrong:</strong> Honestly, an agency cannot specify a precise lead generation figure until it understands your proposition, budget, market and conversion process. Again, most of these fall outside of an agency’s control. To meet a set figure, an agency is likely to actively seek out low cost, and therefore often low intent leads. Once again, this is exactly how non-converting lead volumes are created.</p>
+        <p><strong>What a good agency does:</strong> It is transparent about its processes and sets quality lead generation goals, based on genuine referencing points. Rather than offering a firm figure, an agency will discuss likely parameters and what it requires from you.</p>
+      </BlogSection>
 
-    <BlogSection id="red-flag-5-outsourced-untested-creative" title="Red flag 5: Outsourced, untested creative">
-          <div className="max-w-3xl space-y-5 text-lg leading-8 text-[#465163]">
-            <p>
-              What it looks like: creative is quietly handed to a cheap external vendor, comes back as
-              a handful of static templates, and runs for months with no structured testing. When you
-              ask which angle is working, the answer is a shrug.
-            </p>
-            <p>
-              Why it hurts you: on Meta, creative is the largest lever you have. Untested, outsourced
-              creative means you are spending media budget to find out what should have been tested
-              deliberately, and the agency has no real read on which hook or angle drives qualified
-              leads.
-            </p>
-            <p>
-              What a good agency does instead: it treats creative as an in-house testing discipline,
-              ships new angles on a cadence, and can tell you exactly which creative is producing
-              pipeline. Ask to see a testing log from a current account. The honest ones will happily
-              show you.
-            </p>
-          </div>
-        </BlogSection>
+      <BlogSection id={contents[4].id} title={contents[4].label}>
+        <p>Generally, an inexpensive third party is discreetly engaged to generate content. The output is then a limited selection of static creatives which can run for a prolonged period. When questioned about which creatives are effective, the response is often a nonchalant shrug.</p>
+        <p><strong>What’s wrong:</strong> Within Meta, creatives are your biggest controllable influence. However, by using untested third party creatives, you are utilising media spend to determine factors which should in fact have been deliberately analysed. Equally, the agency will not really know which element of a creative successfully engages for quality leads.</p>
+        <p><strong>What a good agency does:</strong> An agency views creative production as part of an internal testing function. It then regularly introduces new creative approaches and will precisely identify which are responsible for pipeline creation. Request to see the testing log for an active account. Truthful agencies will be more than happy to do so.</p>
+      </BlogSection>
 
-    <BlogSection id="red-flag-6-long-lock-in-contracts-and-no-transparency" title="Red flag 6: Long lock-in contracts and no transparency">
-          <div className="max-w-3xl space-y-5 text-lg leading-8 text-[#465163]">
-            <p>
-              What it looks like: a twelve-month lock-in with a punishing exit clause, no agreed
-              definition of a qualified lead, and reporting that arrives as a polished PDF you cannot
-              trace back to the raw account. When you ask for direct access, you get friction.
-            </p>
-            <p>
-              Why it hurts you: a long lock-in removes the agency&apos;s incentive to earn the next month,
-              and a missing qualified-lead definition means you can never settle whether the work is
-              paying off. If you cannot see the raw account, you cannot verify anything in the report.
-            </p>
-            <p>
-              What a good agency does instead: it offers a reasonable notice period, defines a
-              qualified lead in writing, and gives you raw access to your own account and dashboards.
-              Before you compare proposals, it helps to understand{" "}
-              <Link href="/resources/blog/b2b-meta-ads-agency-cost-india" className="font-medium text-[#164E50] underline decoration-[#CDEECD] underline-offset-4 transition hover:text-[#103D3F]">
-                what a B2B Meta ads agency costs in India
-              </Link>{" "}
-              so you can read the terms with clear eyes.
-            </p>
-          </div>
-        </BlogSection>
+      <BlogSection id={contents[5].id} title={contents[5].label}>
+        <p>This involves a twelve month contract with an onerous exit provision. There may also be no formal definition of a quality lead. Reporting is typically provided in a slick PDF format which cannot easily be linked back to underlying Meta account data. Attempts to gain direct access to the account can also prove problematic.</p>
+        <p><strong>What’s wrong:</strong> An extended contract period removes motivation for an agency to perform well in the following month. Further, without a defined quality lead parameter, you will never be able to assess if value is being achieved. If you are unable to access underlying account data then you will also be unable to confirm the validity of the reporting.</p>
+        <p><strong>What a good agency does:</strong> It provides a sensible contract exit period. It will also clearly define what constitutes a quality lead. Finally, it will grant you access to your account and dashboards. Prior to assessing quotes, it is useful to first understand the <Link href="/resources/blog/b2b-meta-ads-agency-cost-india" className={articleLink}>costs involved in engaging a B2B Meta ads agency in India</Link> so that you can analyse contractual provisions with clear sight.</p>
+      </BlogSection>
 
-    <BlogSection id="what-the-data-says-about-cheap-leads" title="What the data says about cheap leads">
-          <div className="max-w-3xl space-y-5 text-lg leading-8 text-[#465163]">
-            <p>
-              The thread running through every red flag here is the gap between cheap leads and
-              qualified pipeline.{" "}
-              <Cite href="https://belkins.io/blog/b2b-cost-per-lead">
-                Belkins reports B2B cost per lead ranging from 420 to 3,080 dollars, and warns that
-                when leads are low quality, a falling CPL has not reduced your cost, it has just moved
-                somewhere harder to track
-              </Cite>
-              . That is the trap a CPL-only report is designed to hide. These are global benchmarks,
-              and Indian costs differ, but the logic holds everywhere.
-            </p>
-            <p>
-              Every red flag above is a different way that gap stays hidden. The common fix is the
-              same: insist on owning your account, on a written definition of a qualified lead, and
-              on reporting that follows the lead all the way to revenue.
-            </p>
-          </div>
-        </BlogSection>
+      <BlogSection id={contents[6].id} title={contents[6].label}>
+        <p>Whilst all the warning signs above relate in some manner to low cost leads, they all also centre around the issue of low quality pipeline. As indicated, <Cite href={sources[1].href}>B2B CPL varies between 420 and 3,080 dollars</Cite>. Crucially, if leads are of poor quality then, despite a reduction in CPL, cost is not in fact being reduced. Instead, it is being shifted to a less easily analysable area. This is essentially what a single CPL report is designed to obscure. Although the referenced CPL data is global, costs in India will differ. Nevertheless, the principle remains valid across all regions.</p>
+        <p>Although each warning sign relates to low cost leads in a slightly different manner, the general solution is similar. Ensure that you maintain control over your ad account. Obtain a formal definition of quality leads and ensure reporting traces leads all the way through to sales, via your CRM.</p>
+      </BlogSection>
 
-    <BlogSection id="what-founders-ask-before-they-sign" title="What founders ask before they sign">
-          <FAQ faqs={faqs}/>
-        </BlogSection>
+      <BlogSection id={contents[7].id} title={contents[7].label}>
+        <FAQ faqs={faqs} />
+      </BlogSection>
 
-    <BlogSection id="sources" title="Sources">
-          <SourceList sources={[
-            {
-                label: "Add partners to your business portfolio — Meta Business Help Center",
-                href: "https://www.facebook.com/business/help/708679622611131",
-            },
-            {
-                label: "B2B Cost Per Lead Benchmarks — Belkins [US/global]",
-                href: "https://belkins.io/blog/b2b-cost-per-lead",
-            },
-        ]}/>
-        </BlogSection>
- </BlogArticle>);
+      <BlogSection id={contents[8].id} title={contents[8].label}>
+        <SourceList sources={sources} />
+      </BlogSection>
+    </BlogArticle>
+  );
 }

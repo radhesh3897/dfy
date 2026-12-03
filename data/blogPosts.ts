@@ -55,13 +55,13 @@ export const blogPosts: BlogPost[] = [
     updated: "2026-10-18",
   },
   {
-    title: "Meta Ads Agency Red Flags: 6 Signs to Walk Away",
+    title: "Metas Ads – 6 warning signs",
     description:
-      "Meta ads agency red flags every B2B founder should check: CPL-only reporting, ad account ownership grabs, guaranteed leads, no CRM loop, and lock-in contracts.",
+      "Warning signs include a sole focus on cost per lead (CPL), the desire to take control of your Meta ad account or Business Manager, the absence of CRM integration, a specified lead generation figure and untested third party creatives. Demand clarity on roles, information and proof.",
     href: "/resources/blog/meta-ads-agency-red-flags",
-    category: "Agency selection",
+    category: "Selecting an agency",
     date: "2026-06-27",
-    updated: "2026-10-18",
+    updated: "2026-12-03",
   },
   {
     title: "Does Your B2B Ads Agency Need Industry Experience?",
