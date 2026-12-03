@@ -16,14 +16,15 @@ type BlogArticleProps = {
   category: string;
   published: string;
   updated: string;
+  showDescription?: boolean;
   summary: ReactNode;
   contents: BlogContentsItem[];
   faqs: Faq[];
   children: ReactNode;
   relatedArticles?: Pick<BlogPost, "href" | "title" | "description">[];
   labels?: {
-    byline?: ArticleBylineDisplay;
-    quickAnswer?: string;
+    byline?: ArticleBylineDisplay | null;
+    quickAnswer?: string | null;
     contents?: string;
     contentsNumberSuffix?: string;
     exploreGuide?: string | null;
@@ -50,6 +51,7 @@ export function BlogSection({ id, title, children }: { id: string; title: string
 
 export function BlogArticle({
   path, title, description, category, published, updated, summary, contents, faqs, children, relatedArticles, labels, guideDownloadHref,
+  showDescription = true,
   ctaTitle = "Ready to connect your advertising to better leads?",
   ctaText = "Book a call with DFY to review your ads, landing pages, CRM stages, and follow-up. Bring your current reports so we can discuss what needs attention first.",
   ctaLabel = "Book a Call",
@@ -72,6 +74,7 @@ export function BlogArticle({
   };
   const guideHref = guideDownloadHref ?? (contents[0] ? `#${contents[0].id}` : undefined);
   const nextTitle = labels?.nextArticleTitle ?? next?.title;
+  const showSummaryLabel = labels?.quickAnswer !== null;
 
   return (
     <>
@@ -92,11 +95,11 @@ export function BlogArticle({
           </div>
           <p className="mt-10 text-xs font-medium uppercase tracking-[0.16em] text-[#164E50] sm:mt-12">{category} · DFY Journal</p>
           <h1 id="article-title" className="mt-4 max-w-[1000px] text-[clamp(2.35rem,5.3vw,4.25rem)] font-medium leading-[1.06] tracking-[-0.045em] text-[#111827]">{title}</h1>
-          <p className="mt-6 max-w-[760px] text-lg leading-8 text-[#5f6877] sm:text-xl">{description}</p>
-          <div className="mt-7"><ArticleByline published={published} updated={updated} display={labels?.byline} /></div>
-          <section aria-labelledby="quick-answer-heading" className="mt-8 rounded-[18px] border border-[#CDEECD] bg-[#EEF8EE] p-6 sm:p-8">
-            <p id="quick-answer-heading" className="text-xs font-medium uppercase tracking-[0.16em] text-[#164E50]">{labels?.quickAnswer ?? "The quick answer"}</p>
-            <p className="mt-3 max-w-[880px] text-lg leading-8 text-[#164E50] sm:text-xl sm:leading-9">{summary}</p>
+          {showDescription && <p className="mt-6 max-w-[760px] text-lg leading-8 text-[#5f6877] sm:text-xl">{description}</p>}
+          {labels?.byline !== null && <div className="mt-7"><ArticleByline published={published} updated={updated} display={labels?.byline} /></div>}
+          <section aria-labelledby={showSummaryLabel ? "quick-answer-heading" : undefined} aria-label={showSummaryLabel ? undefined : "Summary"} className="mt-8 rounded-[18px] border border-[#CDEECD] bg-[#EEF8EE] p-6 sm:p-8">
+            {showSummaryLabel && <p id="quick-answer-heading" className="text-xs font-medium uppercase tracking-[0.16em] text-[#164E50]">{labels?.quickAnswer ?? "The quick answer"}</p>}
+            <p className="mt-3 max-w-[880px] text-lg leading-8 text-[#164E50] first:mt-0 sm:text-xl sm:leading-9">{summary}</p>
             {guideHref && labels?.exploreGuide !== null && <a href={guideHref} download={guideDownloadHref ? true : undefined} className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-[#164E50] underline underline-offset-4">{labels?.exploreGuide ?? "Explore the guide"} <span aria-hidden="true">↓</span></a>}
           </section>
         </header>
