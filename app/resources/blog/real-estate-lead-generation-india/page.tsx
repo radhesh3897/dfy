@@ -1,145 +1,157 @@
-import { BlogArticle, BlogSection } from "@/components/BlogArticle";
 import type { Metadata } from "next";
+import { BlogArticle, BlogSection } from "@/components/BlogArticle";
 import { Cite, SourceList } from "@/components/Citations";
 import { FAQ } from "@/components/FAQ";
 import { pageMetadata } from "@/lib/site";
+
 const path = "/resources/blog/real-estate-lead-generation-india";
-const description = "Real estate lead generation in India done right: how to get qualified buyer leads from Meta and Google Ads, qualify them early, and book more site visits.";
+const title = "Real Estate Lead Generation";
+const description = "How to acquire good quality buyer leads via Meta and Google Ads and increase viewings and sales.";
+const published = "2026-06-27";
+const updated = "2026-12-03";
+
 export const metadata: Metadata = pageMetadata({
-    title: "Real Estate Lead Generation in India",
-    description,
-    path,
-    keywords: [
-        "real estate lead generation india",
-        "real estate leads meta ads",
-        "property lead generation",
-        "real estate google ads india",
-        "qualified real estate leads",
-    ],
+  title,
+  description,
+  path,
+  keywords: [
+      "real estate lead generation india",
+      "real estate leads meta ads",
+      "property lead generation",
+      "real estate google ads india",
+      "qualified real estate leads",
+  ],
 });
-const faqs = [
-    {
-        question: "What is the average cost per lead for real estate in India?",
-        answer: "For residential real estate in India, Meta Ads form-fill CPL commonly runs ₹300 to ₹800, while Google Search leads cost more because intent is higher. The number that matters is cost per site visit, not cost per form fill. A ₹600 lead that books a visit beats a ₹150 lead that never answers the phone.",
-    },
-    {
-        question: "Is Meta Ads or Google Ads better for real estate leads in India?",
-        answer: "Use both, but for different jobs. Google Search captures buyers already looking for a location, project, or builder, so it brings higher intent. Meta Ads reaches buyers earlier and produces cheaper volume, which works well for new launches and demand creation. Most developers start with Google for ready demand and add Meta to scale.",
-    },
-    {
-        question: "How do you qualify real estate leads?",
-        answer: "Qualify on budget, location preference, purchase timeline, and whether they want to live in the property or invest. Ask two or three of these on the form, then confirm the rest on the first call. The goal is to separate serious buyers from casual browsers before your sales team spends time on site visits.",
-    },
-    {
-        question: "How fast should you follow up with a real estate lead?",
-        answer: "Within five minutes if possible. Real estate buyers fill several forms in one sitting, so the first developer to respond usually controls the conversation. A WhatsApp message within two minutes plus a call within the hour materially improves the chance of booking a site visit.",
-    },
-    {
-        question: "How much should a real estate developer spend on ads per month in India?",
-        answer: "Enough to generate a stable sample of qualified leads, which usually means at least ₹75,000 to ₹2,00,000 per month per project. Lower budgets work but learn slowly because each test takes longer to reach enough leads to judge quality.",
-    },
+
+const contents = [
+  { id: "why-real-estate-is-such-a-competitive-paid-ads-category-in-india", label: "Why real estate is highly competitive for advertising" },
+  { id: "which-channel-should-you-start-with-meta-ads-or-google-ads", label: "Should I advertise on Meta or Google?" },
+  { id: "how-to-qualify-real-estate-leads-before-sales-wastes-time-on-them", label: "How to pre-qualify real estate leads to ensure sales time is used efficiently" },
+  { id: "why-follow-up-speed-decides-who-wins-the-site-visit", label: "Why quick post-enquiry communication increases the chances of securing a property viewing" },
+  { id: "what-the-data-says-about-real-estate-lead-generation-in-india", label: "Data insights on real estate lead generation" },
+  { id: "common-questions-about-real-estate-lead-generation-in-india", label: "Frequently asked questions in relation to real estate lead generation" },
+  { id: "sources", label: "Sources" },
 ];
+
+const faqs = [
+  {
+    question: "What is the typical cost per real estate lead in India?",
+    answer: "Typically, the cost to fill in a Meta Ads enquiry form for residential real estate in India is between ₹300 and ₹800. As Google Search leads come from those with stronger intent, they tend to cost more. However, it is the cost of acquiring a viewing that is key, not the enquiry form cost. A lead costing ₹600 that subsequently secures a viewing is therefore preferable to one costing ₹150 that is never even contacted.",
+  },
+  {
+    question: "Should I advertise on Meta or Google for real estate leads in India?",
+    answer: "Both should be used but for differing reasons. Google Search identifies those already seeking a particular geography, project or brand, and so tends to attract those with stronger intent. Meta advertising engages people at an earlier stage and, as noted above, is more economical at scale. It is particularly appropriate for new launches, to stimulate demand and to re-engage people who have viewed a project page but have not yet enquired. Typically, developers begin by advertising on Google to address immediate demand and then deploy Meta to further scale their advertising.",
+  },
+  {
+    question: "How do you pre-qualify real estate leads?",
+    answer: "Establish a buyer’s budget, preferred geography, timeframe and desire to occupy or invest in a property. Include 2-3 of these in an enquiry form and qualify the remainder during the initial sales call. Ideally, this will allow you to distinguish keen buyers from general browsers and so optimise the sales team’s viewing time.",
+  },
+  {
+    question: "How quickly should you communicate with a real estate lead?",
+    answer: "Ideally, within 5 minutes. Typically, people complete multiple enquiry forms for real estate in one session. So, again, generally the first developer to communicate will dominate. Significantly boosting the likelihood of securing a viewing is to reply to an enquiry with a WhatsApp message within 2 minutes and then to make a call within an hour.",
+  },
+  {
+    question: "What monthly advertising expenditure should a real estate developer incur in India?",
+    answer: "Spend enough to consistently acquire good quality leads. Usually, this equates to a minimum of ₹75,000 to ₹2,00,000 per project per month. Although lower advertising expenditure can also be utilised, learning is slower as it takes longer to accumulate sufficient leads to assess their quality.",
+  },
+];
+
+const sources = [
+  { label: "Indian Real Estate: A Decade from Now - Knight Frank + CII (2024)", href: "https://www.cii.in/PressreleasesDetail.aspx?id=79638" },
+  { label: "The Role of Real Estate in ViksitBharat @2047 - KPMG and NAREDCO (2026)", href: "https://assets.kpmg.com/content/dam/kpmgsites/in/pdf/2026/02/the-role-of-real-estate-in-viksitbharat-2047.pdf" },
+  { label: "Internet influences over 50% of real estate buying decisions - Google India + Zinnov (2014)", href: "http://www.smetimes.in/smetimes/news/industry/2014/Jun/19/internet-influences-over-50-pc-real-estate-buying-decisions.html" },
+  { label: "2026 Google Ads Benchmarks (Real Estate) - WordStream", href: "https://www.wordstream.com/blog/2026-google-ads-benchmarks" },
+];
+
+const relatedArticles = [
+  {
+    href: "/resources/blog/clinic-landing-page-conversion",
+    title: "Clinic",
+    description: "Ensure your clinic landing page is relevant and enables people to book appointments. Include qualification, booking and viewing assessment facilities.",
+  },
+  {
+    href: "/resources/blog/google-ads-search-terms-clinics",
+    title: "Google Ads search terms – investigating relevant and irrelevant searches for a clinic",
+    description: "Investigate search terms relating to a clinic, by service, geography and appointment type. This should be done in conjunction with a worksheet, negative keywords and conversion data.",
+  },
+  {
+    href: "/resources/blog/broad-phrase-exact-match-google-ads",
+    title: "Utilising Google Ads broad, phrase and exact match for lead generation",
+    description: "Understand how the various match types work. Consider how search intent, Smart Bidding and negative keyword application affect results, and how best to assess quality in your testing.",
+  },
+];
+
 export default function RealEstateLeadGenerationIndiaArticle() {
-    return (<BlogArticle path={path} title={"Real Estate Lead Generation in India: How to Get Qualified Buyer Leads"} description={description} category={"Real estate lead gen"} published="2026-06-27" updated="2026-10-18" summary={"Generate property enquiries around a specific project, location, and buyer profile. Qualify budget, purchase timeline, financing readiness, and site-visit interest, then connect ad spend to attended visits and bookings through consistent follow-up."} contents={[
-            {
-                "id": "why-real-estate-is-such-a-competitive-paid-ads-category-in-india",
-                "label": "Why real estate is such a competitive paid-ads category in India"
-            },
-            {
-                "id": "which-channel-should-you-start-with-meta-ads-or-google-ads",
-                "label": "Which channel should you start with: Meta Ads or Google Ads?"
-            },
-            {
-                "id": "how-to-qualify-real-estate-leads-before-sales-wastes-time-on-them",
-                "label": "How to qualify real estate leads before sales wastes time on them"
-            },
-            {
-                "id": "why-follow-up-speed-decides-who-wins-the-site-visit",
-                "label": "Why follow-up speed decides who wins the site visit"
-            },
-            {
-                "id": "what-the-data-says-about-real-estate-lead-generation-in-india",
-                "label": "What the data says about real estate lead generation in India"
-            },
-            {
-                "id": "common-questions-about-real-estate-lead-generation-in-india",
-                "label": "Common questions about real estate lead generation in India"
-            },
-            {
-                "id": "sources",
-                "label": "Sources"
-            }
-        ]} faqs={faqs} ctaTitle={"Review your property enquiry funnel"} ctaText={"Book a call and we will review your targeting, landing page, qualification questions, and follow-up speed to find where site visits are leaking."}>
-    <BlogSection id="why-real-estate-is-such-a-competitive-paid-ads-category-in-india" title="Why real estate is such a competitive paid-ads category in India">
-          <div className="max-w-3xl space-y-5 text-lg leading-8 text-[#465163]">
-            <p>
-              Indian real estate is on track to become a US$1.5 trillion sector by 2034, up from about US$482 billion in 2023, according to{" "}
-              <Cite href="https://www.cii.in/PressreleasesDetail.aspx?id=79638">Knight Frank and CII</Cite>. A separate KPMG and NAREDCO projection puts the sector at{" "}
-              <Cite href="https://assets.kpmg.com/content/dam/kpmgsites/in/pdf/2026/02/the-role-of-real-estate-in-viksitbharat-2047.pdf">₹88 lakh crore by 2030</Cite>.
-            </p>
-            <p>
-              Demand at that scale means competition for the same buyer is intense. Most developers and brokers bid for attention on the same portals and the same Meta and Google placements. The advantage goes to whoever qualifies and follows up better, not whoever spends the most.
-            </p>
-          </div>
-        </BlogSection>
+  return (
+    <BlogArticle
+      path={path}
+      title={title}
+      description={description}
+      published={published}
+      updated={updated}
+      contents={contents}
+      faqs={faqs}
+      relatedArticles={relatedArticles}
+      category={"Real Estates"}
+      summary={"Define the property, geography and buyer type for which you wish to receive leads. Qualify by budget, timeframe, financial preparedness and interest in viewing. Match the effectiveness of advertising spend to viewings and sales by maintaining good post-enquiry communication."}
+      labels={{
+        categoryEyebrow: null,
+        quickAnswer: "Summary",
+        exploreGuide: null,
+        contents: "Overview",
+        relatedHeading: "Continue",
+        ctaEyebrow: "Contact Done For You",
+        previousArticleLabel: "Previous Article",
+        previousArticleTitle: "Do Meta and Google Partner Badges Really Matter?",
+        nextArticleHeaderLabel: "Next Article",
+        nextArticleLabel: "Next Article →",
+        nextArticleTitle: "B2B SaaS Lead Generation",
+        byline: {
+          author: "Radhesh Agrawal",
+          role: "Founder - Done For You",
+          publishedLabel: "Published:",
+          publishedDate: "June 27, 2026",
+          updatedLabel: "Revised:",
+          updatedDate: "October 18, 2026",
+          updatedDateTime: "2026-10-18",
+        },
+      }}
+      ctaTitle={"Assess your property enquiry pathway"}
+      ctaText={"We will analyse your advertising targeting, landing page, qualification and post-enquiry communication to identify where your viewings may be slipping away."}
+      ctaLabel={"Book a call"}
+    >
+      <BlogSection id={contents[0].id} title={contents[0].label}>
+        <p>India’s real estate market is predicted by <Cite href={sources[0].href}>Knight Frank and CII</Cite> to grow to US$1.5 trillion by 2034 from c.US$482 billion in 2023. Another analysis by <Cite href={sources[1].href}>KPMG and NAREDCO</Cite> predicts that it will reach ₹88 lakh crore by 2030.</p>
+        <p>As this is a highly sought-after industry, competition for a given buyer is high. Most developers and brokers vie for space on the same websites and Meta and Google advertisements. Success is generally determined by better and speedier qualification and post-enquiry communication, not by greater advertising spend.</p>
+      </BlogSection>
 
-    <BlogSection id="which-channel-should-you-start-with-meta-ads-or-google-ads" title="Which channel should you start with: Meta Ads or Google Ads?">
-          <div className="max-w-3xl space-y-5 text-lg leading-8 text-[#465163]">
-            <p>
-              Google Search captures buyers already looking for a city, locality, project name, or builder. Intent is high, so these leads are usually closer to a decision. Start here when there is real search demand for your location or project type.
-            </p>
-            <p>
-              Meta Ads reaches buyers earlier, before they search, and produces cheaper volume. It works well for new launches, demand creation, and retargeting people who visited the project page but did not enquire. Most developers run Google for ready demand and layer Meta on top to scale once tracking is clean.
-            </p>
-          </div>
-        </BlogSection>
+      <BlogSection id={contents[1].id} title={contents[1].label}>
+        <p>Google Search is used by people seeking properties in a given geography, for a particular project or brand. Searchers have already shown strong intent so tend to be further along in their buying journey. Commence advertising on Google if there is genuine search interest for your geography and/or property type.</p>
+        <p>Compared to Google, Meta advertising communicates with potential buyers even before they search. It also has lower costs at scale. This is suitable for use in new launches, for generating interest and for re-engaging those who have viewed a project page but have not yet enquired. Typically, developers advertise on Google to meet existing demand and then use Meta to further scale, after ensuring good tracking data is in place.</p>
+      </BlogSection>
 
-    <BlogSection id="how-to-qualify-real-estate-leads-before-sales-wastes-time-on-them" title="How to qualify real estate leads before sales wastes time on them">
-          <div className="max-w-3xl space-y-5 text-lg leading-8 text-[#465163]">
-            <p>
-              A real estate lead is only useful if you know four things: budget, location preference, purchase timeline, and whether the buyer wants to live in the property or invest. Ask two or three of these on the form and confirm the rest on the first call.
-            </p>
-            <p>
-              Do not ask twelve questions on the form. Ask just enough to filter out the obviously poor-fit enquiries, then let the sales conversation do the deeper qualification. The goal is a smaller list of serious buyers, not a longer list of form fills.
-            </p>
-          </div>
-        </BlogSection>
+      <BlogSection id={contents[2].id} title={contents[2].label}>
+        <p>To make real estate leads valuable, you must understand a buyer’s budget, desired geography, timeframe and whether they wish to occupy or invest in the property. Include 2-3 of these areas in an enquiry form and qualify the remaining aspects during the initial sales call.</p>
+        <p>Limit enquiry form queries. Simply gather enough information to exclude unsuitable leads. Sales can then further qualify leads. Ideally, you wish to reduce the number of leads, identifying those most likely to buy.</p>
+      </BlogSection>
 
-    <BlogSection id="why-follow-up-speed-decides-who-wins-the-site-visit" title="Why follow-up speed decides who wins the site visit">
-          <div className="max-w-3xl space-y-5 text-lg leading-8 text-[#465163]">
-            <p>
-              Because buyers enquire with several developers at once, the first one to respond usually controls the conversation. A WhatsApp message within two minutes followed by a call within the hour gives you the best chance of booking a site visit before a competitor does.
-            </p>
-            <p>
-              This is where most real estate ad budgets leak. The ads work, the leads arrive, and then no one calls for four hours. Fixing the follow-up process is often cheaper and faster than spending more on ads.
-            </p>
-          </div>
-        </BlogSection>
+      <BlogSection id={contents[3].id} title={contents[3].label}>
+        <p>Many buyers will typically approach multiple developers. Usually, the first developer to communicate will dominate the dialogue. Sending a WhatsApp and then making a call within an hour of receiving an enquiry, greatly enhances the prospects of securing a viewing ahead of rival developers.</p>
+        <p>Often, the greatest waste of advertising money occurs post-enquiry. Although the advertising is effective and leads are successfully generated, there is frequently a four hour delay before somebody even contacts the developer. Often, it is more economical and quicker to improve post-enquiry processes than to increase advertising expenditure.</p>
+      </BlogSection>
 
-    <BlogSection id="what-the-data-says-about-real-estate-lead-generation-in-india" title="What the data says about real estate lead generation in India">
-          <div className="max-w-3xl space-y-5 text-lg leading-8 text-[#465163]">
-            <p>
-              Buyers research online long before they call. As far back as 2014, a study by{" "}
-              <Cite href="http://www.smetimes.in/smetimes/news/industry/2014/Jun/19/internet-influences-over-50-pc-real-estate-buying-decisions.html">Google India and Zinnov</Cite> found that over 50 percent of real estate buying decisions were influenced by internet research. That share has only grown since.
-            </p>
-            <p>
-              For paid search, the global real estate Google Ads benchmark is a{" "}
-              <Cite href="https://www.wordstream.com/blog/2026-google-ads-benchmarks">3.70 percent conversion rate</Cite> (WordStream, 2026 data). Treat that as a directional target for your landing page, not an India cost figure, since the dollar costs in that report are US data.
-            </p>
-          </div>
-        </BlogSection>
+      <BlogSection id={contents[4].id} title={contents[4].label}>
+        <p>Prospective buyers extensively investigate properties online. As far back as 2014, <Cite href={sources[2].href}>Google India and Zinnov</Cite> identified that more than 50% of real estate purchases were impacted by online research. This proportion has continued to rise.</p>
+        <p>Worldwide, Google Ads’ typical conversion rate for real estate is 3.70%. (<Cite href={sources[3].href}>WordStream, 2026</Cite>). Again, this should act as a general guide for your landing page, not an indicative cost for India. The dollar values in this report relate to the USA.</p>
+      </BlogSection>
 
-    <BlogSection id="common-questions-about-real-estate-lead-generation-in-india" title="Common questions about real estate lead generation in India">
-          <FAQ faqs={faqs}/>
-        </BlogSection>
+      <BlogSection id={contents[5].id} title={contents[5].label}>
+        <FAQ faqs={faqs} />
+      </BlogSection>
 
-    <BlogSection id="sources" title="Sources">
-          <SourceList sources={[
-            { label: "Indian Real Estate: A Decade from Now — Knight Frank + CII (2024)", href: "https://www.cii.in/PressreleasesDetail.aspx?id=79638" },
-            { label: "The Role of Real Estate in ViksitBharat @2047, KPMG and NAREDCO (2026)", href: "https://assets.kpmg.com/content/dam/kpmgsites/in/pdf/2026/02/the-role-of-real-estate-in-viksitbharat-2047.pdf" },
-            { label: "Internet influences over 50% of real estate buying decisions — Google India + Zinnov (2014)", href: "http://www.smetimes.in/smetimes/news/industry/2014/Jun/19/internet-influences-over-50-pc-real-estate-buying-decisions.html" },
-            { label: "2026 Google Ads Benchmarks (Real Estate) — WordStream", href: "https://www.wordstream.com/blog/2026-google-ads-benchmarks" },
-        ]}/>
-        </BlogSection>
- </BlogArticle>);
+      <BlogSection id={contents[6].id} title={contents[6].label}>
+        <SourceList sources={sources} />
+      </BlogSection>
+    </BlogArticle>
+  );
 }
