@@ -138,7 +138,7 @@ const routes: Route[] = [
     path: "/resources/blog/crm-based-optimization-meta-ads-b2b",
     changeFrequency: "monthly",
     priority: 0.66,
-    lastModified: "2026-10-18",
+    lastModified: "2026-12-03",
   },
   {
     path: "/resources/blog/how-to-evaluate-marketing-agency-case-studies",

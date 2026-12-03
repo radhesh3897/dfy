@@ -24,6 +24,7 @@ type BlogArticleProps = {
   relatedArticles?: Pick<BlogPost, "href" | "title" | "description">[];
   labels?: {
     byline?: ArticleBylineDisplay | null;
+    journalLabel?: string;
     categoryEyebrow?: string;
     quickAnswer?: string | null;
     contents?: string;
@@ -33,6 +34,7 @@ type BlogArticleProps = {
     ctaEyebrow?: string | null;
     previousArticleLabel?: string;
     previousArticleTitle?: string;
+    nextArticleHeaderLabel?: string;
     nextArticleLabel?: string;
     nextArticleTitle?: string;
     allArticlesLabel?: string;
@@ -92,9 +94,9 @@ export function BlogArticle({
         <header className="mx-auto max-w-[1040px]">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-sm text-[#5f6877]">
-              <Link href="/resources/blog" className="transition hover:text-[#164E50]">DFY Journal</Link><span aria-hidden="true">/</span><span>{category}</span>
+              <Link href="/resources/blog" className="transition hover:text-[#164E50]">{labels?.journalLabel ?? "DFY Journal"}</Link><span aria-hidden="true">/</span><span>{category}</span>
             </nav>
-            {next && <Link href={next.href} aria-label={`Next article: ${nextTitle}`} className="inline-flex min-h-10 items-center gap-2 text-sm font-medium text-[#164E50]">{labels?.nextArticleLabel ?? "Next article"} <span aria-hidden="true">→</span></Link>}
+            {next && <Link href={next.href} aria-label={`Next article: ${nextTitle}`} className="inline-flex min-h-10 items-center gap-2 text-sm font-medium text-[#164E50]">{labels?.nextArticleHeaderLabel ?? labels?.nextArticleLabel ?? "Next article"} <span aria-hidden="true">→</span></Link>}
           </div>
           <p className="mt-10 text-xs font-medium uppercase tracking-[0.16em] text-[#164E50] sm:mt-12">{labels?.categoryEyebrow ?? `${category} · DFY Journal`}</p>
           <h1 id="article-title" className="mt-4 max-w-[1000px] text-[clamp(2.35rem,5.3vw,4.25rem)] font-medium leading-[1.06] tracking-[-0.045em] text-[#111827]">{title}</h1>
