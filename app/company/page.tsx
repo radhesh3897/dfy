@@ -5,21 +5,56 @@ import { Hero } from "@/components/Hero";
 import { JsonLd } from "@/components/JsonLd";
 import { Section } from "@/components/Section";
 import { ServiceCard } from "@/components/ServiceCard";
-import { companyBeliefs, processSteps } from "@/data/marketingPages";
 import { breadcrumbSchema, webPageSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/site";
 
+const description =
+  "DFY provide superior service sector lead generation solutions – including advertising, landing pages, analytics, CRM, nurturing and sales reporting.";
+
 export const metadata: Metadata = pageMetadata({
   title: "Company",
-  description:
-    "Learn about Done For You, the DFY mission, beliefs, process, team placeholder, and careers information.",
+  description,
   path: "/company",
 });
+
+const companyBeliefs = [
+  {
+    title: "High quality is key",
+    description: "Providing an easy form to fill in does not help if sales cannot then engage the client in a meaningful way.",
+  },
+  {
+    title: "Sales reporting is key to marketing success",
+    description: "Advertising platforms can analyse more effectively if a business can evidence which leads have been qualified and responded to – and which of these were good value.",
+  },
+  {
+    title: "There is importance in the supporting structure",
+    description: "Landing pages, forms, CRM, nurturing and reporting all affect how well a marketing campaign performs.",
+  },
+];
+
+const processSteps = [
+  {
+    title: "Audit",
+    description: "Analyse a business’ marketing, landing pages, forms, sales reporting and qualification and response processes to identify key sources of wastage.",
+  },
+  {
+    title: "Strategy",
+    description: "Establish ideal client profiles (ICP), proposition, marketing channels, marketing themes, qualification and analysis.",
+  },
+  {
+    title: "Launch",
+    description: "Develop or enhance a business’ marketing, landing pages, analysis, CRM, nurturing and reporting.",
+  },
+  {
+    title: "Compound",
+    description: "Continually optimise marketing channels, themes, responses and spend, using high quality leads and sales reporting evidence.",
+  },
+];
 
 export default function CompanyPage() {
   return (
     <>
-      <JsonLd data={webPageSchema("/company", "Company", "Done For You company overview page.")} />
+      <JsonLd data={webPageSchema("/company", "Company", description)} />
       <JsonLd
         data={breadcrumbSchema([
           { name: "Home", path: "/" },
@@ -27,22 +62,21 @@ export default function CompanyPage() {
         ])}
       />
       <Hero
-        eyebrow="Company"
-        title="We build acquisition systems that connect marketing with sales."
-        subtitle="DFY helps service-based businesses generate better-quality leads through paid ads, landing pages, tracking, CRM setup, nurture systems, creative strategy, and sales feedback loops."
+        title="We create marketing and sales aligned solutions."
+        subtitle={description}
         primaryCta={{ label: "Book a Call", href: "/#free-audit-form" }}
-        secondaryCta={{ label: "Our Process", href: "/company/process" }}
+        secondaryCta={{ label: "Process", href: "/company/process" }}
       />
 
-      <Section tone="white" eyebrow="Mission" title="Help service businesses stop paying for leads that do not convert.">
+      <Section tone="white" title="Prevent wastage of money on unqualified leads.">
         <div className="rounded-[18px] border border-[#dfe6df] bg-[#fbfbf8] p-7 shadow-[0_22px_70px_rgba(15,23,42,0.06)]">
           <p className="max-w-4xl text-xl leading-9 tracking-[-0.02em] text-[#465163]">
-            We empower service-based businesses with better-quality lead generation through a practical system that connects acquisition, qualification, tracking, nurture, and sales feedback.
+            We equip service businesses with an approach to generate high quality leads. This includes areas such as: marketing, qualification and sales reporting.
           </p>
         </div>
       </Section>
 
-      <Section eyebrow="What DFY believes" title="The work is bigger than campaign management.">
+      <Section eyebrow="What we believe" title="It is wider than just marketing.">
         <div className="grid gap-5 md:grid-cols-3">
           {companyBeliefs.map((belief, index) => (
             <ServiceCard key={belief.title} {...belief} index={index} />
@@ -50,36 +84,37 @@ export default function CompanyPage() {
         </div>
       </Section>
 
-      <Section tone="white" eyebrow="How we work" title="Audit, strategy, launch, and compound.">
+      <Section tone="white" eyebrow="How we work" title="Audit, strategy, launch and compound.">
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
           {processSteps.map((step, index) => (
-            <ServiceCard key={step.title} title={`${step.number} ${step.title}`} description={step.description} index={index} />
+            <ServiceCard key={step.title} {...step} index={index} />
           ))}
         </div>
       </Section>
 
-      <Section eyebrow="Team placeholder" title="A public team section will be added when profiles are approved.">
+      <Section eyebrow="Team" title="Once staff profiles are approved, a team area will be introduced.">
         <div className="rounded-sm border border-[#050505]/12 bg-white p-7 shadow-[0_18px_45px_rgba(5,5,5,0.06)]">
           <p className="text-lg leading-8 text-[#4b4b4b]">
-            Meet the talented team behind DFY. Individual bios and photos will be added only when they are ready for public use.
+            Below is an introduction to our impressive team. Further details and images will be included for members of staff once appropriate.
           </p>
         </div>
       </Section>
 
-      <Section tone="white" eyebrow="Careers" title="Interested in working with DFY?">
+      <Section tone="white" eyebrow="Careers" title="Would you like to work with DFY?">
         <div className="flex flex-col items-start justify-between gap-6 rounded-[18px] border border-[#dfe6df] bg-[#fbfbf8] p-7 shadow-[0_22px_70px_rgba(15,23,42,0.06)] md:flex-row md:items-center">
           <p className="max-w-2xl text-lg leading-8 text-[#465163]">
-            We are not hiring for public roles right now, but we are always open to strong operators, performance marketers, designers, and growth people.
+            Whilst we are currently not recruiting for visible positions, we are always keen to welcome great people – whether they specialise in operations, marketing, design or growth.
           </p>
           <ButtonLink href="/company/careers" className="rounded-md">
-            Send Your Profile
+            Share Profile
           </ButtonLink>
         </div>
       </Section>
 
       <CTASection
-        title="Want to see where your own acquisition system is leaking?"
-        text="Start with a quick call. DFY will review the path from ad click to follow-up and show what should be fixed first."
+        eyebrow={null}
+        title="If you would like to assess where wastage may be occurring within your marketing process, we can firstly conduct a fast call."
+        text="We will analyse your end-to-end marketing process and advise on what to address first."
         buttonLabel="Book a Call"
         buttonHref="/#free-audit-form"
       />
