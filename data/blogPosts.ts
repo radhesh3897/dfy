@@ -145,13 +145,13 @@ export const blogPosts: BlogPost[] = [
     updated: "2026-12-03",
   },
   {
-    title: "Interior Design Lead Generation in India: Better Project Leads",
+    title: "Interior Design Lead Generation",
     description:
-      "Interior design lead generation in India: how to attract higher-value project enquiries from Meta and Google Ads, qualify on budget, and win more consultations.",
+      "Discover how to encourage high value design projects to enquire via Meta and Google Ads. And how to qualify leads by budget and secure more consultancies.",
     href: "/resources/blog/interior-design-lead-generation-india",
     category: "Interior design",
     date: "2026-06-27",
-    updated: "2026-10-18",
+    updated: "2026-12-03",
   },
   {
     title: "WhatsApp lead nurturing for service providers",
