@@ -36,7 +36,7 @@ const services = [
   },
   {
     title: "Creative Strategy",
-    href: "/services/creative-strategy",
+    href: "/services/meta-ads",
     description: "Design ads around what motivates customers, their concerns and what your sales team learns.",
   },
 ];
@@ -123,7 +123,7 @@ export function MumbaiLocationPage({ location }: { location: LocationPage }) {
       <MumbaiSection tone="light" eyebrow="Services" title="Growth services for Mumbai service businesses">
         <div className="mumbai-grid mumbai-grid-three mumbai-services">
           {services.map((service) => (
-            <Link key={service.href} href={service.href} prefetch={false}>
+            <Link key={service.title} href={service.href} prefetch={false}>
               <h3>{service.title}</h3>
               <p>{service.description}</p>
             </Link>
