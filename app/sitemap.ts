@@ -31,7 +31,7 @@ const routes: Route[] = [
   { path: "/results/nmims", changeFrequency: "monthly", priority: 0.74, lastModified: "2026-11-24" },
   { path: "/results/talentz", changeFrequency: "monthly", priority: 0.74, lastModified: "2026-06-27" },
   { path: "/results/reliance-animation", changeFrequency: "monthly", priority: 0.74, lastModified: "2026-06-27" },
-  { path: "/resources", changeFrequency: "monthly", priority: 0.76, lastModified: "2026-10-19" },
+  { path: "/resources", changeFrequency: "monthly", priority: 0.76, lastModified: "2026-12-03" },
   { path: "/resources/blog", changeFrequency: "monthly", priority: 0.6, lastModified: "2026-10-19" },
   // New editorial guides.
   { path: "/resources/blog/clinic-landing-page-conversion", changeFrequency: "monthly", priority: 0.65, lastModified: "2026-10-19" },
