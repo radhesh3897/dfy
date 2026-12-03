@@ -172,13 +172,13 @@ export const blogPosts: BlogPost[] = [
     updated: "2026-10-18",
   },
   {
-    title: "CRM Tracking Setup for Service Businesses Running Paid Ads",
+    title: "Creating a closed loop for service companies using online adverts",
     description:
-      "Most service businesses running paid ads have no CRM feedback loop. Here is how to set one up so your campaigns learn from real sales outcomes, not just form fills.",
+      "Most service companies that advertise online do not currently have a closed loop CRM. Below shows how to create this so that advertising can analyse and learn from actual selling success and not just form fills.",
     href: "/resources/blog/crm-tracking-setup-for-service-businesses",
     category: "CRM & tracking",
     date: "2026-06-20",
-    updated: "2026-10-18",
+    updated: "2026-12-03",
   },
   {
     title: "How to improve lead quality from Meta Ads",
