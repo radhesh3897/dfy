@@ -132,7 +132,7 @@ const routes: Route[] = [
     path: "/resources/blog/does-your-b2b-ads-agency-need-industry-experience",
     changeFrequency: "monthly",
     priority: 0.65,
-    lastModified: "2026-10-18",
+    lastModified: "2026-12-03",
   },
   {
     path: "/resources/blog/crm-based-optimization-meta-ads-b2b",

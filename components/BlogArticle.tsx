@@ -25,7 +25,7 @@ type BlogArticleProps = {
   labels?: {
     byline?: ArticleBylineDisplay | null;
     journalLabel?: string;
-    categoryEyebrow?: string;
+    categoryEyebrow?: string | null;
     quickAnswer?: string | null;
     contents?: string;
     contentsNumberSuffix?: string;
@@ -98,8 +98,8 @@ export function BlogArticle({
             </nav>
             {next && <Link href={next.href} aria-label={`Next article: ${nextTitle}`} className="inline-flex min-h-10 items-center gap-2 text-sm font-medium text-[#164E50]">{labels?.nextArticleHeaderLabel ?? labels?.nextArticleLabel ?? "Next article"} <span aria-hidden="true">→</span></Link>}
           </div>
-          <p className="mt-10 text-xs font-medium uppercase tracking-[0.16em] text-[#164E50] sm:mt-12">{labels?.categoryEyebrow ?? `${category} · DFY Journal`}</p>
-          <h1 id="article-title" className="mt-4 max-w-[1000px] text-[clamp(2.35rem,5.3vw,4.25rem)] font-medium leading-[1.06] tracking-[-0.045em] text-[#111827]">{title}</h1>
+          {labels?.categoryEyebrow !== null && <p className="mt-10 text-xs font-medium uppercase tracking-[0.16em] text-[#164E50] sm:mt-12">{labels?.categoryEyebrow ?? `${category} · DFY Journal`}</p>}
+          <h1 id="article-title" className={`${labels?.categoryEyebrow === null ? "mt-10 sm:mt-12" : "mt-4"} max-w-[1000px] text-[clamp(2.35rem,5.3vw,4.25rem)] font-medium leading-[1.06] tracking-[-0.045em] text-[#111827]`}>{title}</h1>
           {showDescription && <p className="mt-6 max-w-[760px] text-lg leading-8 text-[#5f6877] sm:text-xl">{description}</p>}
           {labels?.byline !== null && <div className="mt-7"><ArticleByline published={published} updated={updated} display={labels?.byline} /></div>}
           <section aria-labelledby={showSummaryLabel ? "quick-answer-heading" : undefined} aria-label={showSummaryLabel ? undefined : "Summary"} className="mt-8 rounded-[18px] border border-[#CDEECD] bg-[#EEF8EE] p-6 sm:p-8">
