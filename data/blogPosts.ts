@@ -19,13 +19,13 @@ export const blogPosts: BlogPost[] = [
   {"title": "Should you select a freelancer or agency to run your advertising?", "description": "In relation to function, expertise, cost and account ownership, analyse the pros and cons of a freelancer and an agency. Then use our recruitment checklist.", "href": "/resources/blog/freelancer-vs-marketing-agency-india", "category": "Selecting an agency", "date": "2026-10-19", "updated": "2026-12-03"},
   {"title": "Broad and interest targeting – which to choose and test", "description": "Consider buyer fit, creative, CRM and cost per qualified lead to inform your decision on which Meta audience type to test. Understand when interest, and/or broad targeting is suitable to test.", "href": "/resources/blog/broad-vs-interest-targeting-meta-ads", "category": "Meta Ads", "date": "2026-10-19", "updated": "2026-11-30"},
   {
-    title: "How to Choose a B2B Meta Ads Agency in India",
+    title: "How to choose a B2B Meta Ads agency – 6 key questions",
     description:
-      "Choosing a B2B Meta Ads agency in India? Here are the 6 questions to ask before you hire, what a strong answer looks like, and what agencies charge.",
+      "Here are 6 questions to ask potential B2B Meta Ads agencies along with ideal responses and pricing information.",
     href: "/resources/blog/how-to-choose-b2b-meta-ads-agency-india",
-    category: "Agency selection",
+    category: "Agency",
     date: "2026-06-27",
-    updated: "2026-10-18",
+    updated: "2026-12-03",
   },
   {
     title: "Meta Ads Agency Cost",
