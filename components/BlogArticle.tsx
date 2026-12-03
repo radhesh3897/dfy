@@ -27,7 +27,7 @@ type BlogArticleProps = {
     journalLabel?: string;
     categoryEyebrow?: string | null;
     quickAnswer?: string | null;
-    contents?: string;
+    contents?: string | null;
     contentsNumberSuffix?: string;
     exploreGuide?: string | null;
     relatedHeading?: string;
@@ -111,8 +111,8 @@ export function BlogArticle({
         <div className="mx-auto mt-10 grid max-w-[1040px] gap-10 lg:mt-14 lg:grid-cols-[224px_minmax(0,1fr)] lg:gap-14">
           <aside className="min-w-0">
             <nav aria-label={labels?.contents ?? "On this page"} className="rounded-[14px] border border-[#dfe6df] bg-[#fbfbf8] p-5 lg:sticky lg:top-36 lg:max-h-[calc(100dvh-164px)] lg:overflow-y-auto">
-              <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#164E50]">{labels?.contents ?? "On this page"}</p>
-              <ol className="mt-4 grid gap-1">
+              {labels?.contents !== null && <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#164E50]">{labels?.contents ?? "On this page"}</p>}
+              <ol className={labels?.contents === null ? "grid gap-1" : "mt-4 grid gap-1"}>
                 {contents.map((item, index) => <li key={item.id}><a href={`#${item.id}`} className="flex min-h-10 items-start gap-3 rounded-md py-2 text-sm leading-5 text-[#465163] transition hover:text-[#164E50] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#164E50]"><span aria-hidden="true" className="min-w-4 shrink-0 text-xs leading-5 text-[#5f6877]">{String(index + 1).padStart(2, "0")}{labels?.contentsNumberSuffix}</span>{` ${item.label}`}</a></li>)}
               </ol>
             </nav>

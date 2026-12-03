@@ -118,13 +118,13 @@ export const blogPosts: BlogPost[] = [
     updated: "2026-10-18",
   },
   {
-    title: "Do Meta and Google Partner Badges Matter?",
+    title: "Are Google and Meta agency partnership badges important?",
     description:
-      "Meta Business Partner meaning explained honestly: how agencies earn Meta and Google Partner badges, what they signal, what they do not guarantee, and how to use them.",
+      "This section explains what the Meta Business Partner and Google Partner badges mean and how agencies can become partners. It also describes what is and isn’t covered by these partnerships and gives tips for how to utilise them.",
     href: "/resources/blog/do-meta-google-partner-badges-matter",
-    category: "Agency selection",
+    category: "Agency Partnerships",
     date: "2026-06-28",
-    updated: "2026-10-18",
+    updated: "2026-12-03",
   },
   {
     title: "Real Estate Lead Generation in India: Qualified Buyer Leads",
