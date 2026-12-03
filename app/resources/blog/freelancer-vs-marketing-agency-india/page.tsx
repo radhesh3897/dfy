@@ -7,129 +7,233 @@ import { FAQ } from "@/components/FAQ";
 import { pageMetadata } from "@/lib/site";
 
 const path = "/resources/blog/freelancer-vs-marketing-agency-india";
-const title = "Freelancer vs Marketing Agency in India: Who Should Manage Your Ads?";
-const description = "Compare a freelancer and marketing agency by scope, expertise, total cost, accountability and account ownership. Use a practical hiring checklist for your paid ads.";
+const title = "Should you select a freelancer or agency to run your advertising?";
+const description = "In relation to function, expertise, cost and account ownership, analyse the pros and cons of a freelancer and an agency. Then use our recruitment checklist.";
 const published = "2026-10-19";
-const updated = published;
-export const metadata: Metadata = pageMetadata({ title: "Freelancer vs Marketing Agency in India", description, path });
-const contents = [{"id": "define-the-work", "label": "What work are you actually hiring someone to do?"}, {"id": "freelancer-fit", "label": "When is a freelancer a good fit for paid ads?"}, {"id": "agency-fit", "label": "When does a marketing agency team make sense?"}, {"id": "responsibility-matrix", "label": "Who should own landing pages, creative, tracking and sales feedback?"}, {"id": "cost-comparison", "label": "How should you compare the real cost in India?"}, {"id": "account-ownership", "label": "Who should control the ad accounts, pages and data?"}, {"id": "hiring-questions", "label": "What should you ask a freelancer or agency before hiring?"}, {"id": "trial-and-decision", "label": "What should a useful first engagement include?"}, {"id": "faqs", "label": "Frequently asked questions"}, {"id": "sources", "label": "Sources and further reading"}];
-const faqs = [{"question": "Is a freelancer or agency better for a small business?", "answer": "A freelancer can fit a defined specialist scope when the business can cover the remaining work. An agency can fit a programme needing coordinated campaign, creative, landing-page and tracking support. Assess actual capability, capacity, responsibilities and total cost."}, {"question": "Are freelancers always cheaper than agencies?", "answer": "No. Compare the same scope, including separately billed creative, tracking, pages, tools and coordination. A lower management fee can produce a higher total cost when other necessary work is excluded."}, {"question": "Can a freelancer handle landing pages and CRM work?", "answer": "Some can, either directly or with other specialists. Ask for evidence of the work, who delivers it, the implementation process and what support is included. The title alone does not establish the capability."}, {"question": "Should my business keep access to its ad accounts?", "answer": "Your business should retain appropriate administrative access to the assets it owns and agree the provider’s platform access and exit process before work begins. Confirm billing, reporting, creative and data handover in the scope."}, {"question": "How soon should I judge a new advertising provider?", "answer": "Review delivery milestones on agreed dates, and evaluate lead and customer outcomes after enough relevant activity and time for the sales process. Set the review window around your campaign and buying cycle rather than a universal number of days."}];
-const sources = [{"label": "Google Ads Help: About access levels in a Google Ads account", "href": "https://support.google.com/google-ads/answer/9978556?hl=en"}, {"label": "Google Ads Help: Unlink accounts from a manager account", "href": "https://support.google.com/google-ads/answer/7456531?hl=en"}];
+const updated = "2026-12-03";
+
+export const metadata: Metadata = pageMetadata({ title, description, path });
+
+const contents = [
+  {"id": "define-the-work", "label": "Function"},
+  {"id": "freelancer-fit", "label": "When is a freelancer suitable for running advertising?"},
+  {"id": "agency-fit", "label": "When is an agency team suitable?"},
+  {"id": "responsibility-matrix", "label": "Ownership of landing pages, creative and tracking and sales feedback"},
+  {"id": "cost-comparison", "label": "How to analyse the true cost in India"},
+  {"id": "account-ownership", "label": "Who should own advertising accounts, pages and data?"},
+  {"id": "hiring-questions", "label": "What to ask a freelancer or agency?"},
+  {"id": "trial-and-decision", "label": "What to include in an initial meeting?"},
+  {"id": "faqs", "label": "Frequently asked questions"},
+  {"id": "sources", "label": "References and further information"},
+];
+
+const faqs = [
+  {"question": "Should I employ a freelancer or agency for my small business?", "answer": "Like a freelancer, an agency can be suitable depending on function requirements. Where your team can provide other functions then a freelancer can be appropriate. Alternatively, if there is a requirement for integrated services covering campaigns, creative, landing pages and tracking then an agency can be suitable. Analyse function capability, availability, ownership and cost."},
+  {"question": "Are freelancers always less costly than agencies?", "answer": "Not necessarily. Again analyse function requirements. Also, separately cost media management, creative, landing pages, software and co-ordination services. Even if a freelancer’s media management cost is lower than that of an agency, overall cost may be greater if other essential functions are not provided."},
+  {"question": "Can a freelancer undertake landing page and CRM functions?", "answer": "Yes, either themselves or alongside other external parties. Request samples of function provision. Ascertain who will perform functions, how these will be implemented and what support will be given. Do not assume function capability simply from a title."},
+  {"question": "Should our business maintain access to advertising accounts?", "answer": "Yes. Your business should have suitable access to its own resources. Prior to commencement, also agree external access provision and withdrawal procedures for relevant platforms. Further, define billing, reporting, creative and data sign off requirements within function scope."},
+  {"question": "When should we analyse a new advertising supplier?", "answer": "Periodically review function provision in line with agreed timings. Then analyse sales prospect and customer outcomes once there has been sufficient, relevant function activity and time for the sales process. Again, tailor review timings to both your advertising and purchasing cycle rather than adhering to a fixed number of days."},
+];
+
+const sources = [
+  {"label": "Google Ads Help – Account access", "href": "https://support.google.com/google-ads/answer/9978556?hl=en"},
+  {"label": "Google Ads Help – Disconnecting accounts from a manager account", "href": "https://support.google.com/google-ads/answer/7456531?hl=en"},
+];
+
+const relatedArticles = [
+  {"href": "/resources/blog/full-service-vs-ads-only-marketing-agency", "title": "Full service v ads Only Marketing Agency", "description": "Sincerely explaining the difference between a full service and an ads Only Marketing Agency. As lead quality is a function, an ads only agency will be unable to rectify problems relating to both landing pages and your CRM."},
+  {"href": "/resources/blog/how-to-choose-b2b-meta-ads-agency-india", "title": "How to select a B2B Meta Ads agency in India", "description": "Here are 6 key questions to ask when selecting a B2B Meta Ads agency in India. Alongside this, we set out ideal responses and analyse what agencies charge."},
+  {"href": "/resources/blog/b2b-meta-ads-agency-cost-india", "title": "Meta Ads agency cost", "description": "First analyse what is included in a quote. Then detail a rupee cost. Investigate differing cost structures and include an example. Finally, refer to a key checklist for quotes."},
+];
+
 const articleLink = "font-medium text-[#164E50] underline decoration-[#CDEECD] underline-offset-4 transition hover:text-[#103D3F]";
+const articleList = "list-disc space-y-3 pl-6 marker:text-[#164E50]";
 
 export default function ArticlePage() {
   return (
-    <BlogArticle path={path} title={title} description={description} category={"Agency selection"} published={published} updated={updated}
-      summary={"A freelancer can suit a clearly defined scope when your team covers the other work. An agency can suit a programme requiring coordinated campaign, creative, landing-page and CRM expertise. Compare the actual people, responsibilities and total cost. Neither the freelancer label nor the agency label proves competence or results."} contents={contents} faqs={faqs}
-      ctaTitle={"Work out which capabilities your advertising needs"} ctaText={"Share your offer, budget, existing assets and the work your team can own. DFY can discuss a scope across campaigns, creative, landing pages, tracking and follow-up, including where outside help is unnecessary."}>
-      <BlogSection id="define-the-work" title={"What work are you actually hiring someone to do?"}>
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li>List what needs to change before requesting proposals: campaign management, creative, pages, tracking, CRM or follow-up.</li>
-          <li>Distinguish an established campaign needing a specialist from a lead-generation system that needs building.</li>
-          <li>Assign the necessary work. A low fee can hide unassigned tasks that delay launch.</li>
+    <BlogArticle
+      path={path}
+      title={title}
+      description={description}
+      published={published}
+      updated={updated}
+      contents={contents}
+      faqs={faqs}
+      relatedArticles={relatedArticles}
+      category={"Selecting an agency"}
+      summary={"Where your team can provide other services a freelancer can be suitable. An agency can be suitable where there is a requirement for integrated services covering campaigns, creative, landing pages and CRM. Analyse the function, ownership and cost involved."}
+      labels={{
+        categoryEyebrow: "Selecting an agency",
+        quickAnswer: "In short",
+        exploreGuide: "Analysis",
+        contents: "On this page you will find information relating to:",
+        relatedHeading: "Continue Reading",
+        ctaEyebrow: "Speak to us at Done For You",
+        previousArticleLabel: "Previous Article",
+        previousArticleTitle: "Good quality leads but no sales",
+        nextArticleLabel: "Next Article",
+        nextArticleTitle: "Wide and interest based targetting – which to select and test",
+        byline: {
+          author: "Radhesh Agrawal",
+          role: "Founder, Done For You",
+          publishedDate: "19th October 2026",
+        },
+      }}
+      ctaTitle={"Analyse function requirements for advertising"}
+      ctaText={"Share information about your proposition, budget and resources. Also, identify functions that can be internally owned. DFY can analyse function requirements for campaigns, creative, landing pages, tracking and contact, and advise on where external function provision is unnecessary."}
+      ctaLabel={"Book a call"}
+    >
+      <BlogSection id={contents[0].id} title={"Function"}>
+        <ul className={articleList}>
+          <li>List the functions that need performing. These may include: campaigns, creative, landing pages, tracking and CRM. Differentiate between a mature, specialist campaign and a developing lead generation set up.</li>
+          <li>Allocate the right functions. Poor function ownership can cause a delay to a service launch even if a low rate is charged.</li>
         </ul>
-        <p>Done For You is an agency, so this comparison comes from an agency perspective. The decision should still be fair to both options: a capable freelancer with a clear scope can be a better fit than an agency whose delivery does not match the brief.</p>
-        <BlogComparisonTable caption={"Compare the delivery scope before the provider label"} headers={["Workstream", "What to specify", "What evidence to request"]} rows={[["Campaigns", "Platforms, offers, locations, setup and ongoing changes", "A relevant account walkthrough with confidential data protected"], ["Creative", "Formats, concepts, asset supply and revision limits", "Examples and an explanation of the testing process"], ["Landing pages", "Copy, design, development, mobile QA and ownership", "A working page and its conversion measurement"], ["Tracking and CRM", "Lead delivery, events, stage definitions and reporting", "A clear data-flow explanation and validation plan"], ["Follow-up", "Who contacts enquiries and records outcomes", "An owner, response process and feedback cadence"]]} />
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li>Decide which work your team can own and which work needs a supplier.</li>
-          <li>Give every campaign dependency an owner, even when several suppliers contribute.</li>
-          <li>Use the <Link className={articleLink} href="/resources/blog/full-service-vs-ads-only-marketing-agency">full-service versus ads-only comparison</Link> to separate the delivery scope from the hiring model.</li>
-        </ul>
-      </BlogSection>
-      <BlogSection id="freelancer-fit" title={"When is a freelancer a good fit for paid ads?"}>
-        <p>Consider a freelancer when you can define a manageable specialist assignment and your business can supply or coordinate the other inputs. For example, an internal marketing lead may already manage the offer, pages and CRM, while an independent media buyer handles a specific channel.</p>
-        <ul className="list-disc space-y-3 pl-6"><li>The named specialist has relevant experience and can explain their decisions.</li><li>The campaign scope fits their available capacity and the agreed communication schedule.</li><li>Your team can approve work, supply assets and resolve dependencies.</li><li>There is a plan for absence, urgent account issues and a handover.</li></ul>
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li>Check whether the freelancer provides strategy and coordinates other specialists, or delivers a narrower assignment.</li>
-          <li>Ask how the work is delivered rather than inferring capability from the title.</li>
-          <li>Confirm capacity as well as direct access to the person doing the work.</li>
-        </ul>
-      </BlogSection>
-      <BlogSection id="agency-fit" title={"When does a marketing agency team make sense?"}>
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li>Consider an agency when campaign, creative, landing-page and reporting work need coordinated delivery.</li>
-          <li>Check whether the business wants to coordinate separate suppliers or assign that responsibility to one team.</li>
-          <li>Confirm that the necessary disciplines are actually included in the proposal.</li>
-        </ul>
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li>Meet the people assigned to campaigns and implementation.</li>
-          <li>Identify who owns the overall result and resolves work across team boundaries.</li>
-          <li>Assess expertise and delivery capacity directly. Team size and a persuasive sales presentation do not establish either.</li>
-        </ul>
-        <h3>Check the operating model</h3>
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li>Ask whether delivery uses employees, contractors or another partner.</li>
-          <li>Check how quality is reviewed and who covers absence.</li>
-          <li>Agree the update cadence and escalation route. Apply the same checks to a freelancer.</li>
-        </ul>
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li>Consider an in-house hire when the workload is steady and you can recruit, manage and support the role.</li>
-          <li>Include the supervision and complementary skills the hire will need in the comparison.</li>
-          <li>Do not assume one employee can cover a complete marketing department’s responsibilities.</li>
-        </ul>
-      </BlogSection>
-      <BlogSection id="responsibility-matrix" title={"Who should own landing pages, creative, tracking and sales feedback?"}>
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li>Name the owner of each workstream before work starts.</li>
-          <li>Use specific roles instead of an undefined “marketing team”.</li>
-          <li>Assign one person to resolve dependencies when several specialists contribute.</li>
-        </ul>
-        <BlogComparisonTable caption={"Example responsibility matrix to adapt, not a promised service package"} headers={["Task", "Potential delivery owner", "Business responsibility"]} rows={[["Offer and qualification criteria", "Business owner with marketing and sales input", "Confirm what can be sold, who fits and what claims are accurate"], ["Campaign setup and optimisation", "Freelancer or agency media buyer", "Approve scope, spend and material changes"], ["Creative and landing pages", "Internal team or specifically contracted specialists", "Supply accurate proof and timely approvals"], ["Tracking and lead delivery", "Named implementation specialist", "Confirm access, permitted data and lead ownership"], ["Contact and closing", "Your sales or appointment team unless contracted otherwise", "Record outcomes and return useful feedback"], ["Reporting and review", "Agreed account owner", "Review the pipeline and decide the next action"]]} />
-        <p>This is an illustrative division of work. Replace it with the actual proposal. If an agency or freelancer promises qualified leads, establish the qualification rule, who validates it and what happens to duplicates or disputed outcomes.</p>
-        <p>Use the <Link className={articleLink} href="/resources/blog/how-to-measure-marketing-agency-performance">agency performance guide</Link> to define reporting that connects activity to outcomes.</p>
-      </BlogSection>
-      <BlogSection id="cost-comparison" title={"How should you compare the real cost in India?"}>
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li>Request itemised quotes in the same currency and billing period.</li>
-          <li>Separate media spend, management, creative, landing pages, software, setup and taxes.</li>
-          <li>Compare equivalent deliverables and service levels, not only the headline retainer.</li>
-        </ul>
-        <h3>A hypothetical scope comparison</h3>
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li><strong>Hypothetical quote A:</strong> ₹20,000 monthly management + ₹8,000 creative + ₹4,000 tracking support = ₹32,000 recurring service cost before tax.</li>
-          <li><strong>Hypothetical quote B:</strong> ₹30,000 for the same bundled deliverables before tax.</li>
-          <li><strong>Comparison:</strong> if scope and quality are equivalent, quote B costs less overall despite its higher headline management fee.</li>
-        </ul>
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li>These amounts are hypothetical examples, not Indian market rates, DFY prices or evidence of typical freelancer or agency fees.</li>
-          <li>Add the same separately stated media budget to both quotes.</li>
-          <li>Check one-time setup, missing deliverables and supplier-coordination time before choosing.</li>
-        </ul>
-        <p>Ask about account limits, creative revisions, reporting access and what triggers an extra charge. The <Link className={articleLink} href="/resources/blog/b2b-meta-ads-agency-cost-india">Meta Ads agency cost guide</Link> contains a fuller budget worksheet.</p>
-      </BlogSection>
-      <BlogSection id="account-ownership" title={"Who should control the ad accounts, pages and data?"}>
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li>Agree account ownership and supplier access before launch.</li>
-          <li>Retain appropriate administrative access to the assets your business owns and visibility into spend and performance.</li>
-          <li>Ask how supplier access will be granted and removed through the platform’s account tools.</li>
-        </ul>
-        <p><Cite href={sources[0].href}>Google’s access-level documentation describes the permissions available to account users</Cite>. <Cite href={sources[1].href}>Its manager-account guidance explains unlinking a client account from a manager</Cite>. These platform functions are separate from your commercial agreement with the supplier.</p>
-        <ul className="list-disc space-y-3 pl-6"><li>Record the relevant ad account, business portfolio, analytics property, domain, CRM and billing arrangements.</li><li>Confirm who owns commissioned pages and creative, and what source files or exports are included.</li><li>Specify which reports and customer records your team can access throughout the engagement.</li><li>Agree an exit checklist covering access, files, documentation and open tasks.</li></ul>
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li>Use role-based access appropriate to the assignment.</li>
-          <li>Avoid sharing one personal password between several people.</li>
-          <li>Keep direct visibility into your advertising accounts; a supplier’s dashboard should not be your only view of spend.</li>
+        <p>As we are an agency, we are analysing from this viewpoint. However, the analysis should remain neutral and recognise that a well-functioning freelancer, operating within a clearly defined function, can be more suitable than an agency which is not functioning to the required standard.</p>
+        <BlogComparisonTable
+          caption={"Analyse function"}
+          headers={["Function", "Who to specify", "What to ask for"]}
+          rows={[
+            ["Campaign", "Advertising channels, proposition, area and set up together with amendments", "Appropriate account tour (with confidentiality maintained)"],
+            ["Creative", "Type, ideas and provision. Number of allowed amendments", "Samples and details of testing approach"],
+            ["Landing Page", "Text, design and build. Mobile device testing. Ownership", "Live landing page and conversion statistics"],
+            ["Tracking and CRM", "Lead generation, events, stages and reporting", "Explanation of data flow and verification"],
+            ["Contact and sales", "Who makes contact with enquirers and analyses the outcome.", "Owner, method of contact and feedback pattern"],
+          ]}
+        />
+        <ul className={articleList}>
+          <li>Analyse which functions can be owned internally and which must be outsourced.</li>
+          <li>Even if various suppliers are used, allocate an owner for each function within the service.</li>
+          <li>Employ the <Link href="/resources/blog/full-service-vs-ads-only-marketing-agency" className={articleLink}>‘full-service’ v ‘ads only’ analysis</Link> so that function can be analysed independently of the recruitment approach.</li>
         </ul>
       </BlogSection>
-      <BlogSection id="hiring-questions" title={"What should you ask a freelancer or agency before hiring?"}>
-        <ol className="list-decimal space-y-3 pl-6"><li>Who will do the work, and can we meet the people responsible for campaigns and implementation?</li><li>Which parts of our current problem are inside the scope, and which require our team or another supplier?</li><li>How will you define and report qualified enquiries, opportunities and customer outcomes?</li><li>Can you explain a relevant example, including the starting position, cost scope and limitations?</li><li>What happens when a lead-delivery integration fails or the assigned specialist is unavailable?</li><li>Which assets and accounts will we control, and what will we receive at handover?</li><li>What are the review dates, additional charges and exit terms?</li></ol>
-        <p>Strong answers are specific enough to put into a written scope. For questions about experience and reporting, use <Link className={articleLink} href="/resources/blog/how-to-choose-b2b-meta-ads-agency-india">the B2B Meta Ads agency hiring guide</Link> and <Link className={articleLink} href="/resources/blog/meta-ads-agency-red-flags">the agency red-flag checklist</Link>. Badges or a low CPL screenshot should not replace that assessment.</p>
-      </BlogSection>
-      <BlogSection id="trial-and-decision" title={"What should a useful first engagement include?"}>
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li>Choose an initial scope that can be delivered and evaluated: an audit, setup project or focused campaign period.</li>
-          <li>Agree deliverables, access, communication, outcome definitions and a review date before starting.</li>
-          <li>Set a review window that fits the sales process and expected data volume.</li>
+
+      <BlogSection id={contents[1].id} title={"When is a freelancer suitable for running advertising?"}>
+        <p>If there is a clearly defined, specialist function that can be undertaken and your team can provide or co-ordinate other functions, then a freelancer can be suitable. For instance, a member of internal staff could co-ordinate offer, landing pages and CRM. An external media buyer might specialise in a particular advertising channel.</p>
+        <ul className={articleList}>
+          <li>The specialist has the correct experience and can explain their approach.</li>
+          <li>Function fits within the freelancer’s availability and the agreed communications timetable.</li>
+          <li>Your team can assess work, provide resources and manage function ownership.</li>
+          <li>There is a process in place for dealing with absence and for urgent account issues. Also, there should be a transition procedure.</li>
+          <li>Ascertain if the freelancer is also providing strategic direction and co-ordinating other functions, or if they are only undertaking a particular function.</li>
+          <li>Rather than presuming function capability based on a title, analyse how this is performed.</li>
+          <li>Verify both function capability and individual availability.</li>
         </ul>
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li><strong>Delivery milestones:</strong> check that agreed pages, campaigns and tracking are complete and working.</li>
-          <li><strong>Performance expectations:</strong> allow enough relevant activity and time for leads to progress before judging acquisition outcomes.</li>
-          <li><strong>Limits:</strong> neither an agency nor a freelancer can guarantee every market response.</li>
-        </ul>
-        <p>Choose the provider who can show the capability, capacity and responsibility your scope requires at an affordable total cost. If your team already covers most of the system, a specialist may be sufficient. If several areas need coordinated work, discuss a defined <Link className={articleLink} href="/b2b-lead-generation-agency">B2B lead-generation scope</Link> rather than buying an unspecified “full-service” label.</p>
       </BlogSection>
-      <BlogSection id="faqs" title="Frequently asked questions"><FAQ faqs={faqs} /></BlogSection>
-      <BlogSection id="sources" title="Sources and further reading"><p>Google’s references describe platform permissions and manager access. The hiring framework is editorial guidance, and the cost comparison is hypothetical rather than a market survey.</p><SourceList sources={sources} /></BlogSection>
+
+      <BlogSection id={contents[2].id} title={"When is an agency team suitable?"}>
+        <ul className={articleList}>
+          <li>If there is a requirement for integrated functions for campaigns, creative, landing pages and reporting then an agency team can be suitable.</li>
+          <li>Ascertain whether your team wishes to co-ordinate external suppliers or whether this should be carried out by an agency team.</li>
+          <li>Ensure that the right functions are being provided for.</li>
+          <li>Interview members of the agency’s campaign and delivery teams.</li>
+          <li>Clarify overall function ownership. Also, identify how cross-functional issues will be managed.</li>
+          <li>Personally analyse function capability and availability. Neither team size nor an impressive sales pitch demonstrates these.</li>
+        </ul>
+        <h3>{"Analyse the agency’s approach"}</h3>
+        <ul className={articleList}>
+          <li>Does it employ staff, use freelancers or partner with another body?</li>
+          <li>How is function quality assessed? Also, what is the absence management process?</li>
+          <li>Define review timings and the escalation procedure. As above, apply this analysis to a freelancer too.</li>
+        </ul>
+        <p>If you can both recruit and manage staff then in-house appointment can be suitable where there is regular work. Include within your analysis the management and supplementary skills that the new member of staff will require.</p>
+        <p>However, do not presume that one person can undertake all functions within your marketing function.</p>
+      </BlogSection>
+
+      <BlogSection id={contents[3].id} title={"Who should own landing pages, creative and tracking and sales feedback?"}>
+        <ul className={articleList}>
+          <li>Identify function owners prior to commencement.</li>
+          <li>Use defined roles rather than generic phrases such as ‘marketing team’.</li>
+          <li>Designate an individual to manage cross-functional issues.</li>
+        </ul>
+        <p>Below is an example of function ownership. Amend this to reflect the actual proposal.</p>
+        <BlogComparisonTable
+          labelledBy="responsibility-matrix-heading"
+          headers={["Function", "Potential function owner", "Business function"]}
+          rows={[
+            ["Offer and suitability", "Business (with marketing and sales involvement)", "Define what can be sold, who is suitable and ensure accuracy"],
+            ["Campaign Set up and optimisation", "Freelancer or agency media buyer", "Approvals for function scope, expenditure and resources"],
+            ["Creative and landing page", "Internal staff or dedicated external functions", "Provide accurate resources and obtain approvals"],
+            ["Tracking and lead generation", "Named delivery function owner", "Confirm access, data permissions and lead ownership"],
+            ["Contact and sales", "Sales or booking team (unless otherwise externally contracted)", "Note outcomes and feed back valuable information"],
+            ["Reporting and analysis", "Account owner", "Analyse sales pipeline and determine subsequent action"],
+          ]}
+        />
+        <p>Note that this is an example only. Replace this with the actual proposal. If a freelancer or agency is offering qualified leads then analyse how qualification is determined. Also, ascertain who verifies this and how multiple or conflicting outcomes are managed.</p>
+        <p>Refer to our <Link href="/resources/blog/how-to-measure-marketing-agency-performance" className={articleLink}>agency performance analysis guide</Link> to analyse reporting so that it can be related to outcomes.</p>
+      </BlogSection>
+
+      <BlogSection id={contents[4].id} title={"How to analyse the true cost in India?"}>
+        <ul className={articleList}>
+          <li>Obtain quotes in the same currency and timescale.</li>
+          <li>Break down costings for media, media management, creative, landing pages, software and tax.</li>
+          <li>Analyse function and service equivalence in addition to initial retainer cost.</li>
+        </ul>
+        <h3>{"Example function analysis"}</h3>
+        <ul className={articleList}>
+          <li><strong>Quote A</strong> – ₹20,000 per month media management cost, plus ₹8,000 for creative and ₹4,000 for tracking support. Total non-tax cost of ₹32,000 for ongoing services.</li>
+          <li><strong>Quote B</strong> – Non-tax cost of ₹30,000 for the same package of functions.</li>
+          <li><strong>Analysis</strong> – Despite the higher media management cost, quote B is overall cheaper than quote A as function and service equivalence is maintained.</li>
+        </ul>
+        <ul className={articleList}>
+          <li>Please note that these costs are purely for illustration. They are neither indicative of Indian market rates, nor of DFY’s rates. In addition, they are not typical freelancer or agency costs.</li>
+          <li>Both quotes should also have the same media expenditure added.</li>
+          <li>Analyse start up, incomplete function and inter-supplier co-ordination costs too. Then compare options.</li>
+        </ul>
+        <p>Ascertain account, creative, reporting and additional cost triggers. Refer to our in-depth <Link href="/resources/blog/b2b-meta-ads-agency-cost-india" className={articleLink}>‘Meta Ads agency cost’ guide</Link> for further information on analysing costings.</p>
+      </BlogSection>
+
+      <BlogSection id={contents[5].id} title={"Who should own advertising accounts, pages and data?"}>
+        <ul className={articleList}>
+          <li>Prior to commencement, agree account ownership and the approach for granting and withdrawing external access to accounts.</li>
+          <li>Ensure that your business has appropriate access to internally-owned resources. Also, agree access to data and analyse expenditure and performance.</li>
+          <li>Ascertain how access to accounts will be provided to, and withheld from, external parties using the relevant platform facilities.</li>
+        </ul>
+        <p>Google has <Cite href={sources[0].href}>information on account access options</Cite>. Further, its <Cite href={sources[1].href}>guidance on managing a manager account</Cite> includes information on how to disconnect a client account from a manager account. Again, these are separate from your commercial relationship with an external party.</p>
+        <ul className={articleList}>
+          <li>Detail the relevant advertising account, your business portfolio, analytics property, website domain and CRM and billing information.</li>
+          <li>Also, clarify who owns externally-provided landing pages and creative. Include information on source files and/or exports.</li>
+          <li>Define who within your team can access reporting and customer information during the relationship.</li>
+          <li>Agree a sign-off procedure detailing access, resources and outstanding actions.</li>
+          <li>Provide access according to function.</li>
+          <li>Never share one personal account password with more than one person.</li>
+          <li>Always maintain direct access to your advertising accounts. Do not rely solely on a supplier’s dashboard for expenditure visibility.</li>
+        </ul>
+      </BlogSection>
+
+      <BlogSection id={contents[6].id} title={"What to ask a freelancer or agency?"}>
+        <ol className="list-decimal space-y-3 pl-6 marker:text-[#164E50]">
+          <li>Who will undertake functions? Can you meet the relevant campaign and delivery personnel?</li>
+          <li>Which aspects of our current issue fall within and outside function scope? Which should be undertaken by our team and/or other suppliers?</li>
+          <li>How will you qualify enquirers, sales prospects and customers? Please provide an example and associated background, cost parameters and constraints.</li>
+          <li>What procedures are in place if there are issues with lead generation integration or if the nominated function owner is absent?</li>
+          <li>Which resources and accounts will be owned by us? What will we receive upon sign off?</li>
+          <li>What are review timings? What additional costs may arise? What are sign off conditions?</li>
+        </ol>
+        <p>Excellent responses can often be documented. For function and reporting queries, consult our <Link href="/resources/blog/how-to-choose-b2b-meta-ads-agency-india" className={articleLink}>B2B Meta Ads agency recruitment guide</Link> and our <Link href="/resources/blog/meta-ads-agency-red-flags" className={articleLink}>agency red flag analysis</Link>. Do not rely merely on badges or a low CPL image when analysing function capability.</p>
+      </BlogSection>
+
+      <BlogSection id={contents[7].id} title={"What to include in an initial meeting?"}>
+        <ul className={articleList}>
+          <li>Define a function that can be undertaken and analysed. This may be an analysis exercise, set up function or a specific campaigns timescale.</li>
+          <li>Prior to meeting, agree function, access, communications and success criteria. Also, decide review timings.</li>
+          <li>Tailor review timings to both your sales process and expected data volumes.</li>
+        </ul>
+        <ul className={articleList}>
+          <li><strong>Function review</strong> – Confirm that landing pages, campaigns and tracking are all correctly set up and functioning.</li>
+          <li><strong>Performance expectations</strong> – Ensure that there is sufficient, relevant function activity together with adequate time for sales progression, so that sales prospect acquisition performance can be analysed.</li>
+          <li><strong>Constraints</strong> – Neither an agency nor a freelancer can be assured of all market reactions.</li>
+        </ul>
+        <p>Select the supplier who can demonstrate the most appropriate function capability, availability and ownership for your function requirements at a suitable overall cost. If your team can largely internally own functions then perhaps just a specialist is required. However, if there are multiple functions requiring integrated management then consider agreeing a precisely defined <Link href="/b2b-lead-generation-agency" className={articleLink}>B2B lead generation function</Link> rather than simply acquiring a ‘full-service’ option.</p>
+      </BlogSection>
+
+      <BlogSection id={contents[8].id} title={"Frequently asked questions"}>
+        <FAQ faqs={faqs} />
+      </BlogSection>
+
+      <BlogSection id={contents[9].id} title={"References and further information"}>
+        <p>Google’s website has information on account access and on managing a manager account. Our recruitment analysis is advisory in nature. Also, our cost analysis is for illustration only and is not based on market research.</p>
+        <SourceList sources={sources} />
+      </BlogSection>
     </BlogArticle>
   );
 }

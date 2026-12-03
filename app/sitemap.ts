@@ -41,7 +41,7 @@ const routes: Route[] = [
 
   { path: "/resources/blog/google-ads-vs-meta-ads-clinics-india", changeFrequency: "monthly", priority: 0.65, lastModified: "2026-11-30" },
   { path: "/resources/blog/good-leads-but-no-sales", changeFrequency: "monthly", priority: 0.65, lastModified: "2026-11-30" },
-  { path: "/resources/blog/freelancer-vs-marketing-agency-india", changeFrequency: "monthly", priority: 0.65, lastModified: "2026-10-19" },
+  { path: "/resources/blog/freelancer-vs-marketing-agency-india", changeFrequency: "monthly", priority: 0.65, lastModified: "2026-12-03" },
   { path: "/resources/blog/broad-vs-interest-targeting-meta-ads", changeFrequency: "monthly", priority: 0.65, lastModified: "2026-11-30" },
   // Blog articles previously missing from the sitemap.
   {
