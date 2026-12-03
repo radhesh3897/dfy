@@ -199,13 +199,13 @@ export const blogPosts: BlogPost[] = [
     updated: "2026-10-18",
   },
   {
-    title: "Meta Ads vs Google Ads for B2B India",
+    title: "Comparing Meta Ads and Google Ads for generating business-to-business leads in India",
     description:
-      "Meta Ads and Google Ads work differently for B2B lead generation in India. Here is how to decide which channel to use first and how to use both together.",
+      "Both Meta and Google Ads are utilised differently to create B2B leads. Decide which (or both) channels best suit your business depending on market demand, product/service suitability and the economic model for qualifying clients. There isn’t one ‘best’ universal option.",
     href: "/resources/blog/meta-ads-vs-google-ads-b2b-india",
-    category: "Channel comparison",
+    category: "Channel insights",
     date: "2026-06-13",
-    updated: "2026-10-18",
+    updated: "2026-12-03",
   },
 ];
 
