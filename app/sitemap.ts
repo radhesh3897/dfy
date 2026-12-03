@@ -102,7 +102,7 @@ const routes: Route[] = [
     path: "/resources/blog/how-to-choose-b2b-meta-ads-agency-india",
     changeFrequency: "monthly",
     priority: 0.68,
-    lastModified: "2026-10-18",
+    lastModified: "2026-12-03",
   },
   {
     path: "/resources/blog/b2b-meta-ads-agency-cost-india",
