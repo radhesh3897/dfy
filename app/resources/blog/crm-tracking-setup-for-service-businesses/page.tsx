@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/site";
 const path = "/resources/blog/crm-tracking-setup-for-service-businesses";
 const description = "Most service businesses running paid ads have no CRM feedback loop. Here is how to set one up so your campaigns learn from real sales outcomes, not just form fills.";
 export const metadata: Metadata = pageMetadata({
-    title: "CRM Tracking Setup for Service Businesses Running Paid Ads",
+    title: "CRM Tracking Setup for Service Businesses",
     description,
     path,
 });

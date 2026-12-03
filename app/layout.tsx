@@ -4,8 +4,6 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { AuditFormAnchorScroll } from "@/components/AuditFormAnchorScroll";
 import { LeadAttributionCapture } from "@/components/LeadAttributionCapture";
-import { JsonLd } from "@/components/JsonLd";
-import { founderPersonSchema, organizationSchema, webSiteSchema } from "@/lib/schema";
 import { absoluteUrl, indexableRobots, site } from "@/lib/site";
 import "./globals.css";
 
@@ -75,9 +73,6 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <JsonLd data={organizationSchema()} />
-        <JsonLd data={webSiteSchema()} />
-        <JsonLd data={founderPersonSchema()} />
         <AuditFormAnchorScroll />
         <LeadAttributionCapture />
         <SiteHeader />

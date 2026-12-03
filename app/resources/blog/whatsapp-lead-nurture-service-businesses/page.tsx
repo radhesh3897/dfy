@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/site";
 const path = "/resources/blog/whatsapp-lead-nurture-service-businesses";
 const description = "WhatsApp can support timely follow-up for service businesses in India. Here is how to build a nurture sequence that converts paid ad enquiries into booked calls.";
 export const metadata: Metadata = pageMetadata({
-    title: "WhatsApp Lead Nurture for Service Businesses: Convert More Enquiries",
+    title: "WhatsApp Lead Nurture for Service Businesses",
     description,
     path,
 });

@@ -8,7 +8,7 @@ import { breadcrumbSchema, webPageSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Careers at Done For You",
+  title: "Careers",
   description:
     "Learn about future career opportunities at Done For You for operators, performance marketers, designers, and growth people.",
   path: "/company/careers",
@@ -17,7 +17,7 @@ export const metadata: Metadata = pageMetadata({
 export default function CareersPage() {
   return (
     <>
-      <JsonLd data={webPageSchema("/company/careers", "Careers at Done For You", "Careers placeholder page for Done For You.")} />
+      <JsonLd data={webPageSchema("/company/careers", "Careers at Done For You", "How to introduce yourself for future opportunities at Done For You.")} />
       <JsonLd
         data={breadcrumbSchema([
           { name: "Home", path: "/" },
@@ -43,6 +43,13 @@ export default function CareersPage() {
           ].map((item, index) => (
             <ServiceCard key={item.title} {...item} index={index} />
           ))}
+        </div>
+      </Section>
+
+      <Section tone="white" title="What to include in your introduction">
+        <div className="max-w-3xl space-y-4 text-base leading-7 text-[#465163]">
+          <p>Tell us what kind of work you want to own. Share one or two examples that show the problem you worked on, your role, and what changed. A portfolio, a case study, or a short write-up is enough. Describe the work in general terms if client details are confidential.</p>
+          <p>If you work in paid media, explain how you judged lead quality after the form was submitted. If you work in design or operations, show how you made a page or handoff easier to use. Let us know where you are based and what kind of engagement you are looking for.</p>
         </div>
       </Section>
 

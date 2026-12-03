@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { GoogleAdsServicePage } from "@/components/GoogleAdsServicePage";
 import { PlanningGuides } from "@/components/PlanningGuides";
 import { JsonLd } from "@/components/JsonLd";
@@ -9,42 +10,42 @@ const faqs = [
   {
     question: "Which sectors do you work with?",
     answer:
-      "DFY supports B2B and service businesses. We focus on sectors where there is importance placed upon lead quality, prompt lead follow-up and sales success. Our landing pages are designed for businesses wishing to boost quality lead generation rather than simply increase click-through rate.",
+      "We work with B2B and service businesses that rely on enquiries and sales calls. We build landing pages that explain the offer and help the right prospects take the next step.",
   },
   {
-    question: "Is your remit limited to Google Ads?",
+    question: "Do you help with anything beyond Google Ads?",
     answer:
-      "No. In addition to managing Google Ads, we can also integrate this with landing pages, CRM monitoring, nurturing and sales intelligence. This enables the whole client acquisition function to be refined in a joined-up way.",
+      "Yes. We can build or improve your landing pages, set up CRM tracking, and help your team follow up. That gives us a view of what happens from the first click to the sale.",
   },
   {
     question: "What level of investment is required?",
     answer:
-      "This is influenced by factors including market, service value, search interest and sales flow. During audit we analyse whether existing or intended investment can effectively be used to generate valuable intelligence, before increasing investment.",
+      "Your starting budget depends on search demand, competition, what a customer is worth, and how many leads your team can handle. In the audit, we check what your budget can realistically test.",
   },
   {
     question: "How is success assessed?",
     answer:
-      "In addition to analysing click and form completion data, we evaluate quality leads, appointments, funnel intelligence, understanding of client acquisition costs and the quality of sales intelligence.",
+      "We report on qualified enquiries, booked appointments, and customer acquisition cost when sales data is available. Clicks and form submissions help us see where performance changes.",
   },
   {
     question: "Do you provide landing page support?",
     answer:
-      "Yes. Search interest and landing page messaging alignment is an integral element of Google Ads. Should a landing page not correctly reflect search interest then we will advise and carry out conversion enhancements.",
+      "Yes. We check whether the page answers the search, explains the offer, and makes it easy to enquire. We can update the page when it falls short.",
   },
   {
     question: "How soon can we expect to see impact?",
     answer:
-      "Generally, sufficient clarity for intelligence gathering is achieved once an account, landing pages and monitoring are suitably refined. However, DFY does not guarantee specific timescales or impact.",
+      "Early results depend on search volume, tracking, and how long your buyers take to decide. We review the first enquiries with your team and use what we learn to improve the campaign.",
   },
   {
     question: "Do you focus on improving lead quality?",
     answer:
-      "Yes. This is a core area for DFY. We utilise quality lead, CRM, monitoring and sales intelligence to continually refine optimisation targets.",
+      "Yes. We use CRM outcomes and sales notes to see which searches bring qualified leads. We use that feedback to refine targeting, bidding, and landing pages.",
   },
   {
-    question: "What is involved in on-boarding?",
+    question: "What happens when we get started?",
     answer:
-      "Initial on-boarding includes account and funnel analysis, confirmation of monitoring suitability, sales flow evaluation, keyword and search interest analysis and definition of a refinement programme.",
+      "We review your account, landing pages, tracking, and sales process. Then we agree which searches to target and what to measure first.",
   },
 ];
 
@@ -68,58 +69,6 @@ const guideCopy = {
         "Gain clear understanding of Cost Per Lead (CPL), quality lead cost and client acquisition cost (CAC). This resource contains easy to understand formulae, a rupee-based example and a hands-on quality lead reporting tool for B2B businesses.",
     },
   },
-};
-
-const googleAdsFaqPageSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "What Google Ads budget does a B2B service business need in India?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text:
-          "For B2B service businesses in India, a minimum of ₹40,000 to ₹60,000 per month is needed to generate statistically meaningful data from Google Search Ads. Highly competitive keywords in sectors like legal, finance, and enterprise software may require ₹1,00,000 or more per month to compete effectively.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How long does it take for Google Ads to generate B2B leads in India?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text:
-          "Google Ads for B2B lead generation typically produces first leads within 1 to 2 weeks of launch. Quality optimisation takes 30 to 60 days as negative keywords accumulate and bidding strategies learn from conversion data. Done For You runs a structured 90-day account ramp-up for all new Google Ads clients.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "What is a good conversion rate for a B2B Google Ads landing page in India?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text:
-          "A well-optimised B2B landing page for Google Ads in India should convert at 8 to 15 percent for high-intent search traffic. Below 5 percent typically indicates a mismatch between ad messaging and landing page content, or a form that asks for too much information upfront.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "What is the difference between Google Search Ads and Performance Max for B2B?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text:
-          "Google Search Ads target users actively searching for specific keywords, giving you precise control over when your ad appears. Performance Max automates placement across Search, Display, YouTube, and Gmail using AI. For B2B lead generation, Done For You starts with Search campaigns for direct intent capture and introduces Performance Max only after Search is profitable.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How does Done For You reduce wasted spend on Google Ads?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text:
-          "Done For You reduces wasted Google Ads spend through three methods: aggressive negative keyword management from day one, match type discipline starting with phrase and exact match before broad, and search term report reviews every 72 hours during the first 30 days. This typically reduces irrelevant clicks by 30 to 50 percent in the first month.",
-      },
-    },
-  ],
 };
 
 export const metadata: Metadata = pageMetadata({
@@ -164,13 +113,17 @@ export default function GoogleAdsPage() {
         })}
       />
       <JsonLd data={faqSchema(faqs)} />
-      <JsonLd data={googleAdsFaqPageSchema} />
       <GoogleAdsServicePage faqs={faqs} planningGuides={
-        <PlanningGuides
-          title="Link search interest to impactful lead generation."
-          slugs={Object.keys(guideCopy.cards)}
-          copy={guideCopy}
-        />
+        <>
+          <PlanningGuides
+            title="Plan Search campaigns around buyer intent."
+            slugs={Object.keys(guideCopy.cards)}
+            copy={guideCopy}
+          />
+          <div className="container-wide pb-8 text-base leading-7 text-[#465163]">
+            Start with our <Link className="font-medium text-[#164E50] underline underline-offset-4" href="/resources/google-ads-for-service-businesses">Google Ads guide for service businesses</Link>. If you are recruiting students, see how we connect campaigns to admissions in our <Link className="font-medium text-[#164E50] underline underline-offset-4" href="/services/edtech-lead-generation">EdTech lead generation service</Link>.
+          </div>
+        </>
       } />
     </>
   );

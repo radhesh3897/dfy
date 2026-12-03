@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/site";
 const path = "/resources/blog/real-estate-lead-generation-india";
 const description = "Real estate lead generation in India done right: how to get qualified buyer leads from Meta and Google Ads, qualify them early, and book more site visits.";
 export const metadata: Metadata = pageMetadata({
-    title: "Real Estate Lead Generation in India: Qualified Buyer Leads",
+    title: "Real Estate Lead Generation in India",
     description,
     path,
     keywords: [
@@ -75,7 +75,7 @@ export default function RealEstateLeadGenerationIndiaArticle() {
             <p>
               Indian real estate is on track to become a US$1.5 trillion sector by 2034, up from about US$482 billion in 2023, according to{" "}
               <Cite href="https://www.cii.in/PressreleasesDetail.aspx?id=79638">Knight Frank and CII</Cite>. A separate KPMG and NAREDCO projection puts the sector at{" "}
-              <Cite href="https://www.ibef.org/news/india-real-estate-industry-to-hit-us-970-billion-by-2030-report">US$970 billion by 2030</Cite>.
+              <Cite href="https://assets.kpmg.com/content/dam/kpmgsites/in/pdf/2026/02/the-role-of-real-estate-in-viksitbharat-2047.pdf">₹88 lakh crore by 2030</Cite>.
             </p>
             <p>
               Demand at that scale means competition for the same buyer is intense. Most developers and brokers bid for attention on the same portals and the same Meta and Google placements. The advantage goes to whoever qualifies and follows up better, not whoever spends the most.
@@ -136,7 +136,7 @@ export default function RealEstateLeadGenerationIndiaArticle() {
     <BlogSection id="sources" title="Sources">
           <SourceList sources={[
             { label: "Indian Real Estate: A Decade from Now — Knight Frank + CII (2024)", href: "https://www.cii.in/PressreleasesDetail.aspx?id=79638" },
-            { label: "India real estate to hit US$970 billion by 2030 — KPMG/NAREDCO via IBEF", href: "https://www.ibef.org/news/india-real-estate-industry-to-hit-us-970-billion-by-2030-report" },
+            { label: "The Role of Real Estate in ViksitBharat @2047, KPMG and NAREDCO (2026)", href: "https://assets.kpmg.com/content/dam/kpmgsites/in/pdf/2026/02/the-role-of-real-estate-in-viksitbharat-2047.pdf" },
             { label: "Internet influences over 50% of real estate buying decisions — Google India + Zinnov (2014)", href: "http://www.smetimes.in/smetimes/news/industry/2014/Jun/19/internet-influences-over-50-pc-real-estate-buying-decisions.html" },
             { label: "2026 Google Ads Benchmarks (Real Estate) — WordStream", href: "https://www.wordstream.com/blog/2026-google-ads-benchmarks" },
         ]}/>

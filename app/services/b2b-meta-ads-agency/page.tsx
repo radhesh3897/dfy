@@ -109,32 +109,6 @@ const faqs = [
   },
 ];
 
-const localBusinessSchema = {
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  name: "Done For You",
-  description:
-    "B2B Meta Ads agency in Delhi NCR and India, focused on qualified pipeline, CRM feedback, in-house creative, and lead quality.",
-  url: "https://www.doneforyou.in/services/b2b-meta-ads-agency",
-  email: "radhesh@doneforyou.in",
-  telephone: "+917054111631",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "TA-2, Jagadamba Road, Tughlakabad Extension, Kalkaji",
-    addressLocality: "New Delhi",
-    addressRegion: "Delhi",
-    postalCode: "110019",
-    addressCountry: "IN",
-  },
-  areaServed: { "@type": "Place", name: "India" },
-  serviceType: ["B2B Meta Ads Management", "Meta Ads Management", "B2B Lead Generation"],
-  parentOrganization: {
-    "@type": "Organization",
-    name: "Done For You",
-    url: "https://www.doneforyou.in",
-  },
-};
-
 export default function B2BMetaAdsAgencyPage() {
   return (
     <>
@@ -157,7 +131,6 @@ export default function B2BMetaAdsAgencyPage() {
         })}
       />
       <JsonLd data={faqSchema(faqs)} />
-      <JsonLd data={localBusinessSchema} />
 
       <section className="bg-[#fbfbf8] py-16 text-[#050505] sm:py-24">
         <div className="container-wide grid gap-8 lg:grid-cols-[minmax(0,1fr)_390px] lg:items-center">

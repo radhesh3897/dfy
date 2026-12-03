@@ -134,9 +134,8 @@ export default function MediaBuyingExpertiseB2bAdsAgencyArticle() {
             </p>
             <p>
               The data backs this up.{" "}
-              <Cite href="https://www.marketingcharts.com/advertising-trends-230468">
-                An NCSolutions and Nielsen analysis of hundreds of sales-effect studies attributes roughly half of
-                incremental sales, around 49 percent, to the creative itself
+              <Cite href="https://s3.amazonaws.com/media.mediapost.com/uploads/NCS_Five_Keys_to_Advertising_Effectiveness_E-Book_08-23.pdf#page=3">
+                NCSolutions attributed 49 percent of incremental sales to creative quality in its 2023 analysis of consumer packaged goods advertising
               </Cite>{" "}
               (US data). A team that treats creative as a one-time design job and runs the same three images for months
               is leaving the largest lever untouched.
@@ -189,8 +188,8 @@ export default function MediaBuyingExpertiseB2bAdsAgencyArticle() {
           <div className="max-w-3xl space-y-5 text-lg leading-8 text-[#465163]">
             <p>
               Two numbers reframe how you should judge an agency. First, creative.{" "}
-              <Cite href="https://www.marketingcharts.com/advertising-trends-230468">
-                NCSolutions and Nielsen put roughly 49 percent of incremental sales down to the creative
+              <Cite href="https://s3.amazonaws.com/media.mediapost.com/uploads/NCS_Five_Keys_to_Advertising_Effectiveness_E-Book_08-23.pdf#page=3">
+                NCSolutions attributed 49 percent of incremental sales in its consumer packaged goods study to creative quality
               </Cite>
               , which means an agency without a real testing engine is under-using your biggest lever, no matter how good
               its targeting looks.
@@ -240,8 +239,8 @@ export default function MediaBuyingExpertiseB2bAdsAgencyArticle() {
     <BlogSection id="sources" title="Sources">
           <SourceList sources={[
             {
-                label: "Creative's Still the Biggest Driver of Sales (NCSolutions and Nielsen, ~49%) - Marketing Charts [US]",
-                href: "https://www.marketingcharts.com/advertising-trends-230468",
+                label: "Five Keys to Advertising Effectiveness, NCSolutions (2023)",
+                href: "https://s3.amazonaws.com/media.mediapost.com/uploads/NCS_Five_Keys_to_Advertising_Effectiveness_E-Book_08-23.pdf#page=3",
             },
             {
                 label: "Conversions API - Meta for Developers (official documentation)",

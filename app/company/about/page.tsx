@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { CTASection } from "@/components/CTASection";
 import { Hero } from "@/components/Hero";
 import { JsonLd } from "@/components/JsonLd";
 import { Section } from "@/components/Section";
 import { ServiceCard } from "@/components/ServiceCard";
 import { companyBeliefs } from "@/data/marketingPages";
-import { breadcrumbSchema, webPageSchema } from "@/lib/schema";
+import { breadcrumbSchema, founderPersonSchema, webPageSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
@@ -18,6 +19,7 @@ export const metadata: Metadata = pageMetadata({
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={founderPersonSchema()} />
       <JsonLd data={webPageSchema("/company/about", "About Done For You", "About page for Done For You.")} />
       <JsonLd
         data={breadcrumbSchema([
@@ -63,6 +65,12 @@ export default function AboutPage() {
             <ServiceCard key={item.title} {...item} index={index} />
           ))}
         </div>
+      </Section>
+
+      <Section tone="white" title="Work with us">
+        <p className="max-w-3xl text-base leading-7 text-[#465163]">
+          Interested in building campaigns, landing pages, or the systems that connect them to sales? See our <Link className="font-medium text-[#164E50] underline underline-offset-4" href="/company/careers">careers page</Link> for what to share when you introduce yourself.
+        </p>
       </Section>
 
       <CTASection
