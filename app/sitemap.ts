@@ -90,7 +90,7 @@ const routes: Route[] = [
     path: "/resources/blog/b2b-saas-lead-generation-india",
     changeFrequency: "monthly",
     priority: 0.65,
-    lastModified: "2026-10-18",
+    lastModified: "2026-12-03",
   },
   {
     path: "/resources/blog/interior-design-lead-generation-india",
