@@ -24,6 +24,7 @@ type BlogArticleProps = {
   relatedArticles?: Pick<BlogPost, "href" | "title" | "description">[];
   labels?: {
     byline?: ArticleBylineDisplay | null;
+    categoryEyebrow?: string;
     quickAnswer?: string | null;
     contents?: string;
     contentsNumberSuffix?: string;
@@ -32,6 +33,7 @@ type BlogArticleProps = {
     ctaEyebrow?: string | null;
     previousArticleLabel?: string;
     previousArticleTitle?: string;
+    nextArticleLabel?: string;
     nextArticleTitle?: string;
   };
   guideDownloadHref?: string;
@@ -91,9 +93,9 @@ export function BlogArticle({
             <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-sm text-[#5f6877]">
               <Link href="/resources/blog" className="transition hover:text-[#164E50]">DFY Journal</Link><span aria-hidden="true">/</span><span>{category}</span>
             </nav>
-            {next && <Link href={next.href} aria-label={`Next article: ${nextTitle}`} className="inline-flex min-h-10 items-center gap-2 text-sm font-medium text-[#164E50]">Next article <span aria-hidden="true">→</span></Link>}
+            {next && <Link href={next.href} aria-label={`Next article: ${nextTitle}`} className="inline-flex min-h-10 items-center gap-2 text-sm font-medium text-[#164E50]">{labels?.nextArticleLabel ?? "Next article"} <span aria-hidden="true">→</span></Link>}
           </div>
-          <p className="mt-10 text-xs font-medium uppercase tracking-[0.16em] text-[#164E50] sm:mt-12">{category} · DFY Journal</p>
+          <p className="mt-10 text-xs font-medium uppercase tracking-[0.16em] text-[#164E50] sm:mt-12">{labels?.categoryEyebrow ?? `${category} · DFY Journal`}</p>
           <h1 id="article-title" className="mt-4 max-w-[1000px] text-[clamp(2.35rem,5.3vw,4.25rem)] font-medium leading-[1.06] tracking-[-0.045em] text-[#111827]">{title}</h1>
           {showDescription && <p className="mt-6 max-w-[760px] text-lg leading-8 text-[#5f6877] sm:text-xl">{description}</p>}
           {labels?.byline !== null && <div className="mt-7"><ArticleByline published={published} updated={updated} display={labels?.byline} /></div>}
@@ -139,7 +141,7 @@ export function BlogArticle({
           ) : <Link href="/resources/blog" className="rounded-lg border border-[#dfe6df] p-5 text-[#164E50]">Browse all articles</Link>}
           {next ? (
             <Link href={next.href} className="rounded-lg border border-[#dfe6df] p-5 text-[#164E50]">
-              <span className="block text-xs uppercase tracking-widest text-[#5f6877]">Next article →</span>
+              <span className="block text-xs uppercase tracking-widest text-[#5f6877]">{labels?.nextArticleLabel ?? "Next article →"}</span>
               <span className="mt-2 block text-base leading-7">{nextTitle}</span>
             </Link>
           ) : <Link href="/resources/blog" className="rounded-lg border border-[#dfe6df] p-5 text-[#164E50]">Back to all articles</Link>}

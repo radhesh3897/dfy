@@ -36,7 +36,7 @@ const routes: Route[] = [
   // New editorial guides.
   { path: "/resources/blog/clinic-landing-page-conversion", changeFrequency: "monthly", priority: 0.65, lastModified: "2026-10-19" },
   { path: "/resources/blog/google-ads-search-terms-clinics", changeFrequency: "monthly", priority: 0.65, lastModified: "2026-12-03" },
-  { path: "/resources/blog/broad-phrase-exact-match-google-ads", changeFrequency: "monthly", priority: 0.65, lastModified: "2026-10-19" },
+  { path: "/resources/blog/broad-phrase-exact-match-google-ads", changeFrequency: "monthly", priority: 0.65, lastModified: "2026-12-03" },
   { path: "/resources/blog/whatsapp-business-api-tools-india", changeFrequency: "monthly", priority: 0.65, lastModified: "2026-12-03" },
 
   { path: "/resources/blog/google-ads-vs-meta-ads-clinics-india", changeFrequency: "monthly", priority: 0.65, lastModified: "2026-11-30" },

@@ -7,105 +7,212 @@ import { FAQ } from "@/components/FAQ";
 import { pageMetadata } from "@/lib/site";
 
 const path = "/resources/blog/broad-phrase-exact-match-google-ads";
-const title = "Broad Match vs Phrase and Exact Match in Google Ads: A Lead Generation Guide";
-const description = "Compare Google Ads broad, phrase and exact match for lead generation. Learn how intent, Smart Bidding, negatives and qualified conversion tracking affect your test.";
+const title = "Using Google Ads broad, phrase and exact match for lead generation";
+const description = "See how broad, phrase and exact match function. Consider the impact of search intent, Smart Bidding and negatives and how to effectively track quality in your testing.";
 const published = "2026-10-19";
-const updated = published;
-export const metadata: Metadata = pageMetadata({ title: "Google Ads Broad, Phrase and Exact Match", description, path });
-const contents = [{"id": "match-type-comparison", "label": "How do broad, phrase and exact match differ?"}, {"id": "intent-example", "label": "What does matching by meaning mean in practice?"}, {"id": "phrase-exact-use", "label": "When are phrase and exact match useful?"}, {"id": "broad-smart-bidding", "label": "When should you test broad match with Smart Bidding?"}, {"id": "negative-match", "label": "Do negative keywords work like positive match types?"}, {"id": "test-design", "label": "How should you compare match types fairly?"}, {"id": "quality-example", "label": "Why can a lower CPL still be the worse result?"}, {"id": "google-vs-meta", "label": "Is Google broad match the same as Meta broad targeting?"}, {"id": "faqs", "label": "Frequently asked questions"}, {"id": "sources", "label": "Sources and further reading"}];
-const faqs = [{"question": "Does exact match only show ads for the exact keyword?", "answer": "No. Positive exact match can include searches with the same meaning or intent. It is the narrowest of broad, phrase and exact, but it is not limited to one literal query."}, {"question": "Should every Google Ads account begin with phrase and exact?", "answer": "No. Choose the initial setup using the offer, query coverage, measurement readiness, bidding strategy and affordable test scope. Phrase and exact can be useful, but there is no mandatory progression that every account must follow."}, {"question": "Can broad match produce qualified B2B leads?", "answer": "It can, but that outcome needs measurement. Evaluate broad match with Smart Bidding, accurate conversion goals, relevant pages and negative-keyword review. Judge qualified outcomes and economics rather than lead count alone."}, {"question": "Are positive and negative exact match the same?", "answer": "No. Positive exact match uses meaning or intent. Negative exact excludes the specified query without extra words under its own exclusion rule; negatives do not inherit positive matching’s semantic expansion."}, {"question": "When should I decide a match-type test has worked?", "answer": "Decide after comparable cohorts have enough time to qualify and progress, using the budget and outcome rules agreed before the test. There is no universal number of days or leads that makes every result conclusive."}, {"question": "Is Google broad match the same as Meta broad targeting?", "answer": "No. Google Search match types concern eligible searches for keywords. Meta audience inputs concern whom ads may reach. Both require good measurement, but their settings and experiments are different."}];
-const sources = [{"label": "Google Ads Help: About keyword matching options", "href": "https://support.google.com/google-ads/answer/7478529?hl=en"}, {"label": "Google Ads Help: About Smart Bidding", "href": "https://support.google.com/google-ads/answer/6167140?hl=en"}, {"label": "Google Ads Help: About the search terms report", "href": "https://support.google.com/google-ads/answer/2472708?hl=en-GB"}, {"label": "Google Ads Help: About negative keywords", "href": "https://support.google.com/google-ads/answer/2453972?hl=en"}];
+const updated = "2026-12-03";
+export const metadata: Metadata = pageMetadata({ title, description, path });
+
+const contents = [
+  {"id": "match-type-comparison", "label": "Differences between broad, phrase and exact match"},
+  {"id": "intent-example", "label": "Semantics match"},
+  {"id": "phrase-exact-use", "label": "When to use phrase and exact match"},
+  {"id": "broad-smart-bidding", "label": "When to test broad match with Smart Bidding"},
+  {"id": "negative-match", "label": "Can negative keywords behave in the same way as positive match types?"},
+  {"id": "test-design", "label": "How to effectively test different match types"},
+  {"id": "quality-example", "label": "Why a lower CPL may not be best?"},
+  {"id": "google-vs-meta", "label": "Is Google broad match the same as Meta’s broad targeting?"},
+  {"id": "faqs", "label": "FAQs"},
+  {"id": "sources", "label": "References and additional resources"},
+];
+
+const faqs = [
+  {"question": "Does exact match only display ads for an exact keyword?", "answer": "No. Positive exact match can include searches with the same meaning or intent. It is the narrowest of broad, phrase and exact, but it is not limited to one literal query."},
+  {"question": "Should all Google Ads accounts initially use phrase and exact match?", "answer": "No. Choose the initial setup using the offer, query coverage, measurement readiness, bidding strategy and affordable test scope. Phrase and exact can be useful, but there is no mandatory progression that every account must follow."},
+  {"question": "Can broad match generate quality B2B leads?", "answer": "It can, but that outcome needs measurement. Evaluate broad match with Smart Bidding, accurate conversion goals, relevant pages and negative-keyword review. Judge qualified outcomes and economics rather than lead count alone."},
+  {"question": "Are positive and negative exact match identical?", "answer": "No. Positive exact match uses meaning or intent. Negative exact excludes the specified query without extra words under its own exclusion rule; negatives do not inherit positive matching’s semantic expansion."},
+  {"question": "When is it appropriate to conclude that a match type test has been successful?", "answer": "Decide after comparable cohorts have enough time to qualify and progress, using the budget and outcome rules agreed before the test. There is no universal number of days or leads that makes every result conclusive."},
+  {"question": "Is Google broad match the same as Meta’s broad targeting?", "answer": "No. Google Search match types concern eligible searches for keywords. Meta audience inputs concern whom ads may reach. Both require good measurement, but their settings and experiments are different."},
+];
+
+const sources = [
+  {"label": "Google Ads Help – Keyword match types", "href": "https://support.google.com/google-ads/answer/7478529?hl=en"},
+  {"label": "Google Ads Help – Smart Bidding", "href": "https://support.google.com/google-ads/answer/6167140?hl=en"},
+  {"label": "Google Ads Help – Search terms report", "href": "https://support.google.com/google-ads/answer/2472708?hl=en-GB"},
+  {"label": "Google Ads Help – Negative keywords", "href": "https://support.google.com/google-ads/answer/2453972?hl=en"},
+];
+
+const relatedArticles = [
+  {"href": "/resources/blog/google-ads-search-terms-clinics", "title": "Google Ads search terms – investigating clinic-related search terms and excluding unwanted terms", "description": "Investigate Search terms relating to clinic services, geography and appointments. Undertake this analysis with a worksheet, negative keywords and conversion measurement."},
+  {"href": "/resources/blog/qualified-leads-vs-cost-per-lead-b2b", "title": "Qualified Leads v Cost Per Lead (for B2B)", "description": "Understand CPL, CPQL and CAC. In addition to definitions and formulae, there is a rupee example and B2B report format to evaluate lead quality."},
+  {"href": "/resources/blog/broad-vs-interest-targeting-meta-ads", "title": "Choosing and testing broad or interest targeting", "description": "Consider service relevance, advertising, CRM and CPQL when deciding which Meta audience type to test. Recognise when it is appropriate to test interest and/or broad targeting."},
+];
+
 const articleLink = "font-medium text-[#164E50] underline decoration-[#CDEECD] underline-offset-4 transition hover:text-[#103D3F]";
+const articleList = "list-disc space-y-3 pl-6 marker:text-[#164E50]";
 
 export default function ArticlePage() {
   return (
-    <BlogArticle path={path} title={title} description={description} category={"Google Ads"} published={published} updated={updated}
-      summary={"Google Search broad match covers related searches, phrase match includes the keyword’s meaning, and exact match includes the same meaning or intent. Choose a setup using service fit, search terms, budget and reliable conversion measurement. Broad match should be evaluated with Smart Bidding; no match type guarantees qualified leads or replaces negative-keyword review."} contents={contents} faqs={faqs}
-      ctaTitle={"Review keyword coverage and conversion quality together"} ctaText={"DFY can assess your Search campaigns, landing pages and CRM feedback before expanding reach. Bring search-term data and qualification outcomes so the match-type decision reflects business results."}>
-      <BlogSection id="match-type-comparison" title={"How do broad, phrase and exact match differ?"}>
-        <p><Cite href={sources[0].href}>Google defines the three positive match types by related searches, meaning and intent</Cite>. The table describes eligibility; it does not promise that a particular ad will serve in an auction.</p>
-        <BlogComparisonTable caption={"Google Search positive keyword match types"} headers={["Type and syntax", "Coverage principle", "Lead-generation implication"]} rows={[["Broad: crm software", "Related searches, including ones without the keyword’s direct meaning", "Can discover demand beyond a manually specified phrase; needs strong conversion signals and review"], ["Phrase: \"crm software\"", "Searches including the meaning of the keyword, potentially implied or more specific", "Useful when you want a narrower service theme while retaining semantic variation"], ["Exact: [crm software]", "Searches with the same meaning or intent", "Narrowest of these types, but still not a literal-only query list"]]} />
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li>Broader positive match types encompass the coverage of narrower ones. Adding the same phrase and exact keyword beside a broad version is not required merely to access those searches.</li>
-          <li>Eligibility also depends on other campaign settings, negatives, policy approval, bidding and auction conditions. Match type is one input, not the whole campaign.</li>
-          <li>These definitions concern Google Search keywords. They do not describe Meta audience interests or every targeting mechanism in other Google campaign types.</li>
+    <BlogArticle
+      path={path}
+      title={title}
+      description={description}
+      category="Google Ads"
+      published={published}
+      updated={updated}
+      summary={"Google Search broad match includes semantically linked searches, phrase match covers a keyword’s semantics (and possibly more detailed versions) and exact match relates to equivalent semantics and/or search intent. Select based on service, keywords, budget and conversion measurement effectiveness. Smart Bidding can be applied to broad match. However, no match type will ensure that only quality leads are generated and it is still vital to analyse negative keywords."}
+      contents={contents}
+      faqs={faqs}
+      relatedArticles={relatedArticles}
+      labels={{
+        categoryEyebrow: "Google Ads | DFY Journal",
+        quickAnswer: "Quick take",
+        contents: "Use this resource",
+        exploreGuide: null,
+        relatedHeading: "Follow",
+        ctaEyebrow: "Contact Done For You",
+        previousArticleLabel: "Previous Article",
+        previousArticleTitle: "Google Ads search terms – investigating clinic-related search terms and excluding unwanted terms",
+        nextArticleLabel: "Next Article",
+        nextArticleTitle: "Top 10 follow up tools for WhatsApp Business API (India)",
+        byline: { author: "Radhesh Agrawal", role: "Founder, Done For You", publishedDate: "19/10/2026" },
+      }}
+      ctaTitle={"Keyword and conversion analysis"}
+      ctaText={"We can review your Search campaigns, websites and CRM conversions to advise on match type. Please provide search terms and quality enquiry data to ensure that match type aligns with business performance."}
+      ctaLabel={"Book a Call"}
+    >
+      <BlogSection id="match-type-comparison" title={"Differences between broad, phrase and exact match"}>
+        <p><Cite href={sources[0].href}>Google classifies positive Search match types</Cite> according to their semantic link, and search intent. Please note that this does not ensure Search ads will be included in auctions.</p>
+        <BlogComparisonTable
+          caption={"Positive match type for Search Keywords"}
+          headers={["Match Type and Syntax", "Definition", "Lead generation considerations"]}
+          rows={[
+            ["Broad: crm software", "Semantically related, not necessarily directly semantically related", "Allows exploration of wider search demand. Good conversion measurement and analysis are essential"],
+            ["Phrase: \"crm software\"", "Searches that include a keyword’s semantics (possibly in a more detailed form)", "Good for where a focused service area is desired, but with some semantic flexibility"],
+            ["Exact: [crm software]", "Searches with equivalent semantics and/or search intent", "While more focussed than phrase and broad match, still does not necessarily equate to an exact word match"],
+          ]}
+        />
+        <ul className={articleList}>
+          <li>Positive match types are hierarchical: broader match types include the search coverage of more focussed match types. It is not essential to include both phrase and exact match alongside broad match to gain the search coverage of all match types.</li>
+          <li>Other campaign settings, negatives and policy compliance will all also influence which searches are covered. Again, whilst match type is an influencing factor, it is not the sole determinant of a campaign.</li>
+          <li>Above relates specifically to Search match types. Meta audience interests and other Google campaign match types are not described here.</li>
         </ul>
       </BlogSection>
-      <BlogSection id="intent-example" title={"What does matching by meaning mean in practice?"}>
-        <p>Consider a service business advertising CRM implementation. These are illustrative intent judgements, not a prediction of Google’s matching decisions for a specific account.</p>
-        <BlogComparisonTable caption={"Illustrative searches for a CRM implementation service"} headers={["Query", "Business interpretation", "What to review"]} rows={[["CRM setup consultant", "May express the advertised implementation need", "Service fit, destination and qualified enquiry outcomes"], ["CRM software comparison", "May indicate software research rather than implementation hiring", "Whether the offer helps this buyer and whether later outcomes justify the spend"], ["CRM certification course", "May indicate training intent", "Exclude if training is outside the service campaign"], ["Free CRM template", "May indicate a different price point or requirement", "Investigate relevance before applying a broad exclusion"]]} />
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li>Do not decide quality from a keyword label alone. Someone searching for a consultant may still be outside your geography or budget.</li>
-          <li>Keep the landing page specific enough to explain the service, intended customer and next step. A relevant query sent to an unclear page can fail to convert.</li>
-          <li>Read the actual search terms and sales feedback together. <Cite href={sources[2].href}>The search terms report has privacy-related omissions</Cite>, so query-level visibility is not complete.</li>
+
+      <BlogSection id="intent-example" title={"Semantics match"}>
+        <p>If service-led, for example, and promoting CRM deployment, below are indicative interpretations of searches and areas to analyse:</p>
+        <BlogComparisonTable
+          labelledBy="intent-example-heading"
+          headers={["Search", "Interpretation", "Area for analysis"]}
+          rows={[
+            ["CRM setup consultant", "Potentially indicates a requirement for CRM deployment", "Service relevance, website and quality enquiry performance"],
+            ["CRM software", "Implies investigation into software, and not necessarily a desire to engage a deployment consultant", "Whether or not service is relevant. Furthermore, whether subsequent outcomes justify investment"],
+            ["CRM certification", "Implies training interest", "Filter out if training is not within the scope of the service being promoted"],
+            ["Free CRM template", "Perhaps suggests alternative pricing or requirements", "Analyse relevance and then add broad negative keywords accordingly"],
+          ]}
+        />
+        <ul className={articleList}>
+          <li>Whilst a keyword may seemingly denote good or bad quality, a searcher could be outside of your geographic area or price bracket.</li>
+          <li>Ensure your website is sufficiently focussed to convey service information, target market and next steps. Irrelevant search terms can fail to generate conversions if directed to an ill-fitting site.</li>
+          <li>Whilst analysing search terms, also consider sales analysis. However, note that the <Cite href={sources[2].href}>search terms report</Cite> lacks certain privacy related information so is not wholly representative.</li>
         </ul>
       </BlogSection>
-      <BlogSection id="phrase-exact-use" title={"When are phrase and exact match useful?"}>
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li><strong>A tightly defined offer:</strong> use narrower themes when adjacent meanings produce leads the business cannot serve.</li>
-          <li><strong>A constrained test:</strong> phrase or exact can help focus coverage while you validate a service page and lead handling. They do not guarantee a cheap or conclusive test.</li>
-          <li><strong>Specific intent analysis:</strong> separate important service themes when the distinction changes the ad, destination or business decision. Avoid splitting an account into tiny segments without a reason.</li>
-          <li><strong>Limited measurement confidence:</strong> fix conversion tracking before widening coverage. A narrower setup can reduce some exposure, but it cannot correct an event that counts spam as success.</li>
-          <li><strong>Ongoing relevance checks:</strong> review queries and negatives even with exact match. The word “exact” should not be interpreted as “only these literal characters”.</li>
+
+      <BlogSection id="phrase-exact-use" title={"When to use phrase and exact match"}>
+        <ul className={articleList}>
+          <li><strong>Focussed service</strong> – utilise more focussed match types where further semantic search terms generate leads that cannot be met.</li>
+          <li><strong>Focused testing</strong> – phrase or exact match can further define search coverage. This allows analysis of both service and lead management. However, this does not assure low cost or definitive test results.</li>
+          <li><strong>Focused search intent analysis</strong> – further sub-divide service areas where this impacts on advertising, website and/or business. Do not unnecessarily sub-divide an account.</li>
+          <li><strong>Limited conversion measurement confidence</strong> – optimise conversion measurement prior to broadening search coverage. Although a focussed match type may reduce search coverage, it is unable to rectify misclassification of spam as good quality conversion.</li>
+          <li><strong>Continual search term and negative keyword analysis</strong> – even with exact match, regularly reassess search terms and negatives. Despite ‘exact’, match should not be thought of as solely literal.</li>
         </ul>
-        <p>You do not need to follow a mandatory exact → phrase → broad sequence. Start with the setup that matches the service, measurement readiness and affordable test scope.</p>
+        <p>Although not essential, you do not need to strictly follow an exact match, then phrase match and finally broad match progression. Rather, pick a match type that is appropriate for your service, conversion measurement and test affordability.</p>
       </BlogSection>
-      <BlogSection id="broad-smart-bidding" title={"When should you test broad match with Smart Bidding?"}>
-        <p><Cite href={sources[0].href}>Google describes using Smart Bidding as critical with broad match</Cite>. <Cite href={sources[1].href}>Its Smart Bidding guidance emphasises accurate conversion data</Cite>. For a lead-generation business, the quality of the recorded goal therefore deserves attention before more reach.</p>
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li><strong>The business goal is clear:</strong> distinguish an enquiry, a qualified lead, an opportunity and a customer. Decide which event is suitable for optimisation and technically eligible to use.</li>
-          <li><strong>The signal is reliable:</strong> eliminate duplicate submissions, incorrect success events and obvious spam. Check that later CRM events can be attributed consistently where permitted.</li>
-          <li><strong>The signal is timely enough:</strong> understand the gap between the click, enquiry and qualification. Delayed or sparse outcomes can make interpretation and bidding harder.</li>
-          <li><strong>The offer and geography are ready:</strong> broader query coverage should still lead to a service the team can deliver in the locations it serves.</li>
-          <li><strong>The test is affordable:</strong> set a budget and review criteria the business can sustain through conversion lag. There is no universal number of leads or days that makes every account ready.</li>
+
+      <BlogSection id="broad-smart-bidding" title={"When to test broad match with Smart Bidding"}>
+        <p>Google stresses that <Cite href={sources[0].href}>Smart Bidding is highly important for broad match</Cite>. <Cite href={sources[1].href}>Good conversion measurement</Cite> is particularly highlighted. As a lead generating business, therefore, good quality measurement of your business objective should be analysed first, before increasing search coverage.</p>
+        <h3>{"Business objective"}</h3>
+        <p>Recognise the difference between enquiry, quality lead, prospect and customer. Establish which of these is optimisable and technically viable for optimisation.</p>
+        <h3>{"Good quality measurement"}</h3>
+        <p>Remove duplicate, erroneous and obviously poor quality conversions. Also, ensure that subsequent CRM related conversions can be consistently attributed (where possible).</p>
+        <h3>{"Appropriate timing"}</h3>
+        <p>Analyse the timings between a searcher clicking on an ad, then enquiring and qualifying. Poor or inconsistent conversion timing can complicate measurement and bidding.</p>
+        <h3>{"Suitable service and geography"}</h3>
+        <p>Despite increased search coverage, a business must still be able to provide its service in its service areas.</p>
+        <h3>{"Affordable testing"}</h3>
+        <p>Establish a budget. Alongside this, identify test analysis criteria that can be maintained given potential conversion timing delays. Again, there is no universal figure for the ideal number of leads and/or timescale for all accounts.</p>
+        <p>Should conversion measurement require development, initially consult our <Link href="/resources/blog/crm-tracking-setup-for-service-businesses" className={articleLink}>CRM conversion measurement guide</Link>. We also offer a <Link href="/services/crm-tracking-nurture" className={articleLink}>conversion and nurturing service</Link>. Greater form completions do not necessarily yield better training measurement data.</p>
+      </BlogSection>
+
+      <BlogSection id="negative-match" title={"Can negative keywords operate as positive match types?"}>
+        <p>No. Negative and positive match types are governed by <Cite href={sources[3].href}>differing Google guidelines</Cite>. Unlike positive match, negative Search match does not inherit semantic linking.</p>
+        <ul className={articleList}>
+          <li><strong>Negative broad</strong> – All negatives must be present, in any sequence.</li>
+          <li><strong>Negative phrase</strong> – The designated phrase must be in the same sequence. Additional words can also be in the search.</li>
+          <li><strong>Negative exact</strong> – Words must be in the nominated sequence and no extra words can be included.</li>
+          <li><strong>Variations</strong> – Negative match does not inherently extend to near-synonyms or alternative spellings. Therefore, add relevant variations and singular/plural words as necessary. Currently, Google automatically takes into account case and spelling errors.</li>
+          <li><strong>Coverage</strong> – Intentionally apply negatives at ad group, campaign and/or wider levels. Ensure that negatives do not prevent a service that is actually provided by another campaign.</li>
         </ul>
-        <p>If tracking needs work, begin with the <Link className={articleLink} href="/resources/blog/crm-tracking-setup-for-service-businesses">CRM tracking setup guide</Link> and <Link className={articleLink} href="/services/crm-tracking-nurture">DFY’s tracking and nurture service</Link>. More observed form fills are not necessarily better training data.</p>
+        <p>For instance, a broad negative keyword of ‘CRM jobs’ would block searches for ‘jobs using CRM’. However, a phrase negative keyword of ‘CRM jobs’ would not block this resequenced search term via phrase negative match. Refer to our <Link href="/resources/blog/google-ads-search-terms-clinics" className={articleLink}>search terms guide</Link> for an example negative match table and analysis.</p>
       </BlogSection>
-      <BlogSection id="negative-match" title={"Do negative keywords work like positive match types?"}>
-        <p>No. <Cite href={sources[3].href}>Google’s negative matching rules differ from the positive keyword rules</Cite>. A Search negative excludes queries; it does not inherit positive matching’s semantic expansion.</p>
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li><strong>Negative broad:</strong> all negative terms must occur, in any order, for the exclusion to apply.</li>
-          <li><strong>Negative phrase:</strong> the specified phrase must appear in the same order; the query can contain other words.</li>
-          <li><strong>Negative exact:</strong> the query must contain those terms in that order without extra words.</li>
-          <li><strong>Variants:</strong> negatives do not automatically cover close variants or synonyms. Add relevant alternatives and singular/plural forms as needed. Google’s current guidance accounts for casing and misspellings automatically.</li>
-          <li><strong>Scope:</strong> select ad-group, campaign or broader shared exclusions deliberately. Avoid blocking a service that another campaign actually offers.</li>
-        </ul>
-        <p>For example, a broad negative “CRM jobs” can exclude “jobs using CRM”, while the phrase negative “CRM jobs” would not exclude that reordered query by the phrase rule alone. Use the <Link className={articleLink} href="/resources/blog/google-ads-search-terms-clinics">clinic search-term guide</Link> for a worked negative-match table and review record.</p>
-      </BlogSection>
-      <BlogSection id="test-design" title={"How should you compare match types fairly?"}>
+
+      <BlogSection id="test-design" title={"How to effectively test match types"}>
         <ol className="list-decimal space-y-3 pl-6 marker:text-[#164E50]">
-          <li><strong>Write the hypothesis.</strong> For example: broad match with the same suitable Smart Bidding goal may find additional qualified demand at an acceptable media cost per qualified lead.</li>
-          <li><strong>Choose an appropriate experiment.</strong> Use an account experiment where supported or a clearly documented comparison. Simply running overlapping campaigns can introduce differences that make the result difficult to interpret.</li>
-          <li><strong>Keep major inputs comparable.</strong> Hold the service, geography, destination, conversion definitions and follow-up process consistent. Record unavoidable differences.</li>
-          <li><strong>Set decision and budget rules in advance.</strong> Define acceptable qualified-lead cost, operational capacity and stop conditions. Do not invent statistical certainty from a small sample.</li>
-          <li><strong>Allow for conversion lag.</strong> Compare enquiry cohorts with similar time to qualify and progress. Do not compare yesterday’s enquiries against last month’s completed sales.</li>
-          <li><strong>Inspect the trade-off.</strong> Check qualified volume, query relevance, media CPQL, opportunities and customers. Retain a broader setup only when its incremental outcomes justify the costs and workload.</li>
+          <li><strong>Formulate a theory.</strong> For example, that broad match (tested with suitable Smart Bidding) may uncover further quality lead search demand at an affordable cost per quality lead.</li>
+          <li><strong>Establish an appropriate test.</strong> This can be either an account test (if this is permissible) or clearly documented comparison testing. Running multiple campaigns can also introduce variables that hinder result analysis.</li>
+          <li><strong>Ensure key factors are similar.</strong> Maintain uniformity in service, geography, website and conversion measurement and nurturing. Note any differing elements.</li>
+          <li><strong>Pre-define business decision making and budgetary criteria.</strong> Include accepted cost per quality lead, business processing capability and stopping points. Avoid falsely attributing statistical significance to limited data.</li>
+          <li><strong>Consider conversion timing.</strong> Compare groups of enquiries that qualify and advance at around the same pace. Do not contrast enquiry groups from one day with sales achievement from last month.</li>
+          <li><strong>Assess value for money.</strong> Examine the numbers of quality leads, relevance of searches, media cost per quality lead (CPQL), prospects and customers. Continue with a broad match type only if the added value it provides justifies the associated costs and effort.</li>
         </ol>
       </BlogSection>
-      <BlogSection id="quality-example" title={"Why can a lower CPL still be the worse result?"}>
-        <p>Hypothetical comparison, not a client result or prediction: each setup spends ₹20,000 in media on comparable enquiry cohorts. The qualification rule and follow-up window are identical; agency and software fees are excluded.</p>
-        <BlogComparisonTable caption={"Illustrative match-type test economics"} headers={["Metric", "Narrower setup", "Broader setup"]} rows={[["Media spend", "₹20,000", "₹20,000"], ["Valid leads", "40", "80"], ["Qualified leads", "20", "16"], ["CPL: spend ÷ valid leads", "₹500", "₹250"], ["Qualification rate", "50%", "20%"], ["CPQL: spend ÷ qualified leads", "₹1,000", "₹1,250"]]} />
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li>The broader setup halves CPL in this example but produces fewer qualified leads at a higher CPQL. The match-type label does not explain why; query mix, page fit and feedback quality still need review.</li>
-          <li>The opposite outcome is also possible. The purpose of the test is to measure it rather than assume that broad or exact must win.</li>
-          <li>If qualified-lead volume is zero, CPQL is not calculable; report the spend and zero outcomes explicitly.</li>
-          <li>CPQL is not fully loaded customer acquisition cost. For the definitions and cost scope, see <Link className={articleLink} href="/resources/blog/qualified-leads-vs-cost-per-lead-b2b">qualified leads vs cost per lead</Link>.</li>
+
+      <BlogSection id="quality-example" title={"Why a lower CPL may not be best?"}>
+        <p>Below is a theoretical, not a client or predictive, comparison of two match types. Both utilise the same media budget of ₹20,000 and have identical qualification criteria and nurturing periods. Agency and software costs have been disregarded.</p>
+        <BlogComparisonTable
+          caption={"Theoretical match type testing data"}
+          headers={["", "Narrow match", "Broader match"]}
+          rows={[
+            ["Media cost", "₹20,000", "₹20,000"],
+            ["Valid Enquiries", "40", "80"],
+            ["Quality Enquiries", "20", "16"],
+            ["CPL (Media cost/valid enquiries)", "₹500", "₹250"],
+            ["Qualification %", "50%", "20%"],
+            ["CPQL (Media cost/quality enquiries)", "₹1,000", "₹1,250"],
+          ]}
+        />
+        <ul className={articleList}>
+          <li>Although the broader match type halves the cost per enquiry, it generates fewer quality leads and incurs a greater CPQL. The match type does not explain this. Further analysis of search terms, website relevance and conversion measurement is still necessary.</li>
+          <li>Conversely, this may also arise. Again, the aim of testing is to establish this, rather than to pre-assume that broad or exact match will be most effective.</li>
+          <li>If no quality enquiries are generated, then CPQL cannot be calculated. Explicitly state both media cost and zero quality enquiry figures.</li>
+          <li>Bear in mind that CPQL does not wholly represent customer acquisition cost. See <Link href="/resources/blog/qualified-leads-vs-cost-per-lead-b2b" className={articleLink}>‘quality enquiry’ and ‘cost per lead’</Link> for definitions and cost considerations.</li>
         </ul>
       </BlogSection>
-      <BlogSection id="google-vs-meta" title={"Is Google broad match the same as Meta broad targeting?"}>
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li><strong>Google Search:</strong> keyword match types help decide which searches can be eligible for an ad.</li>
-          <li><strong>Meta:</strong> audience inputs and delivery settings concern whom the system may reach while people use Meta’s platforms.</li>
-          <li><strong>Shared measurement discipline:</strong> both need a useful offer, a working conversion path and feedback about lead quality.</li>
-          <li><strong>Different test mechanics:</strong> do not transfer a rigid interest-first rule to Search keywords or assume that removing interests equals changing a keyword to broad match.</li>
+
+      <BlogSection id="google-vs-meta" title={"Is Google broad match equivalent to Meta’s broad targeting?"}>
+        <h3>{"Google Search"}</h3>
+        <p>Keyword match types determine what search terms can be covered by a Search ad.</p>
+        <h3>{"Meta"}</h3>
+        <p>Meta audience and delivery settings relate to who Meta’s platforms can seek to engage with.</p>
+        <h3>{"Both require"}</h3>
+        <ul className={articleList}>
+          <li>Good service</li>
+          <li>Effective conversion measurement</li>
+          <li>Analysis of quality of leads.</li>
         </ul>
-        <p>Read <Link className={articleLink} href="/resources/blog/broad-vs-interest-targeting-meta-ads">broad vs interest targeting on Meta</Link> for the audience question, or <Link className={articleLink} href="/resources/blog/meta-ads-vs-google-ads-b2b-india">Meta Ads vs Google Ads</Link> for channel choice. <Link className={articleLink} href="/services/google-ads">DFY’s Google Ads work</Link> connects keyword coverage to pages, tracking and sales feedback.</p>
+        <h3>{"Testing approaches differ"}</h3>
+        <p>Do not directly transpose a strict ‘interests first’ approach to Search keywords. Similarly, do not assume that deselecting interests is analogous to switching to broad match.</p>
+        <p>Refer to <Link href="/resources/blog/broad-vs-interest-targeting-meta-ads" className={articleLink}>‘audience targeting’</Link> on Meta for advice on audience types. Or, for information on selecting between Meta and Google Ads, see <Link href="/resources/blog/meta-ads-vs-google-ads-b2b-india" className={articleLink}>‘Meta Ads versus Google Ads’</Link>. Our <Link href="/services/google-ads" className={articleLink}>Google Ads services</Link> link match types to websites, analyse conversions and advise on nurturing.</p>
       </BlogSection>
-      <BlogSection id="faqs" title="Frequently asked questions"><FAQ faqs={faqs} />
-        </BlogSection>
-      <BlogSection id="sources" title="Sources and further reading"><p>Official references support the platform rules and product descriptions. Decision frameworks are editorial guidance; worked examples are hypothetical. Features and pricing should be checked again before purchase or launch.</p>
+
+      <BlogSection id="faqs" title={"FAQs"}>
+        <FAQ faqs={faqs} />
+      </BlogSection>
+
+      <BlogSection id="sources" title={"References and additional resources"}>
+        <p>Reference material underpins Google’s guidelines and product information. Editorial resources provide testing advice. Examples are theoretical. Always verify features and costs prior to buying or deploying solutions.</p>
         <SourceList sources={sources} />
-        </BlogSection>
+      </BlogSection>
     </BlogArticle>
   );
 }
