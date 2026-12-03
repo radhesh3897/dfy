@@ -35,6 +35,7 @@ type BlogArticleProps = {
     previousArticleTitle?: string;
     nextArticleLabel?: string;
     nextArticleTitle?: string;
+    allArticlesLabel?: string;
   };
   guideDownloadHref?: string;
   ctaTitle?: string | null;
@@ -144,7 +145,7 @@ export function BlogArticle({
               <span className="block text-xs uppercase tracking-widest text-[#5f6877]">{labels?.nextArticleLabel ?? "Next article →"}</span>
               <span className="mt-2 block text-base leading-7">{nextTitle}</span>
             </Link>
-          ) : <Link href="/resources/blog" className="rounded-lg border border-[#dfe6df] p-5 text-[#164E50]">Back to all articles</Link>}
+          ) : <Link href="/resources/blog" className="rounded-lg border border-[#dfe6df] p-5 text-[#164E50]">{labels?.allArticlesLabel ?? "Back to all articles"}</Link>}
         </nav>
       </article>
     </>
