@@ -21,7 +21,7 @@ const routes: Route[] = [
   { path: "/services/google-ads", changeFrequency: "monthly", priority: 0.85 },
   { path: "/services/b2b-meta-ads-agency", changeFrequency: "monthly", priority: 0.84, lastModified: "2026-12-03" },
   { path: "/services/crm-tracking-nurture", changeFrequency: "monthly", priority: 0.82 },
-  { path: "/services/landing-page-cro", changeFrequency: "monthly", priority: 0.82 },
+  { path: "/services/landing-page-cro", changeFrequency: "monthly", priority: 0.82, lastModified: "2026-11-30" },
   { path: "/services/edtech-lead-generation", changeFrequency: "monthly", priority: 0.8, lastModified: "2026-12-03" },
   { path: "/services/gym-lead-generation", changeFrequency: "monthly", priority: 0.8, lastModified: "2026-12-03" },
   { path: "/services/clinic-lead-generation", changeFrequency: "monthly", priority: 0.8, lastModified: "2026-12-03" },
