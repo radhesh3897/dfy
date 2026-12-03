@@ -13,6 +13,7 @@ export type ArticleBylineDisplay = {
   publishedDate: string;
   publishedLabel?: string;
   updatedDate?: string;
+  updatedDateTime?: string;
   updatedLabel?: string;
 };
 
@@ -23,7 +24,8 @@ type ArticleBylineProps = {
 };
 
 export function ArticleByline({ published, updated, display }: ArticleBylineProps) {
-  const showUpdated = updated && updated !== published;
+  const displayedUpdate = display?.updatedDateTime ?? updated;
+  const showUpdated = displayedUpdate && displayedUpdate !== published;
 
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-[#e1e5ec] pb-5 text-sm text-[#5f6877]">
@@ -38,7 +40,7 @@ export function ArticleByline({ published, updated, display }: ArticleBylineProp
         <>
           <span aria-hidden="true">·</span>
           <span>
-            {display?.updatedLabel ?? "Updated"} <time dateTime={updated}>{display?.updatedDate ?? formatDate(updated)}</time>
+            {display?.updatedLabel ?? "Updated"} <time dateTime={displayedUpdate}>{display?.updatedDate ?? formatDate(displayedUpdate)}</time>
           </span>
         </>
       )}

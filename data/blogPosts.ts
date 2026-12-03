@@ -73,13 +73,13 @@ export const blogPosts: BlogPost[] = [
     updated: "2026-10-18",
   },
   {
-    title: "CRM-Based Optimization: Optimize on SQLs, Not Form Fills",
+    title: "CRM Based Meta Ads Optimisation – Why agencies should focus on sales not leads",
     description:
-      "CRM optimization for Meta ads means feeding sales outcomes back so the algorithm finds buyers, not form fillers. Why it works and how to set it up.",
+      "Meta ads can be optimised based on sales. Rather than maximising form fills, the algorithm identifies who is likely to buy. Here is why and how.",
     href: "/resources/blog/crm-based-optimization-meta-ads-b2b",
     category: "CRM & tracking",
     date: "2026-06-27",
-    updated: "2026-10-18",
+    updated: "2026-12-03",
   },
   {
     title: "How to Evaluate a Marketing Agency's Case Studies",
