@@ -2,100 +2,189 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BlogArticle, BlogSection } from "@/components/BlogArticle";
 import { BlogComparisonTable } from "@/components/BlogComparisonTable";
-import { Cite, SourceList } from "@/components/Citations";
+import { Cite } from "@/components/Citations";
 import { FAQ } from "@/components/FAQ";
 import { pageMetadata } from "@/lib/site";
 
 const path = "/resources/blog/google-ads-search-terms-clinics";
-const title = "Google Ads Search Terms for Clinics: Find Appointment Intent and Cut Irrelevant Clicks";
-const description = "Review clinic Google Ads search terms by service, location and appointment intent. Use a dental query worksheet, negative-match examples and booking outcomes.";
+const title = "Google Ads search terms – analysing clinic related searches and filtering unrequired searches";
+const description = "Analyse search terms for a clinic by service, location and appointment purpose. Analyse alongside a worksheet, negative keywords and conversion data.";
 const published = "2026-10-19";
-const updated = published;
-export const metadata: Metadata = pageMetadata({ title: "Google Ads Search Terms for Clinics", description, path });
-const contents = [{"id": "terms-vs-keywords", "label": "What is the difference between a search term and a keyword?"}, {"id": "appointment-intent", "label": "Which signals suggest appointment intent for a clinic?"}, {"id": "query-worksheet", "label": "How would you review common dental-clinic queries?"}, {"id": "negative-keywords", "label": "How should clinics use negative keywords without blocking useful searches?"}, {"id": "page-and-ad", "label": "What should happen when the query is relevant but leads do not book?"}, {"id": "review-cadence", "label": "How often should you review clinic search terms?"}, {"id": "measurement-worksheet", "label": "What should your search-term review sheet contain?"}, {"id": "faqs", "label": "Frequently asked questions"}, {"id": "sources", "label": "Sources and further reading"}];
-const faqs = [{"question": "Are clinic search terms the same as keywords?", "answer": "No. A search term is what a person searched for; a keyword is an advertiser’s targeting input. The search terms report helps reveal whether eligible searches match the clinic’s service, geography and appointment goal."}, {"question": "Should a clinic exclude every query containing cost?", "answer": "No. Cost queries may come from people evaluating a real appointment or treatment. Review service fit, useful page information and later booking outcomes before deciding to exclude them."}, {"question": "Does exact match prevent irrelevant searches?", "answer": "No. Positive exact match can include searches with the same meaning or intent. Review actual search terms, negative keywords, location settings and appointment outcomes even when using exact match."}, {"question": "Why can I not see every search in the report?", "answer": "Google omits some queries that do not meet its activity thresholds to protect privacy. Treat the report as partial query-level evidence and examine aggregate campaign performance alongside the visible terms."}, {"question": "Should a clinic use one shared negative list everywhere?", "answer": "Only when every exclusion is appropriate for every campaign using it. A recruitment or training term may be irrelevant to appointment ads but relevant to a separate service campaign. Check scope and conflicts before applying a shared list."}];
-const sources = [{"label": "Google Ads Help: About the search terms report", "href": "https://support.google.com/google-ads/answer/2472708?hl=en-GB"}, {"label": "Google Ads Help: About negative keywords", "href": "https://support.google.com/google-ads/answer/2453972?hl=en"}, {"label": "Google Ads Help: About keyword matching options", "href": "https://support.google.com/google-ads/answer/7478529?hl=en"}];
+
+export const metadata: Metadata = pageMetadata({ title, description, path });
+
+const contents = [
+  { id: "appointment-intent", label: "What indicates a search is appointment related?" },
+  { id: "query-worksheet", label: "How to analyse common clinic search terms" },
+  { id: "negative-keywords", label: "How should clinics implement negative keywords without incorrectly filtering?" },
+  { id: "page-and-ad", label: "What action to take if search terms are relevant but do not convert?" },
+  { id: "review-cadence", label: "How frequently should clinic search terms be analysed?" },
+  { id: "measurement-worksheet", label: "What to include in your search terms analysis sheet?" },
+  { id: "faqs", label: "Common questions" },
+];
+
+const searchTermRows = [
+  ["dental clinic near me", "Search likely to find nearby clinic", "Investigate following analysis of location, page and conversion data"],
+  ["dentist jobs Pune", "Job seeking", "Filter from appointment focused campaign if not relevant to your recruitment activity"],
+  ["dental course after 12th", "Study", "Filter if clinic is not advertising study provision"],
+  ["dental implant cost Pune", "Service and cost information", "Investigate if service includes dental implants. Provide suitable background information on both consultation and cost"],
+  ["emergency dentist open now", "Urgent appointment", "Only advertise if clinic can indeed respond immediately to such searches"],
+  ["dental clinic other city", "Potentially incorrectly located", "Analyse service area and location settings prior to investigation"],
+];
+
+const negativeKeywordRows = [
+  ["Broad negative\ndentist jobs", "Any sequence of the keyword pair", "dentist vacancy Pune (lacks the word ‘jobs’)"],
+  ["Phrase negative\n\"dentist jobs\"", "Keyword pair in this sequence", "dentist vacancy Pune (phrase not in sequence)"],
+  ["Exact negative\n[dentist jobs]", "Complete match", "dentist jobs Pune (supplemental words also present)"],
+];
+
+const reviewSheetRows = [
+  ["Search term/keyword/match type", "Distinguishes between searches and keywords", "Enables analysis of relevance"],
+  ["Campaign/ad group/location/page", "Identifies where search terms were analysed", "Allows service and/or page related issues to be addressed"],
+  ["Cost/valid search terms/conversions", "Links expenditure to conversions", "Enables assessment of beneficial acquisition (as opposed to click based) activity"],
+  ["Analysis type, action and negative keyword level", "Describes why decisions were taken", "Enables negative keyword analysis within context"],
+  ["Date ranges and timeframe", "Displays data age", "Prevents comparison between recently analysed and older data"],
+];
+
+const faqs = [
+  {
+    question: "Is a clinic’s search term list equivalent to its keyword list?",
+    answer: "No. Whilst a search term is a search which has been undertaken, a keyword is a word or phrase used by an advertiser for targeting purposes. The search terms report can therefore assist in analysing whether permitted searches are relevant to a clinic’s service, location and appointment purpose.",
+  },
+  {
+    question: "Should a clinic filter all cost related search terms?",
+    answer: "No. Cost related search terms may originate from individuals analysing whether they can afford an appointment or treatment. Analyse service relevance, suitable page information and then conversion data to determine whether to filter such search terms.",
+  },
+  {
+    question: "Can exact match prevent access to inappropriate search terms?",
+    answer: "No. Good exact match can also recognise searches which are semantically or in purpose, similar. Again, analyse search terms, negative keywords, locations and conversions even if exact match is being used.",
+  },
+  {
+    question: "Why am I unable to view all search terms?",
+    answer: "Google does not display all search terms due to its minimum activity criteria – again for privacy reasons. Use the search terms report as indicative data. In addition, analyse campaign wide data to further inform analysis.",
+  },
+  {
+    question: "Should a clinic have a general negative keyword list?",
+    answer: "Yes, but only where all negative keywords are suitable for all campaigns to which they are applied. For example, job and/or study related keywords may not be relevant to appointment focussed advertising. However, they may be appropriate for a service focussed campaign. Analyse both negative keyword relevance and potential issues before implementing a general list.",
+  },
+];
+
+const searchTermsHelp = "https://support.google.com/google-ads/answer/2472708?hl=en-GB";
+const negativeKeywordsHelp = "https://support.google.com/google-ads/answer/2453972?hl=en";
 const articleLink = "font-medium text-[#164E50] underline decoration-[#CDEECD] underline-offset-4 transition hover:text-[#103D3F]";
+const articleList = "list-disc space-y-3 pl-6 marker:text-[#164E50]";
 
 export default function ArticlePage() {
   return (
-    <BlogArticle path={path} title={title} description={description} category={"Google Ads"} published={published} updated={updated}
-      summary={"Review clinic search terms by the service requested, location, appointment intent and the destination page. Exclude clearly irrelevant searches, but investigate cost or treatment-research queries before blocking them. Use valid enquiries and confirmed appointments to judge value; a keyword match type or a high click-through rate does not prove patient intent."} contents={contents} faqs={faqs}
-      ctaTitle={"Connect your search terms to real appointment outcomes"} ctaText={"DFY can review query relevance, negative keywords, destination pages and enquiry tracking with your clinic. Bring the search terms report and booking outcomes so the recommendations address both traffic and follow-up."}>
-      <BlogSection id="terms-vs-keywords" title={"What is the difference between a search term and a keyword?"}>
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li><strong>Search term:</strong> the words a person entered into Google. “Dental clinic near Baner” is an illustrative query.</li>
-          <li><strong>Keyword:</strong> an advertiser’s input that helps determine eligible searches. A keyword such as “dental clinic Pune” can match searches beyond those literal words, depending on match type and intent.</li>
-          <li><strong>Why the distinction matters:</strong> a sensible keyword list can still attract searches that do not fit the clinic. Review what people searched, rather than judging only the advertiser’s chosen wording.</li>
-          <li><strong>Report limitation:</strong> <Cite href={sources[0].href}>Google omits some lower-activity queries from the search terms report for privacy</Cite>. The visible rows are useful evidence, not a complete transcript of every search.</li>
+    <BlogArticle
+      path={path}
+      title={title}
+      description={description}
+      category="Google Ads"
+      published={published}
+      updated="2026-12-03"
+      summary={"Analyse search terms in relation to service, location and purpose. Although you should avoid unneeded searches, analyse cost and/or information searches before deciding whether to filter them. Assess quality by analysing valid searches and conversions. A good keyword selection cannot guarantee that a search term is necessarily suitable for your clinic. So analyse search terms rather than just keywords."}
+      contents={contents}
+      faqs={faqs}
+      labels={{
+        quickAnswer: "Executive summary",
+        exploreGuide: null,
+        byline: {
+          author: "Radhesh Agrawal",
+          role: "Done For You founder",
+          publishedLabel: "Published:",
+          publishedDate: "19th October 2026",
+        },
+      }}
+      ctaTitle={null}
+    >
+      <div id="terms-vs-keywords" className="scroll-mt-36 space-y-5 border-b border-[#dfe6df] pb-9 text-[17px] leading-8 text-[#465163] sm:pb-12 sm:text-lg">
+        <p className="rounded-xl border-l-4 border-[#88DE7B] bg-[#EEF8EE] px-5 py-4 text-base leading-7 text-[#164E50]"><strong>Important note</strong> – Due to privacy concerns, <Cite href={searchTermsHelp}>Google does not always show all search terms in the search terms report</Cite>. Therefore, although the displayed search terms can be informative, they will not necessarily represent an exhaustive list.</p>
+        <p>Within your Google Ads account, analyse search terms. Include a suitable timescale and ensure that you also analyse campaign, ad group, keyword and cost and conversion data. Although the headings within Google Ads can differ, the aim is to analyse a search term and its resulting page and conversion.</p>
+      </div>
+
+      <BlogSection id={contents[0].id} title={contents[0].label}>
+        <ul className={articleList}>
+          <li><strong>Service relevance</strong> – Does the search relate to a service or service element which your clinic does, or does it presume that such a service is undertaken? Do not presume that such a service is available just because it is associated with your clinic.</li>
+          <li><strong>Location relevance</strong> – Is your clinic suitably located for the individual’s probable need? Analyse both location and named locations in search terms.</li>
+          <li><strong>Appointment relevance</strong> – Search terms including the words clinic, appointment, consultation and doctor may reflect someone’s inclination to make contact. However, this is not a definite indicator that an appointment will then be made.</li>
+          <li><strong>Time relevance</strong> – Should the search express urgency, an appropriate page and staff must be available to deal with the situation immediately.</li>
+          <li><strong>Conversion analysis</strong> – Compare valid searches, conversions and attendances (where possible). Again, avoid analysing confidential health data from Google Ads. Alongside analysing the appointment process, analyse overall conversion data.</li>
         </ul>
-        <p>Start in the account’s search terms report, set a meaningful date range and include the available campaign, ad group, matched keyword, cost and conversion columns. Navigation labels can change; the task is to connect the actual query to its destination and outcome.</p>
+        <p>Although a cost search could display serious interest in a service or treatment, and information searches may need pertinent data to enable an appointment to be requested, analyse search terms in relation to your clinic’s service and campaign aims. Not all non-converting search terms should be assumed to be unhelpful.</p>
       </BlogSection>
-      <BlogSection id="appointment-intent" title={"Which signals suggest appointment intent for a clinic?"}>
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li><strong>Service fit:</strong> does the query describe a consultation or service the clinic actually offers? Do not assume that a related treatment is available.</li>
-          <li><strong>Location fit:</strong> is the clinic accessible for the person’s likely requirement? Check geographic settings as well as place names in queries.</li>
-          <li><strong>Action intent:</strong> clinic, appointment, consultation, doctor and location terms can suggest a contact decision, but none guarantees that the person will book.</li>
-          <li><strong>Timing fit:</strong> a query asking for immediate or emergency availability needs a destination and staffed response that can fulfil that promise.</li>
-          <li><strong>Outcome evidence:</strong> compare valid enquiries, confirmed bookings and attendance where attribution is reliable. Use appointment logistics and aggregate outcomes, not sensitive medical notes in advertising reports.</li>
-        </ul>
-        <p>A cost query may be a serious buyer checking affordability. A research query may need useful information before an appointment request. Classify each against the clinic’s actual service and campaign goal instead of treating every non-booking phrase as waste.</p>
-      </BlogSection>
-      <BlogSection id="query-worksheet" title={"How would you review common dental-clinic queries?"}>
-        <p>Illustrative queries only: these are not taken from a DFY client account and do not represent guaranteed keyword matches. The worksheet shows how to make a decision once a query appears.</p>
-        <BlogComparisonTable caption={"Illustrative dental search-term review worksheet"} headers={["Search term", "Initial reading", "Decision to investigate"]} rows={[["dental clinic near me", "Likely local clinic discovery", "Check served geography, destination and booking outcomes"], ["dentist jobs Pune", "Employment intent", "Exclude from an appointment campaign if hiring is out of scope"], ["dental course after 12th", "Education intent", "Exclude if the clinic is not advertising training"], ["dental implant cost Pune", "Service and price research", "Keep for review if implants are offered; provide accurate consultation and pricing context"], ["emergency dentist open now", "Urgent availability", "Advertise only if the clinic can provide the promised response now"], ["dental clinic in another city", "Possible geography mismatch", "Check service area and location settings before deciding"]]} />
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li>Add a reason, owner and review date to each decision. A negative keyword without context can quietly block a later service campaign.</li>
-          <li>Use lost reasons from reception to distinguish wrong-service enquiries from valid enquiries that received no response.</li>
-          <li>Check the destination: an implant-cost query sent to a generic homepage may reveal a page mismatch rather than a worthless query.</li>
-          <li>Keep evidence at the appropriate level. Very small query samples cannot reliably establish a conversion rate; aggregate sensible intent groups when useful.</li>
+
+      <BlogSection id={contents[1].id} title={contents[1].label}>
+        <p><strong>Note</strong> – These are example search terms only. They are not drawn from a client’s Google Ads account and so cannot be guaranteed to correlate to keywords. The worksheet demonstrates how to analyse a search term.</p>
+        <BlogComparisonTable
+          caption={"Example clinic search terms analysis worksheet"}
+          headers={["Search term", "First analysis", "Investigation decision"]}
+          rows={searchTermRows}
+        />
+        <ul className={articleList}>
+          <li>Attach a reason to each analysis decision, along with details of who undertook the analysis and when. Without added context, negative keywords can inadvertently filter future service related campaigns.</li>
+          <li>Compare the invalid service search terms identified through reception data with valid search terms that did not convert, in order to analyse why certain searches did not convert.</li>
+          <li>Analyse pages – Even if a search term such as ‘dental implant cost’ was analysed and found to have been directed to a generic page, this may highlight incorrect page relevance rather than an unhelpful search term.</li>
+          <li>Analyse at the right level. Small search term samples are unlikely to provide reliable conversion data. Where relevant, analyse like search terms together.</li>
         </ul>
       </BlogSection>
-      <BlogSection id="negative-keywords" title={"How should clinics use negative keywords without blocking useful searches?"}>
-        <p><Cite href={sources[1].href}>Negative keywords use their own broad, phrase and exact matching rules</Cite>. The examples below assume a Search appointment campaign that does not recruit dentists. They illustrate exclusions, not a recommended account-wide list.</p>
-        <BlogComparisonTable caption={"Negative keyword match examples for a clinic Search campaign"} headers={["Negative input", "What it can block", "What it would not block by that rule alone"]} rows={[["Broad negative: dentist jobs", "jobs for dentist in Pune — both terms occur in any order", "dentist vacancy Pune — jobs is absent"], ["Phrase negative: \"dentist jobs\"", "dentist jobs in Pune — the phrase is in the same order", "jobs for dentist in Pune — the phrase is not together"], ["Exact negative: [dentist jobs]", "dentist jobs — the whole query matches", "dentist jobs Pune — extra words are present"]]} />
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li><strong>Choose scope deliberately.</strong> Use an ad-group, campaign or shared/account-level exclusion only when that scope is correct. An education exclusion for appointment ads may be wrong for a separate training campaign.</li>
-          <li><strong>Handle variants carefully.</strong> Google says negatives do not expand to close variants or related meanings. Add needed synonyms and singular/plural variants; casing and misspellings are automatically accounted for under its current guidance.</li>
-          <li><strong>Avoid blunt exclusions.</strong> A broad negative such as “cost” or “price” can remove useful affordability searches. Inspect actual relevance and outcomes first.</li>
-          <li><strong>Record the change.</strong> Keep the excluded query, negative wording, match type, scope and reason so another reviewer can understand or reverse it.</li>
-          <li><strong>Check conflicts.</strong> Before applying a shared list, confirm it does not exclude the clinic’s own name, advertised services or relevant location searches.</li>
+
+      <BlogSection id={contents[2].id} title={contents[2].label}>
+        <p><Cite href={negativeKeywordsHelp}>Negative keywords operate according to broad, phrase and exact match rules</Cite>. Below are examples of negative keywords for a Search appointment focussed campaign. Please note that this is not representative of a clinic’s ideal negative keyword selection. It is for demonstration purposes only and assumes that the clinic is not recruiting dentists.</p>
+        <div className="[&_tbody_th]:whitespace-pre-line">
+          <BlogComparisonTable
+            caption={"Examples of negative keywords for a clinic’s Search campaign"}
+            headers={["Negative keyword", "Will filter", "Will NOT filter"]}
+            rows={negativeKeywordRows}
+          />
+        </div>
+        <ul className={articleList}>
+          <li>Only apply negative keywords at ad group, campaign and/or account level where this is correct. A negative keyword relating to study may incorrectly filter appointment focussed advertising. However, it may be appropriate for a study focussed campaign.</li>
+          <li>Be discerning. Although Google states that it does not generalise or associate negative keywords, add relevant alternative keywords. Also include both singular and plural versions of key words. Case and spelling variations are automatically recognised in line with current Google guidelines.</li>
+          <li>Avoid over-filtering. Broad negative keywords such as ‘cost’ and ‘price’ can erroneously filter out beneficial searches relating to cost. Firstly analyse relevance and conversion data.</li>
+          <li>Log decisions. Details should include the search term, negative keyword, match type and level at which the negative keyword was applied. Added context will allow another analyst to, or enable you to, revisit decisions.</li>
+          <li>Ensure there are no unwanted filters. Prior to implementing a general negative keyword list, confirm that it does not incidentally filter your clinic’s name, service provision and/or location related search terms.</li>
         </ul>
       </BlogSection>
-      <BlogSection id="page-and-ad" title={"What should happen when the query is relevant but leads do not book?"}>
+
+      <BlogSection id={contents[3].id} title={contents[3].label}>
         <ol className="list-decimal space-y-3 pl-6 marker:text-[#164E50]">
-          <li><strong>Check the ad promise.</strong> Verify the advertised service, doctor, fee statement and available hours. A misleading promise can attract clicks that the clinic cannot convert.</li>
-          <li><strong>Check the destination.</strong> Show the requested service and real locality, a clear appointment route and information about confirmation. Use the <Link className={articleLink} href="/resources/blog/clinic-landing-page-conversion">clinic landing-page guide</Link> to review the complete page.</li>
-          <li><strong>Check technical delivery.</strong> Submit a controlled test request and verify that the correct reception team receives it. Count success only after the form actually succeeds.</li>
-          <li><strong>Check reception follow-up.</strong> Review contact attempts, time to response and whether suitable slots were available. Do not label an unanswered enquiry as an unsuitable patient.</li>
-          <li><strong>Check the measurement.</strong> A call click is not necessarily a completed call, and a form request is not an attended consultation. Keep those events separate.</li>
+          <li><strong>Confirm advertising details.</strong> Ensure that the service, doctor and price and opening times information shown is accurate. Incorrect advertising can cause people to click on an advertisement, but your clinic may then be unable to convert this traffic.</li>
+          <li><strong>Analyse pages.</strong> Clearly display relevant service and true location information. Display a simple appointment process and details of how conversions are confirmed. Refer to our <Link href="/resources/blog/clinic-landing-page-conversion" className={articleLink}>clinic landing page guide</Link> for further analysis of pages.</li>
+          <li><strong>Investigate digital functionality.</strong> Send a controlled test search and confirm that the appropriate reception staff are receiving it. Only recognise a successful form submission.</li>
+          <li><strong>Investigate reception activity.</strong> Analyse reception contacting, response speed and appointment availability. Remember that the failure to respond to an enquiry does not automatically indicate that the person is not a suitable patient.</li>
+          <li><strong>Investigate data.</strong> Remember that although a search term can cause a call to be initiated, this does not necessarily mean that the call was successfully completed. Similarly, a form request does not always equate to a face-to-face consultation. Analyse these activities separately.</li>
         </ol>
-        <p>Use <Link className={articleLink} href="/services/clinic-lead-generation">clinic lead generation</Link> and <Link className={articleLink} href="/services/google-ads">Google Ads management</Link> as parts of the same acquisition journey. Changing keywords cannot repair every booking problem.</p>
+        <p>Treat <Link href="/services/clinic-lead-generation" className={articleLink}>clinic lead creation</Link> and <Link href="/services/google-ads" className={articleLink}>Google Ads</Link> as integrated elements of your clinic’s acquisition strategy. However, alterations to keywords will not resolve all conversion problems.</p>
       </BlogSection>
-      <BlogSection id="review-cadence" title={"How often should you review clinic search terms?"}>
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li><strong>During a new launch or major change:</strong> check as spending accumulates, often daily or every few days when the budget makes an irrelevant query costly. This is an operational starting point, not a platform requirement.</li>
-          <li><strong>In a stable campaign:</strong> choose a recurring review frequency based on spend, query volume, service changes and conversion lag. Keep immediate alerts for broken forms or sudden spending issues.</li>
-          <li><strong>Remove obvious mismatches promptly:</strong> employment or unrelated training queries do not need a long experiment when those services are clearly outside the campaign.</li>
-          <li><strong>Give ambiguous queries time:</strong> a relevant cost or consultation query with one click and no booking is inconclusive. Consider grouped evidence and a complete follow-up window.</li>
-          <li><strong>Review after exclusions:</strong> monitor lost relevant volume as well as reduced waste. A falling CPL is not a sufficient reason to retain a negative if bookings become less suitable.</li>
+
+      <BlogSection id={contents[4].id} title={contents[4].label}>
+        <ul className={articleList}>
+          <li>When setting up or significantly altering a campaign, analyse data regularly. Typically this is on a daily, or every few days basis, particularly if an irrelevant search term is costly to your clinic. Again, this is not dictated by platforms but is good practice.</li>
+          <li>For a steady running campaign, analyse data at a regular interval. The frequency will depend on factors such as expenditure, search term data, service provision and conversion timing. Continually monitor for digital functional and expenditure anomalies.</li>
+          <li>Immediately filter evidently incorrect search terms. For example, job and/or study related search terms can typically be swiftly filtered as they are clearly not relevant to a clinic’s campaign.</li>
+          <li>Allow time for borderline search terms. A single click on a relevant search term relating to cost or consultation, which does not result in a conversion, is inconclusive. Again, analyse like search terms and ensure that you analyse data across an appropriate timeframe.</li>
+          <li>Also analyse post negative keyword implementation. Investigate both the volume of relevant and unhelpful search terms. Even if CPL is decreasing, if conversions are becoming of poorer quality, it may not be wise to continue with a negative keyword.</li>
         </ul>
       </BlogSection>
-      <BlogSection id="measurement-worksheet" title={"What should your search-term review sheet contain?"}>
-        <BlogComparisonTable caption={"Search-term review record"} headers={["Record", "Purpose", "Decision it supports"]} rows={[["Query, matched keyword and match type", "Separates the person’s search from targeting inputs", "Understand coverage and mismatches"], ["Campaign, ad group, location and destination", "Shows where the query was handled", "Fix routing or service relevance"], ["Cost, valid enquiries and attributed bookings", "Connects spend with outcomes", "Assess useful acquisition rather than clicks alone"], ["Classification, action and negative scope", "Explains the chosen change", "Review exclusions without losing context"], ["Cohort dates and follow-up window", "Shows how mature the result is", "Avoid comparing fresh enquiries with completed cohorts"]]} />
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#164E50]">
-          <li>Define a valid enquiry consistently and remove spam and duplicates before comparing costs.</li>
-          <li>Calculate media cost per confirmed booking as attributed ad spend ÷ confirmed bookings from the same enquiry cohort. State any attribution gaps and keep agency fees separate unless included explicitly.</li>
-          <li>If there are no confirmed bookings yet, report spend and the zero-booking count; the cost per booking is not calculable.</li>
-          <li>Read the <Link className={articleLink} href="/resources/blog/broad-phrase-exact-match-google-ads">broad, phrase and exact match guide</Link> before using a match-type change as your next experiment. Search-term review remains useful with every type.</li>
+
+      <BlogSection id={contents[5].id} title={contents[5].label}>
+        <BlogComparisonTable
+          labelledBy="measurement-worksheet-heading"
+          headers={["Analysis sheet column", "Analysis purpose", "Demonstrates"]}
+          rows={reviewSheetRows}
+        />
+        <ul className={articleList}>
+          <li>Ensure that you consistently identify valid search terms. Remove spam and duplicates. Then compare expenditure data.</li>
+          <li>To analyse media expenditure per conversion, divide attributed advertising expenditure by the number of validated conversions for a particular enquiry cohort. Note any issues with attribution. Also, analyse media expenditure separately from agency charges (unless these are specifically included).</li>
+          <li>If no conversions have yet been made, detail expenditure and the number of searches which did not convert. As no conversions have occurred, it is not possible to calculate cost per conversion.</li>
+          <li>Before altering match types, refer to our <Link href="/resources/blog/broad-phrase-exact-match-google-ads" className={articleLink}>guide on broad, phrase and exact match</Link>. Analysis of search terms is still valuable, irrespective of match type.</li>
         </ul>
       </BlogSection>
-      <BlogSection id="faqs" title="Frequently asked questions"><FAQ faqs={faqs} />
-        </BlogSection>
-      <BlogSection id="sources" title="Sources and further reading"><p>Official references support the platform rules and product descriptions. Decision frameworks are editorial guidance; worked examples are hypothetical. Features and pricing should be checked again before purchase or launch.</p>
-        <p>Still deciding which channel to start with? <a className={articleLink} href="/downloads/google-ads-vs-meta-ads-clinics-india.txt" download>Download the Google Ads vs Meta Ads guide for clinics</a> (plain text).</p>
-        <SourceList sources={sources} />
-        </BlogSection>
+
+      <BlogSection id={contents[6].id} title={contents[6].label}>
+        <FAQ faqs={faqs} />
+      </BlogSection>
     </BlogArticle>
   );
 }
