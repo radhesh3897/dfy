@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { BlogArticle, BlogSection } from "@/components/BlogArticle";
 import { BlogComparisonTable } from "@/components/BlogComparisonTable";
 import { SourceList } from "@/components/Citations";
@@ -117,6 +118,7 @@ export default function B2BLeadGenerationBenchmarksIndiaArticle() {
       <BlogSection id={contents[5].id} title={contents[5].label}>
         <p>Clarify if a call refers to initiation, connection, reservation or attendance. Then analyse this for the same lead flow over a defined post-engagement period.</p>
         <p>When a call rate varies, analyse address details, reply speed, qualification status and product alongside advertising to understand if this is solely due to advertising factors.</p>
+        <p>See our <Link href="/b2b-lead-generation-agency#weekly-lead-generation-report">sample weekly B2B lead generation report</Link> for a worked example from enquiry through sales opportunity.</p>
       </BlogSection>
 
       <BlogSection id={contents[6].id} title={contents[6].label}>

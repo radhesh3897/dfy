@@ -301,19 +301,22 @@ const talentzHighlight = {
 
 const resultCards = [
   {
-    title: "Meta Ads lead quality project",
-    text: "Following audit / project review a verified project story will be added here. No fake data is being utilised.",
+    title: "Diagnose poor-fit Meta leads",
+    text: "Review who enquires, how quickly sales follows up, and which campaigns generate qualified conversations.",
     tag: "Lead quality",
+    href: "/resources/blog/how-to-improve-lead-quality-meta-ads",
   },
   {
-    title: "Landing page conversion project",
-    text: "Place holder for analysis of offering, landing page layout, form and referral processes to identify how to best improve conversion.",
-    tag: "Conversion Rate Optimisation (CRO)",
+    title: "Check where your landing page loses buyers",
+    text: "Look at the offer, form questions, and the proportion of enquiries that sales can qualify.",
+    tag: "Landing pages",
+    href: "/services/landing-page-cro",
   },
   {
-    title: "CRM integration project",
-    text: "Place holder for integration of advertising investment with lead quality, sales progression and client results.",
+    title: "Report on actual sales outcomes",
+    text: "Connect lead source, qualification, booked calls, and sales outcomes in the CRM.",
     tag: "Tracking",
+    href: "/services/crm-tracking-nurture",
   },
 ];
 
@@ -426,16 +429,21 @@ function HeroSection() {
         <article className="mt-8 max-sm:[content-visibility:auto] max-sm:[contain-intrinsic-block-size:auto_1450px] rounded-[18px] border border-[#CDEECD] bg-white p-5 shadow-[0_22px_70px_rgba(22,78,80,0.08)] lg:p-8">
           <div className="grid gap-8 xl:grid-cols-[0.9fr_1.1fr] xl:items-center">
             <div>
-              <h2 className="inline-flex rounded-md bg-[#EEF8EE] px-4 py-2 text-sm font-medium uppercase tracking-[0.1em] text-[#164E50]">
-                Featured Project
-              </h2>
-              <p className="mt-5 max-w-[600px] text-lg leading-8 text-[#465163]">
-                Following audit / project review a verified Meta Ads project story will be added here. This card is for a verified service breakdown. No fictitious logos, client names and / or before and after figures are being utilised.
+              <p className="inline-flex rounded-md bg-[#EEF8EE] px-4 py-2 text-sm font-medium uppercase tracking-[0.1em] text-[#164E50]">
+                Featured project · TalentZ
               </p>
-              <div className="mt-8 grid gap-4 sm:grid-cols-2">
-                <PlaceholderMetric label="Better quality leads" />
-                <PlaceholderMetric label="Reduced cost per customer" />
-              </div>
+              <h2 className="mt-4 text-2xl font-medium tracking-[-0.035em] sm:text-3xl">
+                How can a service business improve Meta Ads lead quality?
+              </h2>
+              <p className="mt-4 max-w-[600px] text-base leading-7 text-[#465163]">
+                Agree with sales on what makes an enquiry worth a call. Ask for the most important qualifying details on the form, then record which enquiries qualify in your CRM so you can compare cost per qualified lead by campaign.
+              </p>
+              <p className="mt-3 max-w-[600px] text-base leading-7 text-[#465163]">
+                TalentZ was expanding its overseas recruitment. DFY adapted the messaging, refined how the team screened applicants, and logged new enquiries in a shared WhatsApp tracker for prompt follow-up. The share of qualified leads rose from <strong>23% to 63%</strong>.
+              </p>
+              <Link prefetch={false} className="mt-4 inline-block text-sm font-medium text-[#164E50] underline underline-offset-4" href="/results/talentz">
+                Read the TalentZ case study
+              </Link>
             </div>
             <div className="grid gap-4 sm:grid-cols-3">
               {creativeCards.slice(0, 3).map((card) => (
@@ -606,8 +614,8 @@ function MethodSection() {
             <p className="text-lg font-medium text-[#164E50]">Good quality lead progression</p>
             <p className="text-lg font-medium text-[#164E50]">Cost per customer clarity</p>
             <div className="border-t border-[#dfe6df] pt-8">
-              <p className="text-lg font-medium text-[#164E50]">Designed for evidenced success</p>
-              <p className="mt-3 text-base leading-7 text-[#5f6877]">Only verified data will be added following audit / project review.</p>
+              <p className="text-lg font-medium text-[#164E50]">Cost per qualified lead</p>
+              <p className="mt-3 text-base leading-7 text-[#5f6877]">Divide campaign spend by the number of leads that met your sales team’s criteria in the same group of enquiries.</p>
             </div>
           </div>
         </aside>
@@ -806,7 +814,11 @@ function ResultsProofSection() {
                 <div className="mt-4 aspect-[16/9] overflow-hidden rounded-[12px] bg-[#EEF8EE]">
                   <CreativePattern />
                 </div>
-                <h3 className="mt-5 text-xl font-medium tracking-[-0.035em]">{card.title}</h3>
+                <h3 className="mt-5 text-xl font-medium tracking-[-0.035em]">
+                  <Link prefetch={false} href={card.href} className="underline decoration-[#CDEECD] underline-offset-4 hover:decoration-[#164E50]">
+                    {card.title}
+                  </Link>
+                </h3>
                 <p className="mt-3 text-base leading-7 text-[#465163]">{card.text}</p>
               </article>
             ))}
@@ -861,15 +873,6 @@ function WhyChooseSection() {
         </div>
       </div>
     </section>
-  );
-}
-
-function PlaceholderMetric({ label }: { label: string }) {
-  return (
-    <div>
-      <p className="text-[clamp(2.5rem,6vw,4rem)] font-medium leading-none tracking-[-0.06em] text-[#164E50]">Tracked</p>
-      <p className="mt-2 text-base leading-6 text-[#465163]">{label}</p>
-    </div>
   );
 }
 

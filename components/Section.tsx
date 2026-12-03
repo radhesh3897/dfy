@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { SectionHeader } from "@/components/SectionHeader";
 
 type SectionProps = {
+  id?: string;
   eyebrow?: string;
   title?: string;
   intro?: string;
@@ -11,6 +12,7 @@ type SectionProps = {
 };
 
 export function Section({
+  id,
   eyebrow,
   title,
   intro,
@@ -25,7 +27,7 @@ export function Section({
   };
 
   return (
-    <section className={`${tones[tone]} py-20 sm:py-28 ${className}`}>
+    <section id={id} className={`${tones[tone]} py-20 sm:py-28 ${className}`}>
       <div className="container-wide">
         {(eyebrow || title || intro) && (
           <SectionHeader eyebrow={eyebrow} title={title} intro={intro} tone={tone} />
