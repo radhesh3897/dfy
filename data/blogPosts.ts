@@ -64,13 +64,13 @@ export const blogPosts: BlogPost[] = [
     updated: "2026-12-03",
   },
   {
-    title: "Does Your B2B Ads Agency Need Industry Experience?",
+    title: "Why does your B2B advertising agency need industry experience?",
     description:
-      "An honest take on industry experience marketing agency choices: where sector knowledge helps, where a strong process wins, and how to test an agency yourself.",
+      "This article discusses when industry experience is useful, and where a sound process is more important. In addition, it explains how to assess an agency’s industry awareness.",
     href: "/resources/blog/does-your-b2b-ads-agency-need-industry-experience",
-    category: "Agency selection",
+    category: "Employing an agency",
     date: "2026-06-27",
-    updated: "2026-10-18",
+    updated: "2026-12-03",
   },
   {
     title: "CRM Based Meta Ads Optimisation – Why agencies should focus on sales not leads",
