@@ -10,29 +10,99 @@ import { ServiceCard } from "@/components/ServiceCard";
 import { breadcrumbSchema, serviceSchema, webPageSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/site";
 
+const description = "We will assess your advertising, web page, measurement and CRM, plus analyse the lead quality.";
+
 export const metadata: Metadata = pageMetadata({
   title: "Book a Call",
-  description:
-    "Request a free review of your ads, landing page, tracking, CRM flow, follow-up process, and lead quality gaps.",
+  description,
   path: "/free-audit",
 });
 
+const reviewProof = {
+  label: "Review",
+  title: "Improves lead quality.",
+  text: "Improves transition from ad click through to CRM and the sales nurturing and response process.",
+  items: [
+    {
+      label: "Lead quality",
+      title: "Qualified dialogue",
+      text: "Ensure content is relevant, creates a sense of urgency and is sales ready.",
+    },
+    {
+      label: "Response",
+      title: "Sales input to media",
+      text: "Use the sales discussion to improve both media and web pages.",
+    },
+    {
+      label: "Analysis",
+      title: "True CAC awareness",
+      text: "Link source quality to CRM progress.",
+    },
+  ],
+};
+
 const reviewItems = [
-  { title: "Ad angles", description: "Whether your creative attracts the right buyers or just cheaper clicks." },
-  { title: "Lead source quality", description: "Which channels and campaigns appear to create useful sales conversations." },
-  { title: "Landing page structure", description: "How clearly the page frames the offer, intent, proof, objections, and next step." },
-  { title: "Form questions", description: "Whether your form captures enough information to qualify and route leads." },
-  { title: "CRM stages", description: "How leads move after submission and whether quality signals are visible." },
-  { title: "Follow-up process", description: "Where WhatsApp, email, SMS, or sales response timing may be leaking opportunities." },
-  { title: "Tracking gaps", description: "Where measurement may be hiding real CAC, source quality, or funnel drop-off." },
+  {
+    title: "Ad content",
+    description: "Whether your ad is appealing to the right audience or simply receiving low-cost clicks.",
+  },
+  {
+    title: "Source quality",
+    description: "Identifying which sources and campaigns seem to be producing good sales dialogue.",
+  },
+  {
+    title: "Web page",
+    description: "Assessing how well the web page defines an offer, buyer motivation, evidence, counter arguments and the action required.",
+  },
+  {
+    title: "Form",
+    description: "Establishing if the form gathers sufficient detail to enable lead qualification and progression.",
+  },
+  {
+    title: "CRM",
+    description: "Analyse how leads are progressed in your CRM and if quality indicators can be seen.",
+  },
+  {
+    title: "Response methodology",
+    description: "Investigating if the best time to engage via WhatsApp, email, SMS or sales response is being missed.",
+  },
+  {
+    title: "Measurement",
+    description: "Identifying where true CAC, source quality and funnel loss may not be being recognised through measurement.",
+  },
 ];
 
 const applyItems = [
-  { title: "You are spending on ads", description: "The call is most useful when there is live or recent campaign data to look at." },
-  { title: "Leads are coming in, but quality is poor", description: "You have volume, but the conversations are not matching the business goal." },
-  { title: "Sales says leads are not qualified", description: "There is a visible gap between what marketing reports and what sales experiences." },
-  { title: "You do not know your real CAC", description: "Tracking or CRM gaps make it hard to see which leads are worth paying for." },
+  {
+    title: "Advertising is in operation",
+    description: "Ideally there will be current or recent data available for analysis relating to your campaigns.",
+  },
+  {
+    title: "Whilst leads are being generated, they are of low quality",
+    description: "Although there is lead generation, the dialogue is not in line with your business aims.",
+  },
+  {
+    title: "Sales feel leads are unqualified",
+    description: "There is an apparent difference between marketing analysis and the sales experience.",
+  },
+  {
+    title: "You are unaware of your true CAC",
+    description: "Issues with measurement and/or CRM can prevent you recognising which leads offer good value for money.",
+  },
 ];
+
+const bookingFormCopy = {
+  step: "1 of 2",
+  title: "Book a call",
+  introduction: "We use Meta and Google Ads to generate our own leads. We do not buy, or have access to, lead lists or databases.",
+  adsLabel: "Are you using Meta or Google Ads?",
+  spendLabel: "Monthly Advertising Cost",
+  spendPlaceholder: "Please choose",
+  verticalLabel: "Vertical",
+  verticalPlaceholder: "Please choose",
+  submitLabel: "Book a call",
+  reassurance: "Without obligation. We will precisely identify where issues exist within your existing campaigns.",
+};
 
 export default function GetFreeLeadQualityAuditPage() {
   return (
@@ -41,7 +111,7 @@ export default function GetFreeLeadQualityAuditPage() {
         data={webPageSchema(
           "/free-audit",
           "Book a Call",
-          "Conversion page for booking a strategy call with Done For You.",
+          description,
         )}
       />
       <JsonLd
@@ -60,19 +130,17 @@ export default function GetFreeLeadQualityAuditPage() {
         })}
       />
       <Hero
-        eyebrow="Book a call"
-        title="Book a call about your current ad funnel."
-        subtitle="We will review your ads, landing page, tracking, CRM flow, and lead quality gaps."
-        primaryCta={{ label: "Book a Call", href: "#audit-form" }}
-        secondaryCta={{ label: "See What We Review", href: "#what-we-review" }}
+        title="Book a call to analyse your ad funnel."
+        subtitle={description}
+        primaryCta={{ label: "Book a call", href: "#audit-form" }}
       >
-        <HeroProofCards />
+        <HeroProofCards copy={reviewProof} />
       </Hero>
 
       <Section
         tone="white"
-        eyebrow="What we review"
-        title="A practical look at the parts of your funnel that shape lead quality."
+        eyebrow="Areas reviewed"
+        title="Below are areas affecting lead quality that we analyse."
         className="scroll-mt-24"
       >
         <div id="what-we-review" className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
@@ -83,8 +151,8 @@ export default function GetFreeLeadQualityAuditPage() {
       </Section>
 
       <Section
-        eyebrow="Who should apply"
-        title="Best fit for teams already feeling the cost of poor-fit enquiries."
+        eyebrow="Who this is for"
+        title="Those who recognise the impact of misalignment in enquiry quality."
       >
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
           {applyItems.map((item, index) => (
@@ -96,41 +164,42 @@ export default function GetFreeLeadQualityAuditPage() {
       <section id="audit-form" className="scroll-mt-24 bg-white py-20 sm:py-28">
         <div className="container-wide grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:items-start">
           <div className="sticky top-28 rounded-sm border border-[#050505]/12 bg-[#f6f5f1] p-7">
-            <p className="eyebrow eyebrow-default">Book your call</p>
+            <p className="eyebrow eyebrow-default">Book a call</p>
             <h2 className="mt-4 text-4xl font-black leading-none sm:text-5xl">
-              Tell us what you are seeing in the funnel.
+              Describe what you are observing within your funnel.
             </h2>
             <p className="mt-6 text-lg leading-8 text-[#4b4b4b]">
-              The form is intentionally simple. The goal is to understand the current gap before recommending what to fix.
+              Although the booking form is basic, it enables us to firstly establish the current issue so that we can then advise on improvements.
             </p>
             <div className="mt-8 border-t border-[#050505]/12 pt-6">
-              <h3 className="text-2xl font-black">No fake promises.</h3>
+              <h3 className="text-2xl font-black">No fluff.</h3>
               <p className="mt-3 text-base leading-7 text-[#4b4b4b]">
-                We will tell you what is broken and what needs fixing. If the current system needs better qualification, tracking, creative, landing page work, or CRM feedback, the call will make that visible.
+                We will identify what is not working and what should be changed. Should optimisation be required for lead qualification, measurement, advertising content, web page or CRM response, our call will highlight this.
               </p>
             </div>
           </div>
-          <AuditStartCard sourcePath="/free-audit" />
+          <AuditStartCard sourcePath="/free-audit" copy={bookingFormCopy} />
         </div>
       </section>
 
       <section className="bg-[#f6f5f1] py-16">
         <div className="container-wide flex flex-col items-start justify-between gap-8 rounded-sm border border-[#050505]/12 bg-white p-7 md:flex-row md:items-center">
           <div>
-            <p className="eyebrow eyebrow-default">Before the call</p>
+            <p className="eyebrow eyebrow-default">Prior to your call</p>
             <h2 className="mt-4 max-w-3xl text-4xl font-black leading-none">
-              We review the system, then discuss the highest-impact fixes first.
+              Following analysis of your set up, we prioritise the most influential areas for improvement.
             </h2>
           </div>
           <ButtonLink href="/b2b-lead-generation-agency" variant="dark">
-            Explore DFY Services
+            Find out more about DFY Services
           </ButtonLink>
         </div>
       </section>
 
       <CTASection
-        title="Ready to fix what is leaking lead quality?"
-        text="Book a call and we will review the acquisition path from first click to follow-up."
+        eyebrow="Next"
+        title="Looking to address lead quality issues?"
+        text="Book a call and we will analyse your customer acquisition journey from initial ad click through to response."
         buttonLabel="Book a Call"
         buttonHref="#audit-form"
       />
