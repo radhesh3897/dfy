@@ -10,111 +10,105 @@ import { ServiceCard } from "@/components/ServiceCard";
 import { breadcrumbSchema, faqSchema, serviceSchema, webPageSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/site";
 
+const description =
+  "Our process helps companies improve their lead quality by enhancing advertising targeting and messaging and then website, CRM and sales processes.";
+
 export const metadata: Metadata = pageMetadata({
   title: "Lead Quality Improvement for Paid Ad Funnels",
-  description:
-    "Improve lead quality by fixing ad angles, targeting, landing page intent, form questions, CRM qualification, and sales feedback loops.",
+  description,
   path: "/lead-quality-improvement",
 });
 
+const proofCopy = {
+  title: "Process",
+  text: "Better progression from advertising to CRM data, nurturing and sales so that leads can effectively be pursued.",
+  items: [
+    {
+      label: "Lead quality",
+      title: "Effective leads",
+      text: "Tailor leads to ensure ideal relevance, time sensitivity and sales suitability.",
+    },
+    {
+      title: "Sales to media",
+      text: "Use sales insight to further enhance media and web pages.",
+    },
+    {
+      label: "Insight",
+      title: "Transparent cost per acquisition (CAC)",
+      text: "Link data source quality to CRM movement.",
+    },
+  ],
+};
+
 const causes = [
-  { title: "Broad targeting", description: "Campaigns reach too many people who can enquire but are unlikely to buy." },
-  { title: "Weak creative angles", description: "Creative attracts clicks without setting the right expectation or filtering intent." },
-  { title: "No lead filters", description: "Forms collect volume but miss the questions sales needs to judge fit." },
-  { title: "Poor landing page intent", description: "Pages explain the service too broadly and fail to separate serious buyers from casual interest." },
-  { title: "CRM gaps", description: "Leads enter a flat pipeline with no clear stage, score, or source quality context." },
-  { title: "No sales feedback loop", description: "Marketing optimizes campaigns without knowing which leads became useful conversations." },
+  {
+    title: "Over-targeting",
+    description: "Too many people are targeted; although they may make an enquiry, these people are not generally likely to make a purchase.",
+  },
+  {
+    title: "Poor advertising messaging",
+    description: "Whilst media may prove popular, it fails to establish suitable expectations and does not effectively analyse purpose.",
+  },
+  {
+    title: "Unfiltered leads",
+    description: "Although many leads are gathered via a form, these are not sufficiently analysed to assess suitability for sales.",
+  },
+  {
+    title: "Unclear web page purpose",
+    description: "Whilst web pages describe a service, they do not effectively differentiate between those seeking to make a purchase and those simply browsing.",
+  },
+  {
+    title: "Inadequate CRM",
+    description: "There is no defined flow within CRM, along with a lack of information about lead position, and data source quality.",
+  },
+  {
+    title: "Lack of sales to marketing feedback",
+    description: "Marketing is unable to analyse which leads translated into effective sales dialogues and so cannot fully optimise media processes.",
+  },
 ];
 
 const improvements = [
-  "ICP refinement",
-  "Offer testing",
-  "Ad angle testing",
-  "Form qualification",
-  "Landing page clarity",
+  "ICP",
+  "Proposition",
+  "Advertising messaging",
+  "Qualification",
+  "Web page definition",
   "CRM scoring",
-  "Feedback loop",
+  "Sales to marketing feedback",
 ];
+
+const budgetFaq = {
+  question: "What lead quality areas need analysis prior to increasing advertising investment?",
+  answer: "Prior to increasing advertising investment, analyse if leads are relevant, if they are pursued by sales and if they translate into good quality dialogues.",
+};
 
 const faqs = [
   {
-    question: "Can lead quality improve without increasing CPL?",
+    question: "Can lead quality be enhanced without affecting CPL?",
     answer:
       "Sometimes. In other cases, CPL may rise while the cost per qualified opportunity improves. The goal is to understand the economics beyond the cheapest form fill.",
   },
   {
-    question: "Where do lead quality problems usually start?",
+    question: "Where do lead quality issues commonly originate from?",
     answer:
       "Common causes include broad targeting, weak creative angles, no lead filters, vague landing pages, CRM gaps, and no feedback from the sales team.",
   },
   {
-    question: "Do you need CRM access to diagnose quality?",
+    question: "Is CRM essential in analysing lead quality?",
     answer:
       "CRM visibility helps because it connects campaign source to sales outcome. If access is not available, we can still start with available lead and sales feedback data.",
   },
   {
-    question: "Is this only for paid ad funnels?",
+    question: "Is this process exclusive to advertising funnels?",
     answer:
       "This page is focused on paid acquisition funnels. The audit is most useful when you are already spending on ads and seeing a quality gap.",
   },
   {
-    question: "Will DFY rebuild the whole funnel?",
+    question: "Will DFY redevelop your entire funnel?",
     answer:
       "Not by default. The first step is diagnosing what is broken. Some systems need a rebuild, while others need sharper targeting, qualification, tracking, or follow-up changes.",
   },
 ];
-
-const leadQualityFaqPageSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "Why is my lead quality low from paid ads?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text:
-          "Low lead quality from paid ads almost always traces back to one of three causes: audience targeting that is too broad and attracts low-intent users, a landing page that does not qualify the visitor before they submit, or no feedback loop between your CRM and your ad platform showing which leads actually converted. All three are fixable without increasing ad spend.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How do you measure lead quality from paid ads?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text:
-          "Lead quality is best measured by tracking three ratios: lead-to-call rate (what percentage of leads book a call), call-to-qualified rate (what percentage of calls meet your buyer criteria), and qualified-to-close rate. Most businesses only track volume. Done For You tracks all three and feeds this data back into campaign optimisation.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Can lead quality be improved without reducing lead volume?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text:
-          "Yes, in most cases. Tightening audience targeting and improving landing page qualification typically reduces total lead volume by 20 to 30 percent while improving lead-to-call rate by 50 to 100 percent. The net result is fewer leads that cost less to follow up and convert at a higher rate.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "What is a CRM feedback loop and how does it improve lead quality?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text:
-          "A CRM feedback loop sends data about which leads converted downstream back to your ad platform, either through Meta CAPI, Google Ads offline conversions, or direct CRM integrations. This teaches the algorithm to find more users who behave like your actual buyers rather than optimising for anyone who submits a form.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How long does it take to improve lead quality after making changes?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text:
-          "Targeting and landing page changes show impact within 2 to 3 weeks as new traffic flows through the updated funnel. CRM feedback loop improvements take 45 to 60 days for the algorithm to accumulate enough signal data to shift audience behaviour meaningfully. Full lead quality improvement across all three levers typically takes one full quarter.",
-      },
-    },
-  ],
-};
 
 export default function LeadQualityImprovementPage() {
   return (
@@ -123,10 +117,10 @@ export default function LeadQualityImprovementPage() {
         data={webPageSchema(
           "/lead-quality-improvement",
           "Lead Quality Improvement",
-          "Problem-based lead quality improvement page for Done For You.",
+          description,
         )}
       />
-      <JsonLd data={faqSchema(faqs)} />
+      <JsonLd data={faqSchema([budgetFaq, ...faqs])} />
       <JsonLd
         data={breadcrumbSchema([
           { name: "Home", path: "/" },
@@ -142,13 +136,12 @@ export default function LeadQualityImprovementPage() {
           serviceType: "Lead quality improvement",
         })}
       />
-      <JsonLd data={leadQualityFaqPageSchema} />
       <Hero
-        eyebrow="Lead quality improvement"
-        title="Your CPL may be low. Your lead quality may be lower."
-        subtitle="We help businesses fix the system behind poor lead quality, from targeting and ad angles to landing pages, CRM stages, and sales feedback."
+        eyebrow="Lead quality enhancement"
+        title="It is possible that both your CPL and lead quality could be sub-optimal."
+        subtitle={description}
         primaryCta={{
-          label: "Book a Call",
+          label: "Book a call",
           href: "/#free-audit-form",
         }}
         secondaryCta={{
@@ -156,14 +149,14 @@ export default function LeadQualityImprovementPage() {
           href: "/b2b-lead-generation-agency",
         }}
       >
-        <HeroProofCards />
+        <HeroProofCards copy={proofCopy} />
       </Hero>
 
       <Section
         tone="white"
-        eyebrow="Why lead quality breaks"
-        title="Why do Meta Ads generate poor-quality leads for service businesses?"
-        intro="Meta Ads generate poor-quality leads when audience targeting is too broad and the funnel does not qualify visitors before they submit. The issue rarely lives in one channel. It is usually the combination of targeting, message, offer, page intent, qualification, CRM, and sales feedback."
+        eyebrow="Understanding why lead quality is poor"
+        title="Why are leads often not high quality for services businesses from Meta Ads?"
+        intro="Poor lead quality can often occur from both over-targeting and a lack of pre-form qualification. Whilst frequently more than one element contributes to poor lead quality, typically issues arise with targeting, advertising messaging, proposition, web page purpose, qualification, CRM and sales processes."
       >
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {causes.map((cause, index) => (
@@ -173,33 +166,34 @@ export default function LeadQualityImprovementPage() {
       </Section>
 
       <Section
-        eyebrow="Comparison"
-        title="What is the difference between cheap leads and qualified leads?"
-        intro="Cheap leads are form fills that lower CPL but create weak sales conversations, while qualified leads match buyer fit, urgency, and intent. A low CPL can look efficient until the sales team pays for it with wasted follow-up."
+        eyebrow="Analysis"
+        title="How do low-cost and qualified leads differ?"
+        intro="Low-cost leads result in a reduced CPL but tend not to convert well into good quality sales dialogues. Qualified leads are well suited to a company and are time sensitive and purposeally correct. Although seemingly cost effective through a low CPL, sales teams often end up incurring costs from ineffective sales pursuit."
       >
         <ComparisonBlock
-          leftTitle="Cheap leads"
-          rightTitle="Qualified leads"
+          leftTitle="Low-cost leads"
+          rightTitle="Quality leads"
           leftItems={[
-            "Low intent and unclear buyer fit",
-            "High follow-up waste for sales",
-            "Campaign decisions based on CPL alone",
-            "Weak source and CRM visibility",
+            "Uncertain purpose",
+            "Poor relevance suitability",
+            "High rate of ineffective sales pursuit",
+            "Marketing only analyses media based on CPL",
+            "Limited understanding of data sources and CRM",
           ]}
           rightItems={[
-            "Clearer need, fit, and decision context",
-            "Sales conversations with better starting points",
-            "Optimization tied to opportunity quality",
-            "Feedback loop from sales back to marketing",
+            "More defined purpose, relevance and decision making environment",
+            "Enhanced quality of sales dialogues",
+            "Marketing optimises media based on quality of opportunity",
+            "Sales to marketing feedback",
           ]}
         />
       </Section>
 
       <Section
         tone="white"
-        eyebrow="How DFY improves quality"
-        title="How does Done For You improve lead quality from paid ads?"
-        intro="Done For You improves paid ad lead quality by tightening the ICP, offer, creative angle, landing page, form qualification, CRM scoring, and sales feedback loop before scaling spend."
+        eyebrow="DFY’s lead quality enhancement"
+        title="How does Done For You boost lead quality from advertising?"
+        intro="By optimising ICP, proposition, advertising messaging, web page, qualification, CRM and sales processes, we then increase advertising investment to further enhance lead quality."
       >
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {improvements.map((item, index) => (
@@ -212,17 +206,18 @@ export default function LeadQualityImprovementPage() {
       </Section>
 
       <CTASection
-        title="How can you find the gaps behind poor lead quality?"
-        text="A lead quality audit finds the gaps by reviewing the full path from ad angle to CRM flow so you can see what needs fixing first."
-        buttonLabel="Book a Call"
+        eyebrow="Next steps"
+        title="How can you identify areas for lead quality enhancement?"
+        text="By analysing the end-to-end process, from advertising messaging to CRM flow, a lead quality audit will highlight areas for development so that you can prioritise improvements."
+        buttonLabel="Book a call"
         buttonHref="/#free-audit-form"
       />
 
       <Section
         tone="white"
         eyebrow="FAQ"
-        title="What lead quality questions should you answer before scaling paid ads?"
-        intro="Before scaling paid ads, answer whether the leads match your ICP, reach sales, receive follow-up, and convert into qualified conversations."
+        title={budgetFaq.question}
+        intro={budgetFaq.answer}
       >
         <FAQ faqs={faqs} />
       </Section>
