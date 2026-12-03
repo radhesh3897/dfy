@@ -96,7 +96,7 @@ const routes: Route[] = [
     path: "/resources/blog/interior-design-lead-generation-india",
     changeFrequency: "monthly",
     priority: 0.65,
-    lastModified: "2026-10-18",
+    lastModified: "2026-12-03",
   },
   {
     path: "/resources/blog/how-to-choose-b2b-meta-ads-agency-india",
