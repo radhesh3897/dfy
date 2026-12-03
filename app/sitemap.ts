@@ -25,7 +25,7 @@ const routes: Route[] = [
   { path: "/services/edtech-lead-generation", changeFrequency: "monthly", priority: 0.8 },
   { path: "/services/gym-lead-generation", changeFrequency: "monthly", priority: 0.8 },
   { path: "/services/clinic-lead-generation", changeFrequency: "monthly", priority: 0.8 },
-  { path: "/lead-quality-improvement", changeFrequency: "monthly", priority: 0.82 },
+  { path: "/lead-quality-improvement", changeFrequency: "monthly", priority: 0.82, lastModified: "2026-12-03" },
   { path: "/results", changeFrequency: "monthly", priority: 0.78 },
   { path: "/results/hobfit", changeFrequency: "monthly", priority: 0.75, lastModified: "2026-10-19" },
   { path: "/results/nmims", changeFrequency: "monthly", priority: 0.74, lastModified: "2026-11-24" },
