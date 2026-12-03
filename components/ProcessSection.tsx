@@ -1,57 +1,82 @@
 const processSteps = [
-  {
-    number: "01",
-    title: "Audit",
-    bullets: ["Campaign leak review", "Funnel and tracking check", "Sales feedback alignment"],
-    visual: "kickoff",
-  },
-  {
-    number: "02",
-    title: "Strategy",
-    bullets: ["ICP and offer clarity", "LeakProof roadmap", "Creative angle plan"],
-    visual: "strategy",
-  },
-  {
-    number: "03",
-    title: "Launch",
-    bullets: ["Campaign rebuilds", "Creative testing cycles", "CAPI signal setup"],
-    visual: "launch",
-  },
-  {
-    number: "04",
-    title: "Compound",
-    bullets: ["Weekly sales feedback", "Customer signal optimization", "Lower CAC over time"],
-    visual: "management",
-  },
-];
+  { number: "01", title: "Audit", visual: "kickoff" },
+  { number: "02", title: "Strategy", visual: "strategy" },
+  { number: "03", title: "Launch", visual: "launch" },
+  { number: "04", title: "Compound", visual: "management" },
+] as const;
 
 type ProcessStep = (typeof processSteps)[number];
+type VisualType = ProcessStep["visual"];
 
-export function ProcessSection() {
+export type ProcessSectionCopy = {
+  eyebrow: string;
+  heading: string;
+  intro?: string;
+  bullets: Record<VisualType, string[]>;
+  visuals: {
+    kickoff: { heading: string; items: [string, string, string] };
+    strategy: { heading: string; channels: string; statuses: [string, string, string]; days: string[] };
+    launch: { status: string; metrics: string[] };
+    management: { time: string; summary: string; highlightsHeading: string; highlights: string[] };
+  };
+};
+
+const defaultCopy: ProcessSectionCopy = {
+  eyebrow: "The Process",
+  heading: "What working with Done For You looks like.",
+  intro: "Structured, supportive, and built to move fast.",
+  bullets: {
+    kickoff: ["Campaign leak review", "Funnel and tracking check", "Sales feedback alignment"],
+    strategy: ["ICP and offer clarity", "LeakProof roadmap", "Creative angle plan"],
+    launch: ["Campaign rebuilds", "Creative testing cycles", "CAPI signal setup"],
+    management: ["Weekly sales feedback", "Customer signal optimization", "Lower CAC over time"],
+  },
+  visuals: {
+    kickoff: { heading: "Getting started", items: ["Onboarding form", "Funnel audit", "Alignment call"] },
+    strategy: {
+      heading: "Strategy plan",
+      channels: "Channels",
+      statuses: ["Tracked", "Tracked", "Tracked"],
+      days: ["30 Days", "60 Days", "90 Days"],
+    },
+    launch: { status: "Tracked", metrics: ["Spend", "Signals", "Quality"] },
+    management: {
+      time: "9:30 AM",
+      summary: "Here is your weekly update.",
+      highlightsHeading: "Top highlights",
+      highlights: ["Performance review completed", "New learning added to roadmap", "Next test queued for creative"],
+    },
+  },
+};
+
+export function ProcessSection({ copy }: { copy?: ProcessSectionCopy }) {
+  const content = copy ?? defaultCopy;
+  const fitContent = copy !== undefined;
+
   return (
     <section id="process" className="scroll-mt-28 bg-white py-16 text-[#050505] sm:py-20 lg:py-24">
       <div className="container-wide">
         <header>
           <p className="text-sm font-medium uppercase tracking-[0.2em] text-[#164E50]">
-            The Process
+            {content.eyebrow}
           </p>
           <h2 className="mt-7 max-w-[1120px] text-[clamp(2.5rem,6.4vw,5.25rem)] font-medium leading-[0.98] tracking-[-0.06em]">
-            What working with Done For You looks like.
+            {content.heading}
           </h2>
-          <p className="mt-5 text-xl leading-8 tracking-[-0.02em] text-[#465163] sm:text-2xl">
-            Structured, supportive, and built to move fast.
-          </p>
+          {content.intro && (
+            <p className="mt-5 text-xl leading-8 tracking-[-0.02em] text-[#465163] sm:text-2xl">{content.intro}</p>
+          )}
         </header>
 
         <div className="relative mt-12 lg:mt-16">
           <div
-            className="absolute left-2 right-2 top-[96px] hidden h-px bg-[#164E50] lg:block"
+            className={`absolute left-2 right-2 top-[96px] hidden h-px bg-[#164E50] ${fitContent ? "xl:block" : "lg:block"}`}
             aria-hidden="true"
           />
 
-          <div className="grid gap-10 lg:grid-cols-4 lg:gap-10">
+          <div className={`grid gap-10 ${fitContent ? "lg:grid-cols-2 xl:grid-cols-4" : "lg:grid-cols-4 lg:gap-10"}`}>
             {processSteps.map((step) => (
-              <ProcessStepCard key={step.number} step={step} />
+              <ProcessStepCard key={step.number} step={step} copy={content} fitContent={fitContent} />
             ))}
           </div>
         </div>
@@ -60,7 +85,7 @@ export function ProcessSection() {
   );
 }
 
-function ProcessStepCard({ step }: { step: ProcessStep }) {
+function ProcessStepCard({ step, copy, fitContent }: { step: ProcessStep; copy: ProcessSectionCopy; fitContent: boolean }) {
   return (
     <article className="relative grid gap-5 sm:grid-cols-[96px_1fr] sm:items-start lg:block">
       <div className="relative">
@@ -86,7 +111,7 @@ function ProcessStepCard({ step }: { step: ProcessStep }) {
           <div className="h-px flex-1 bg-[#164E50]" />
         </div>
 
-        <ProcessVisual type={step.visual} />
+        <ProcessVisual type={step.visual} copy={copy.visuals} fitContent={fitContent} />
 
         <div className="mt-8">
           <div className="flex items-center gap-4">
@@ -96,7 +121,7 @@ function ProcessStepCard({ step }: { step: ProcessStep }) {
             </h3>
           </div>
           <ul className="mt-6 space-y-4">
-            {step.bullets.map((bullet) => (
+            {copy.bullets[step.visual].map((bullet) => (
               <li key={bullet} className="flex items-center gap-4 text-lg leading-7 text-[#242a33]">
                 <BulletIcon />
                 <span>{bullet}</span>
@@ -109,22 +134,22 @@ function ProcessStepCard({ step }: { step: ProcessStep }) {
   );
 }
 
-function ProcessVisual({ type }: { type: string }) {
+function ProcessVisual({ type, copy, fitContent }: { type: VisualType; copy: ProcessSectionCopy["visuals"]; fitContent: boolean }) {
   return (
-    <div className="h-[300px] overflow-hidden rounded-[16px] border border-[#dfe6df] bg-white p-4 shadow-[0_18px_52px_rgba(15,23,42,0.07)] sm:h-[320px] sm:p-5 lg:h-[300px] xl:h-[320px]">
-      {type === "kickoff" ? <KickoffVisual /> : null}
-      {type === "strategy" ? <StrategyVisual /> : null}
-      {type === "launch" ? <LaunchVisual /> : null}
-      {type === "management" ? <ManagementVisual /> : null}
+    <div className={`rounded-[16px] border border-[#dfe6df] bg-white p-4 shadow-[0_18px_52px_rgba(15,23,42,0.07)] sm:p-5 ${fitContent ? "min-h-[320px] xl:min-h-[390px]" : "h-[300px] overflow-hidden sm:h-[320px] lg:h-[300px] xl:h-[320px]"}`}>
+      {type === "kickoff" ? <KickoffVisual copy={copy.kickoff} /> : null}
+      {type === "strategy" ? <StrategyVisual copy={copy.strategy} fitContent={fitContent} /> : null}
+      {type === "launch" ? <LaunchVisual copy={copy.launch} fitContent={fitContent} /> : null}
+      {type === "management" ? <ManagementVisual copy={copy.management} fitContent={fitContent} /> : null}
     </div>
   );
 }
 
-function KickoffVisual() {
+function KickoffVisual({ copy }: { copy: ProcessSectionCopy["visuals"]["kickoff"] }) {
   const items = [
-    { title: "Onboarding form", icon: "doc" },
-    { title: "Funnel audit", icon: "search" },
-    { title: "Alignment call", icon: "call" },
+    { title: copy.items[0], icon: "doc" },
+    { title: copy.items[1], icon: "search" },
+    { title: copy.items[2], icon: "call" },
   ];
 
   return (
@@ -133,7 +158,7 @@ function KickoffVisual() {
         <span className="grid size-9 place-items-center rounded-full bg-[#164E50] text-white">
           <CheckIcon />
         </span>
-        <p className="text-sm font-medium text-[#242a33]">Getting started</p>
+        <p className="text-sm font-medium text-[#242a33]">{copy.heading}</p>
       </div>
 
       <div className="absolute left-[17px] top-[52px] h-[164px] w-px bg-[#CDEECD]" aria-hidden="true" />
@@ -161,7 +186,7 @@ function KickoffVisual() {
   );
 }
 
-function StrategyVisual() {
+function StrategyVisual({ copy, fitContent }: { copy: ProcessSectionCopy["visuals"]["strategy"]; fitContent: boolean }) {
   const channels = ["M", "G", "in", "T", "+"];
   const bars = [
     { label: "Paid Social", width: "88%" },
@@ -170,15 +195,15 @@ function StrategyVisual() {
   ];
 
   return (
-    <div className="-m-5 overflow-hidden rounded-[16px]">
+    <div className={`rounded-[16px] ${fitContent ? "-m-4 sm:-m-5" : "-m-5 overflow-hidden"}`}>
       <div className="border-b border-[#dfe6df] px-5 py-3">
         <div className="flex items-center justify-between">
-          <p className="text-sm font-medium text-[#111827]">Strategy plan</p>
+          <p className="text-sm font-medium text-[#111827]">{copy.heading}</p>
           <span className="text-[#5f6877]">...</span>
         </div>
       </div>
       <div className="p-5 lg:p-4 xl:p-5">
-        <p className="text-xs font-medium text-[#465163]">Channels</p>
+        <p className="text-xs font-medium text-[#465163]">{copy.channels}</p>
         <div className="mt-3 grid grid-cols-5 gap-2">
           {channels.map((channel) => (
             <span key={channel} className="grid h-10 place-items-center rounded-[10px] border border-[#dfe6df] bg-white text-sm font-medium text-[#164E50]">
@@ -188,13 +213,13 @@ function StrategyVisual() {
         </div>
 
         <div className="mt-5 space-y-3">
-          {bars.map((bar) => (
-            <div key={bar.label} className="grid grid-cols-[92px_1fr_34px] items-center gap-3 text-xs text-[#465163]">
+          {bars.map((bar, index) => (
+            <div key={bar.label} className={`grid items-center text-xs text-[#465163] ${fitContent ? "grid-cols-[minmax(0,1fr)_minmax(12px,0.6fr)_auto] gap-2" : "grid-cols-[92px_1fr_34px] gap-3"}`}>
               <span>{bar.label}</span>
               <span className="h-3 overflow-hidden rounded-full bg-[#EEF8EE]">
                 <span className="block h-full rounded-full bg-[#164E50]" style={{ width: bar.width }} />
               </span>
-              <span className="text-right text-[#242a33]">Tracked</span>
+              <span className="text-right text-[#242a33]">{copy.statuses[index]}</span>
             </div>
           ))}
         </div>
@@ -202,7 +227,7 @@ function StrategyVisual() {
         <div className="mt-5 border-t border-[#dfe6df] pt-4">
           <p className="text-xs font-medium text-[#465163]">Roadmap</p>
           <div className="mt-3 grid grid-cols-3 gap-2">
-            {["30 Days", "60 Days", "90 Days"].map((item, index) => (
+            {copy.days.map((item, index) => (
               <span key={item} className={`rounded-[9px] px-3 py-2 text-center text-xs font-medium ${index === 0 ? "bg-[#EEF8EE] text-[#164E50]" : "bg-[#f3f4f2] text-[#465163]"}`}>
                 {item}
               </span>
@@ -214,7 +239,7 @@ function StrategyVisual() {
   );
 }
 
-function LaunchVisual() {
+function LaunchVisual({ copy, fitContent }: { copy: ProcessSectionCopy["visuals"]["launch"]; fitContent: boolean }) {
   const campaigns = ["Campaign A", "Campaign B"];
 
   return (
@@ -232,21 +257,21 @@ function LaunchVisual() {
           </div>
           <div className="mt-3 flex items-end justify-between gap-4">
             <p className="text-sm text-[#465163]">{campaign === "Campaign A" ? "Meta Ads" : "Google Ads"}</p>
-            <div className="flex h-8 items-end gap-1">
+            <div className={`flex h-8 items-end ${fitContent ? "min-w-0 flex-1 gap-0.5" : "gap-1"}`}>
               {[18, 24, 14, 30, 38, 26, 44, 22].map((height, index) => (
-                <span key={`${campaign}-${index}`} className="w-2 rounded-t-sm bg-[#CDEECD]" style={{ height }} />
+                <span key={`${campaign}-${index}`} className={`rounded-t-sm bg-[#CDEECD] ${fitContent ? "min-w-0 flex-1" : "w-2"}`} style={{ height }} />
               ))}
             </div>
-            <p className="text-sm font-medium text-[#164E50]">Tracked</p>
+            <p className="text-sm font-medium text-[#164E50]">{copy.status}</p>
           </div>
         </div>
       ))}
 
-      <div className="grid grid-cols-3 gap-3">
-        {["Spend", "Signals", "Quality"].map((metric) => (
-          <div key={metric} className="rounded-[12px] border border-[#dfe6df] bg-white p-4 lg:p-3 xl:p-4">
+      <div className={`grid ${fitContent ? "grid-cols-[repeat(auto-fit,minmax(84px,1fr))] gap-2" : "grid-cols-3 gap-3"}`}>
+        {copy.metrics.map((metric) => (
+          <div key={metric} className={`rounded-[12px] border border-[#dfe6df] bg-white ${fitContent ? "p-2" : "p-4 lg:p-3 xl:p-4"}`}>
             <p className="text-xs text-[#667085]">{metric}</p>
-            <p className="mt-2 text-lg font-medium text-[#111827]">Tracked</p>
+            <p className="mt-2 text-lg font-medium text-[#111827]">{copy.status}</p>
           </div>
         ))}
       </div>
@@ -254,9 +279,9 @@ function LaunchVisual() {
   );
 }
 
-function ManagementVisual() {
+function ManagementVisual({ copy, fitContent }: { copy: ProcessSectionCopy["visuals"]["management"]; fitContent: boolean }) {
   return (
-    <div className="-m-5 overflow-hidden rounded-[16px]">
+    <div className={`rounded-[16px] ${fitContent ? "-m-4 sm:-m-5" : "-m-5 overflow-hidden"}`}>
       <div className="p-5 lg:p-4 xl:p-5">
         <div className="flex gap-4">
           <span className="grid size-14 shrink-0 place-items-center rounded-full bg-[#164E50] text-base font-medium text-white">
@@ -265,9 +290,9 @@ function ManagementVisual() {
           <div className="min-w-0 flex-1">
             <div className="flex items-center justify-between gap-3">
               <p className="font-medium text-[#111827]">Your Strategist</p>
-              <p className="text-xs text-[#5f6877]">9:30 AM</p>
+              <p className="text-xs text-[#5f6877]">{copy.time}</p>
             </div>
-            <p className="mt-2 text-sm text-[#242a33]">Here is your weekly update.</p>
+            <p className="mt-2 text-sm text-[#242a33]">{copy.summary}</p>
             <div className="mt-4 space-y-3">
               <div className="h-2 max-w-[210px] rounded-full bg-[#e6e8e5]" />
               <div className="h-2 max-w-[250px] rounded-full bg-[#e6e8e5]" />
@@ -278,13 +303,9 @@ function ManagementVisual() {
       </div>
 
       <div className="border-t border-[#dfe6df] p-5 lg:p-4 xl:p-5">
-        <p className="font-medium text-[#111827]">Top highlights</p>
+        <p className="font-medium text-[#111827]">{copy.highlightsHeading}</p>
         <ul className="mt-4 space-y-3 lg:space-y-2 xl:space-y-3">
-          {[
-            "Performance review completed",
-            "New learning added to roadmap",
-            "Next test queued for creative",
-          ].map((item) => (
+          {copy.highlights.map((item) => (
             <li key={item} className="flex items-center gap-3 text-sm text-[#242a33]">
               <span className="grid size-5 place-items-center rounded-full bg-[#88DE7B] text-[#164E50]">
                 <CheckIcon />

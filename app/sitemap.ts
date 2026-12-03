@@ -175,7 +175,7 @@ const routes: Route[] = [
   { path: "/resources/google-ads-for-service-businesses", changeFrequency: "monthly", priority: 0.68 },
   { path: "/company", changeFrequency: "monthly", priority: 0.58, lastModified: "2026-12-03" },
   { path: "/company/about", changeFrequency: "monthly", priority: 0.56 },
-  { path: "/company/process", changeFrequency: "monthly", priority: 0.6 },
+  { path: "/company/process", changeFrequency: "monthly", priority: 0.6, lastModified: "2026-12-03" },
   { path: "/company/careers", changeFrequency: "monthly", priority: 0.45 },
   { path: "/free-audit", changeFrequency: "monthly", priority: 0.8, lastModified: "2026-12-03" },
   { path: "/locations", changeFrequency: "monthly", priority: 0.78 },
