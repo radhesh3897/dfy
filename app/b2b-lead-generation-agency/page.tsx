@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { CTASection } from "@/components/CTASection";
 import { FAQ } from "@/components/FAQ";
 import { Hero } from "@/components/Hero";
@@ -128,6 +129,13 @@ const relianceExample = {
   imageAlt: "Reliance Animation Meta and Google Ads dashboards showing the 14x ROAS (revenue of ₹14.5L from a ₹1L spend)",
 };
 
+const weeklyReportStages = [
+  { stage: "Enquiries", count: 100, definition: "Unique enquiries from the campaigns included in the report." },
+  { stage: "Qualified leads", count: 35, definition: "Enquiries that met the buyer profile and qualification criteria agreed with sales." },
+  { stage: "Booked calls", count: 20, definition: "Qualified leads with a call scheduled. Record attended calls separately." },
+  { stage: "Sales opportunities", count: 8, definition: "Leads that sales accepted as active opportunities in the CRM." },
+];
+
 export default function B2BLeadGenerationAgencyPage() {
   return (
     <>
@@ -226,6 +234,47 @@ export default function B2BLeadGenerationAgencyPage() {
           {process.map((item, index) => (
             <ServiceCard key={item.title} {...item} index={index} dark />
           ))}
+        </div>
+      </Section>
+
+      <Section
+        id="weekly-lead-generation-report"
+        tone="light"
+        className="scroll-mt-20"
+        title="What should a weekly B2B lead generation report include?"
+        intro="For each channel or campaign, report spend, enquiries, qualified leads, booked calls, and sales opportunities. Use the same group of leads at every stage and record the follow-up window so you can compare weeks fairly."
+      >
+        <div className="mx-auto max-w-3xl">
+          <table className="w-full table-fixed border-collapse text-left text-sm leading-6 text-[#465163]">
+            <caption className="pb-3 text-left font-semibold text-[#164E50]">
+              Illustrative report for one week of ₹20,000 ad spend, with 30 days of CRM follow-up
+            </caption>
+            <thead className="bg-[#EEF8EE] text-[#164E50]">
+              <tr>
+                <th scope="col" className="w-[29%] p-2 sm:p-3">Stage</th>
+                <th scope="col" className="w-[17%] p-2 text-right sm:p-3">Count</th>
+                <th scope="col" className="p-2 sm:p-3">What to count</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#CDEECD] bg-white">
+              {weeklyReportStages.map(({ stage, count, definition }) => (
+                <tr key={stage}>
+                  <th scope="row" className="wrap-break-word p-2 align-top font-semibold text-[#164E50] sm:p-3">{stage}</th>
+                  <td className="p-2 text-right align-top tabular-nums sm:p-3">{count}</td>
+                  <td className="p-2 align-top sm:p-3">{definition}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="mt-4 text-base leading-7 text-[#465163]">
+            In this example, an enquiry cost ₹200 and a qualified lead cost about ₹571. Compare those costs by campaign alongside the number of sales opportunities before shifting budget.
+          </p>
+          <p className="mt-3 text-sm leading-6 text-[#465163]">
+            For help setting a baseline, see our{" "}
+            <Link href="/resources/blog/b2b-lead-generation-benchmarks-india" className="font-semibold text-[#164E50] underline underline-offset-4">
+              B2B lead generation benchmarks guide
+            </Link>.
+          </p>
         </div>
       </Section>
 

@@ -359,6 +359,11 @@ export const locationPages: LocationPage[] = [
     ],
     faqs: [
       {
+        question: "What should I look for in a lead generation company serving Mumbai?",
+        answer:
+          "Ask how the agency will reach buyers in the parts of Mumbai you serve, what it counts as a qualified enquiry, and how it reports booked calls and opportunities. For a clinic, check whether the report shows attended appointments. For a B2B service, ask for leads that fit your buyer profile and turn into sales conversations. Request a sample report and a case study with the channel, timeframe, and results.",
+      },
+      {
         question: "Do you provide lead generation services in Mumbai?",
         answer:
           "Yes. DFY helps service businesses targeting customers in Mumbai improve lead quality through Google Ads, Meta Ads, landing pages, CRM, and tracking.",

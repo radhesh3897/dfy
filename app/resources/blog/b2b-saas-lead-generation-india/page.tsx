@@ -1,5 +1,6 @@
 import { BlogArticle, BlogSection } from "@/components/BlogArticle";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Cite, SourceList } from "@/components/Citations";
 import { FAQ } from "@/components/FAQ";
 import { pageMetadata } from "@/lib/site";
@@ -113,6 +114,9 @@ export default function B2bSaasLeadGenerationIndiaArticle() {
             </p>
             <p>
               That means connecting your ad platforms to your CRM so demo requests, qualified opportunities, and won deals flow back as conversion events. Without that feedback loop, the algorithm optimises for the cheapest signups. With it, you can optimise for cost per qualified opportunity, which is the number that actually maps to revenue.
+            </p>
+            <p>
+              Use our <Link href="/b2b-lead-generation-agency#weekly-lead-generation-report">sample weekly B2B lead generation report</Link> to track the same group of leads from demo request to sales opportunity.
             </p>
           </div>
         </BlogSection>
