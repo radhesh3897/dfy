@@ -1,0 +1,15 @@
+<svg viewBox="0 0 520 230" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="metaChartFill" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0%" stop-color="#88DE7B" stop-opacity="0.35" />
+              <stop offset="100%" stop-color="#88DE7B" stop-opacity="0.04" />
+            </linearGradient>
+          </defs>
+          <line x1="18" x2="500" y1="40" y2="40" stroke="#dfe6df" />
+          <line x1="18" x2="500" y1="88" y2="88" stroke="#dfe6df" />
+          <line x1="18" x2="500" y1="136" y2="136" stroke="#dfe6df" />
+          <line x1="18" x2="500" y1="184" y2="184" stroke="#dfe6df" />
+          <path d="M24 176 L74 150 L120 160 L168 126 L214 138 L260 96 L306 122 L352 82 L398 100 L446 68 L496 42 L496 205 L24 205 Z" fill="url(#metaChartFill)" />
+          <path d="M24 176 L74 150 L120 160 L168 126 L214 138 L260 96 L306 122 L352 82 L398 100 L446 68 L496 42" fill="none" stroke="#164E50" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="496" cy="42" r="6" fill="#164E50" />
+        </svg>
