@@ -1,331 +1,215 @@
-import { BlogArticle, BlogSection } from "@/components/BlogArticle";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BlogArticle, BlogSection } from "@/components/BlogArticle";
 import { Cite, SourceList } from "@/components/Citations";
 import { FAQ } from "@/components/FAQ";
 import { pageMetadata } from "@/lib/site";
+
 const path = "/resources/blog/how-to-evaluate-marketing-agency-case-studies";
-const title = "How to Evaluate Marketing Agency Case Studies";
-const description = "How to evaluate marketing agency case studies: separate vanity metrics from real business outcomes, the exact questions to ask, and the red flags that hide weak results.";
+const title = "Evaluate your marketing agencies’ case studies and results";
+const description = "A number of areas must be considered when reviewing case studies. Consider what changed and what was then realised as a result. Also establish how representative the client is of your own business. Even large numbers require interpretation.";
+const published = "2026-06-28";
+const updated = "2026-12-03";
+
 export const metadata: Metadata = pageMetadata({ title, description, path });
-const faqs = [
-    {
-        question: "How do I know if a marketing agency's case studies are real?",
-        answer: "A real case study names the client or describes them specifically, states a starting baseline, gives a timeframe, and reports an outcome you can tie to money. The strongest test is whether the agency will connect you to that client for a short reference call. If the numbers are impressive but there is no baseline, no timeframe, and no one you can talk to, treat the case study as marketing, not proof.",
-    },
-    {
-        question: "What questions should I ask about a case study?",
-        answer: "Ask five things. What was the baseline before you started? Over what timeframe? What was the monthly ad spend? Were those qualified leads or just form fills? And can I speak to that client? Honest agencies answer all five without flinching. Vague answers to any of them tell you the result is thinner than the slide suggests.",
-    },
-    {
-        question: "Why does 3x ROAS or 500 leads mean nothing on its own?",
-        answer: "A number with no context is a decoration, not a result. 3x ROAS on a low-margin offer can still lose money, and it means nothing without knowing the spend, the timeframe, and the tracking behind it. 500 leads is not a win if none of them qualified. Without the baseline, the cost, and whether the leads became customers, these figures cannot tell you the agency will work for you.",
-    },
-    {
-        question: "What are the biggest red flags in agency case studies?",
-        answer: "No numbers at all, or only clicks and cost per lead. No stated baseline, so you cannot tell what changed. A suspiciously short or cherry-picked time window. No client name and no reference you can call. And results reported purely in platform metrics with no link to pipeline or revenue. Any one is a caution. Several together mean the proof is decoration.",
-    },
-    {
-        question: "How do I check if a case study is relevant to my business?",
-        answer: "Match it against your reality on three axes. Is the client in a similar industry or selling to a similar buyer? Is the deal size and price point close to yours? And is the sales cycle a similar length? A brilliant result for a low-ticket ecommerce brand tells you very little about whether the agency can generate qualified pipeline for a long B2B sales cycle.",
-    },
-    {
-        question: "Which metrics in a case study actually matter?",
-        answer: "The ones that map to money: qualified-lead percentage, cost per qualified lead, pipeline created, and revenue or return tied back to spend. These are harder to show than impressions and clicks, which is exactly why they are worth looking for. An agency that reports outcome metrics is telling you it tracks the whole journey, not just the top of it.",
-    },
+
+const contents = [
+  { id: "why-case-studies-deserve-real-scrutiny", label: "Why case studies must be reviewed" },
+  { id: "vanity-metrics-versus-outcome-metrics-inside-a-case-study", label: "Vanity vs. realisable metrics" },
+  { id: "why-3x-roas-or-500-leads-means-nothing-without-context", label: "Why ‘3x ROAS’ and ‘500 leads’ are meaningless" },
+  { id: "the-five-questions-that-make-a-case-study-prove-itself", label: "5 key questions to validate a case study" },
+  { id: "relevance-does-this-result-even-apply-to-you", label: "Is it relevant to me?" },
+  { id: "the-red-flags-that-tell-you-a-case-study-is-hiding-something", label: "Discrepancies that suggest a case study is not as it seems" },
+  { id: "what-the-data-says-about-proof-and-outcomes", label: "Data and validation" },
+  { id: "a-quick-checklist-you-can-use-on-any-portfolio", label: "Fast-reference guide for reviewing a portfolio" },
+  { id: "common-questions-about-evaluating-agency-case-studies", label: "Frequently asked questions around reviewing case studies" },
+  { id: "sources", label: "References" },
 ];
+
+const validationQuestions = {
+  intro: "Five points should be analysed:",
+  items: [
+    "Pre-agency data",
+    "Timescale",
+    "Monthly ad expenditure",
+    "Were the leads qualified or not?",
+    "Can I speak to the client?",
+  ],
+  conclusion: "Honest agencies will confidently and unflinchingly address each of these. Ambiguous responses to any of them suggest that the case study is less valid than it appears.",
+};
+
+const warningSigns = [
+  "Complete absence of data or data which only extends to click-throughs and cost per lead.",
+  "No pre-agency data – preventing assessment of change.",
+  "An abnormally short or selectively chosen timescale.",
+  "No client name and point of contact.",
+  "Data which is exclusively platform-related and has no connection to pipeline or revenue. Each of these is a point for concern. Together, they indicate that a case study is largely ornamental.",
+];
+
+const listClassName = "list-disc space-y-2 pl-6 marker:text-[#164E50]";
+
+const faqs = [
+  {
+    question: "How do I tell if my marketing agency’s case studies are valid?",
+    answer: "Valid case studies will reference or describe a client in detail. They will also present pre and post data and show results which can be financially related. The best indicator of validity though is whether an agency is prepared to introduce you to the relevant client for a brief meeting. Where data is impressive but no pre/post data, timescale or point of contact exists, then the case study should be treated as ornamental rather than valid.",
+  },
+  {
+    question: "What should I ask about a case study?",
+    answer: [validationQuestions.intro, ...validationQuestions.items, validationQuestions.conclusion].join(" "),
+    content: (
+      <>
+        <p>{validationQuestions.intro}</p>
+        <ul className={listClassName}>
+          {validationQuestions.items.map(item => <li key={item}>{item}</li>)}
+        </ul>
+        <p>{validationQuestions.conclusion}</p>
+      </>
+    ),
+  },
+  {
+    question: "Why is 3x ROAS and 500 leads meaningless?",
+    answer: "As previously explained, data must be interpreted. Alone, it is ornamental. Even with 3x ROAS, an agency may still operate at a loss on low-margin products when delivery expenditure is factored in. Furthermore, without knowledge of the expenditure, timescale and tracking methodology, a ROAS figure is inconclusive. 500 leads is similarly unhelpful if these are not qualified. Without pre-agency data, expenditure information and knowledge of whether leads were converted to customers, these data points are insufficient for you to determine whether an agency will be suitable for you.",
+  },
+  {
+    question: "What are the biggest red flags in case studies?",
+    answer: warningSigns.join(" "),
+    content: (
+      <ul className={listClassName}>
+        {warningSigns.map(item => <li key={item}>{item}</li>)}
+      </ul>
+    ),
+  },
+  {
+    question: "How do I assess the relevance of a case study to my business?",
+    answer: "Compare the case study against your own business on 3 levels. Firstly, is the client in a comparable industry or selling to a similar target market? Next, does it relate to a similar contract value and price-point? Finally, is the sales cycle duration comparable? Exceptional data for a low value e-commerce product will tell you little about an agency’s ability to create qualified pipeline for a lengthy B2B sales cycle.",
+  },
+  {
+    question: "Which data points are most important?",
+    answer: "Those with financial relevance including unqualified to qualified lead conversion, cost per qualified lead, pipeline generation and revenue or return on spend. These are harder to present than vanity metrics and for this reason are especially valuable. An agency which emphasises such data is confirming that it analyses the full sales process, not just the early stages.",
+  },
+];
+
+const sources = [
+  { label: "Gartner – The B2B Buying Journey (global)", href: "https://www.gartner.com/en/sales/insights/b2b-buying-journey" },
+  { label: "Improvado – Vanity Metrics: Definition, Examples and What to Track Instead (US/global)", href: "https://improvado.io/blog/what-is-a-vanity-metric" },
+  { label: "Trade Press Services – Vanity Metrics Are Killing Marketing ROI: What to Measure Instead (US/global)", href: "https://www.tradepressservices.com/vanity-metrics-are-killing-marketing-roi-what-to-measure-instead/" },
+  { label: "Sopro – B2B Buyer Statistics and Insights (US/global)", href: "https://sopro.io/resources/blog/b2b-buyer-statistics-and-insights/" },
+];
+
+const relatedArticles = [
+  {
+    href: "/resources/blog/how-to-choose-b2b-meta-ads-agency-india",
+    title: "How to select a B2B Meta Ads Agency in India",
+    description: "Here are 6 key queries to ask when selecting a B2B Meta Ads Agency together with ideal responses and information on fees charged by agencies.",
+  },
+  {
+    href: "/resources/blog/b2b-meta-ads-agency-cost-india",
+    title: "Meta Ads Agency Fees",
+    description: "Generally, an agency quotation will contain both high-level and detailed financial information. Explore different fee structures and provide an illustrative example. There is also a must-have contents list for quotes.",
+  },
+  {
+    href: "/resources/blog/meta-ads-agency-red-flags",
+    title: "Meta Ads Agency Red Flags – 6 Reasons to Avoid an Agency",
+    description: "These are 6 key red flags to look out for with Meta ads agencies. They include: agencies which only provide cost per lead data; those which attempt to control ad accounts; those which promise leads; those which do not integrate with a client’s CRM; and those who impose binding contracts.",
+  },
+];
+
+const articleLink = "font-medium text-[#164E50] underline decoration-[#CDEECD] underline-offset-4 transition hover:text-[#103D3F]";
+
 export default function HowToEvaluateMarketingAgencyCaseStudiesArticle() {
-    return (<BlogArticle path={path} title={"How to Evaluate a Marketing Agency's Case Studies and Results"} description={description} category={"Agency Selection"} published="2026-06-28" updated="2026-10-18" summary={"Read agency case studies with the baseline, period, spend, attribution, and qualification criteria in view. Ask what changed, which outcomes became customers, and how closely the client’s business resembles yours. Large headline numbers need context."} contents={[
-            {
-                "id": "why-case-studies-deserve-real-scrutiny",
-                "label": "Why case studies deserve real scrutiny"
-            },
-            {
-                "id": "vanity-metrics-versus-outcome-metrics-inside-a-case-study",
-                "label": "Vanity metrics versus outcome metrics inside a case study"
-            },
-            {
-                "id": "why-3x-roas-or-500-leads-means-nothing-without-context",
-                "label": "Why 3x ROAS or 500 leads means nothing without context"
-            },
-            {
-                "id": "the-five-questions-that-make-a-case-study-prove-itself",
-                "label": "The five questions that make a case study prove itself"
-            },
-            {
-                "id": "relevance-does-this-result-even-apply-to-you",
-                "label": "Relevance: does this result even apply to you?"
-            },
-            {
-                "id": "the-red-flags-that-tell-you-a-case-study-is-hiding-something",
-                "label": "The red flags that tell you a case study is hiding something"
-            },
-            {
-                "id": "what-the-data-says-about-proof-and-outcomes",
-                "label": "What the data says about proof and outcomes"
-            },
-            {
-                "id": "a-quick-checklist-you-can-use-on-any-portfolio",
-                "label": "A quick checklist you can use on any portfolio"
-            },
-            {
-                "id": "common-questions-about-evaluating-agency-case-studies",
-                "label": "Common questions about evaluating agency case studies"
-            },
-            {
-                "id": "sources",
-                "label": "Sources"
-            }
-        ]} faqs={faqs} ctaTitle={"Make your campaign results easier to evaluate"} ctaText={"Send us the agency portfolios you are comparing. We will tell you, plainly, which numbers are real proof and which are decoration, and what to ask before you sign."}>
-    <BlogSection id="why-case-studies-deserve-real-scrutiny" title="Why case studies deserve real scrutiny">
-          <div className="max-w-3xl space-y-5 text-lg leading-8 text-[#465163]">
-            <p>
-              Case studies carry weight for a reason. In B2B, buyers trust the experience of another
-              customer far more than anything the agency says about itself. Sopro&apos;s buyer research
-              found that{" "}
-              <Cite href="https://sopro.io/resources/blog/b2b-buyer-statistics-and-insights/">
-                nearly 7 in 10 B2B marketers consider case studies their most effective form of
-                content, and over three-quarters of buyers read user reviews before purchasing
-              </Cite>
-              . So a case study is not just decoration. It is often the thing that tips a decision.
-            </p>
-            <p>
-              That is exactly why they get polished past the point of honesty. A case study shows you
-              the win the agency wants you to see. It rarely shows the starting point, the budget, the
-              sales motion behind the leads, or how the result was measured. Those missing pieces are
-              where the truth lives.
-            </p>
-            <p>
-              None of this means case studies are worthless. It means you have to read them actively
-              instead of being impressed passively. The rest of this piece is the checklist I would
-              run in your seat.
-            </p>
-          </div>
-        </BlogSection>
+  return (
+    <BlogArticle
+      path={path}
+      title={title}
+      description={description}
+      showDescription={false}
+      published={published}
+      updated={updated}
+      summary={description}
+      contents={contents}
+      faqs={faqs}
+      relatedArticles={relatedArticles}
+      category={"Agency Selection"}
+      labels={{
+        categoryEyebrow: null,
+        byline: null,
+        journalLabel: "Journal",
+        quickAnswer: null,
+        exploreGuide: "Read this now",
+        contents: "On this page",
+        contentsNumberSuffix: ".",
+        relatedHeading: "Continue Reading",
+        ctaEyebrow: "Speak to Done For You",
+        previousArticleLabel: "Previous Article",
+        previousArticleTitle: "CRM Based Meta Ads Optimisation – Why agencies should concentrate on sales, not leads",
+        nextArticleHeaderLabel: "Continued…",
+        nextArticleLabel: "Next Article",
+        nextArticleTitle: "What Media Buying Expertise Looks Like in an Agency",
+      }}
+      ctaTitle={"Simplify analysis of marketing results"}
+      ctaText={"Email us the agency portfolios that you are reviewing and we will clearly explain which data points are valid and which are ornamental. We can also advise on further questions to ask prior to signing an agreement with an agency."}
+      ctaLabel={"Book Call"}
+    >
+      <BlogSection id={contents[0].id} title={contents[0].label}>
+        <p>For B2B clients, the experiences of other people are much more influential than an agency’s self-promotion. <Cite href={sources[3].href}>Sopro research</Cite> indicates that almost 7 in 10 B2B marketers regard case studies as the most effective type of content. Furthermore, over 3/4 of B2B clients review online client comments before making a purchase. Thus, although not merely ornamental, case studies frequently play a pivotal role in influencing a client’s choice.</p>
+        <p>Unfortunately, they are often over-optimised. Although a case study will illustrate for you what an agency wants you to believe is a success, it generally does not disclose what the situation was beforehand, nor how much was spent, what the sales process was and how results were validated. This is where the real picture lies.</p>
+        <p>Whilst not wholly valueless, good case studies thus need to be analysed. Below is my review guide which I would employ in this process.</p>
+      </BlogSection>
 
-    <BlogSection id="vanity-metrics-versus-outcome-metrics-inside-a-case-study" title="Vanity metrics versus outcome metrics inside a case study">
-          <div className="max-w-3xl space-y-5 text-lg leading-8 text-[#465163]">
-            <p>
-              The first thing to check is which kind of number the case study is built on. A vanity
-              metric is one that looks impressive but does not inform any decision. Improvado defines
-              it as{" "}
-              <Cite href="https://improvado.io/blog/what-is-a-vanity-metric">
-                a data point that is easily manipulated and appears impressive on a superficial level,
-                but fails to provide meaningful insight into business performance or inform future
-                strategy
-              </Cite>
-              . Impressions, reach, clicks, likes, and raw lead counts almost always sit in that
-              bucket for a founder trying to grow revenue.
-            </p>
-            <p>
-              Outcome metrics are the opposite. They map to money and they are harder to fake:
-              qualified-lead percentage, cost per qualified lead, pipeline created, revenue, and return
-              on spend that is actually tracked. A case study that leads with these is telling you the
-              agency follows the lead all the way to a sale, not just to a form fill.
-            </p>
-            <p>
-              There is a simple test you can apply to any headline number. If that number doubled, would
-              it change a decision you make? Impressions doubling changes nothing. Qualified pipeline
-              doubling changes everything. Improvado frames the same test as whether you could{" "}
-              <Cite href="https://improvado.io/blog/what-is-a-vanity-metric">
-                make a specific decision based on the metric, and whether it directly influences a
-                business objective like revenue or retention without multiple logical leaps
-              </Cite>
-              . Read the comparison in{" "}
-              <Link href="/resources/blog/qualified-leads-vs-cost-per-lead-b2b" className="font-medium text-[#164E50] underline decoration-[#CDEECD] underline-offset-4 transition hover:text-[#103D3F]">
-                qualified leads versus cost per lead
-              </Link>
-              .
-            </p>
-          </div>
-        </BlogSection>
+      <BlogSection id={contents[1].id} title={contents[1].label}>
+        <p>Initially, assess which category of data has been used within the case study. Vanity metrics are those that may seem impressive but hold no decision-making relevance. They are easy to manipulate and whilst on the surface of a case study they can appear impressive, they do not really give business insight or feed into strategy (<Cite href={sources[1].href}>Improvado</Cite>). Typically, these include metrics such as impressions, reach and click-throughs. Unqualified lead volume also commonly falls into this category for a revenue driven founder.</p>
+        <p>Realisable metrics by contrast are directly financial in nature and are more difficult to fabricate. These include unqualified to qualified lead conversion, cost per qualified lead, pipeline generation, revenue and spend-validated return on spend. A case study which emphasises these demonstrates that an agency takes a lead right through to a sale, not merely to a form submission.</p>
+        <p>Any given number can be assessed for its value using a simple principle. Would your decisions alter if this number was double? Doubling the number of impressions has no effect, but doubling qualified pipeline would. <Cite href={sources[1].href}>Improvado</Cite> recommends assessing whether you can make a decision using the metric and whether it can be directly linked to a business goal e.g. revenue or client retention, without needing to infer too many steps. Compare the <Link href="/resources/blog/qualified-leads-vs-cost-per-lead-b2b" className={articleLink}>value of unqualified and qualified leads</Link> to further understand this area.</p>
+      </BlogSection>
 
-    <BlogSection id="why-3x-roas-or-500-leads-means-nothing-without-context" title="Why 3x ROAS or 500 leads means nothing without context">
-          <div className="max-w-3xl space-y-5 text-lg leading-8 text-[#465163]">
-            <p>
-              Take the two most common case study headlines. 3x ROAS sounds like a clear win until you
-              ask about margin. On a thin-margin offer, 3x can still lose money once you count the cost
-              of delivery. And ROAS is only as trustworthy as the tracking behind it, which a case
-              study almost never explains.
-            </p>
-            <p>
-              500 leads is worse. A lead count with no qualification behind it tells you the agency was
-              good at collecting form fills, nothing more. If none of those 500 turned into sales
-              conversations, the number is a cost dressed up as a result. In a long B2B cycle, that gap
-              can hide for months before anyone notices the pipeline is empty.
-            </p>
-            <p>
-              The fix is to mentally attach four missing pieces to every headline: the baseline it grew
-              from, the timeframe it happened over, the spend behind it, and whether the leads were
-              qualified. A number without those four is not a result you can judge. It is a claim you
-              are being asked to take on faith.
-            </p>
-          </div>
-        </BlogSection>
+      <BlogSection id={contents[2].id} title={contents[2].label}>
+        <p>Although 3x ROAS initially appears to represent good news, you must explore margins. Even with 3x ROAS, an agency may still be operating at a loss on a low-margin product, after factoring in delivery costs. Moreover, the reliability of a ROAS figure depends on the quality of the tracking in place, of which a case study almost never provides information.</p>
+        <p>500 leads is even less helpful. Unless these are qualified, all this data highlights is that an agency is skilled at obtaining form submissions. Should none of the 500 leads have progressed to sales discussions, then this data is effectively disguised expenditure. Within the lengthy B2B sales cycle, this can remain undetected for many months as the pipeline remains empty.</p>
+        <p>To analyse data, you should always mentally add to any given number: the original situation, timescale, expenditure and lead qualification status. Without these, you are unable to analyse results and must rely on assertion.</p>
+      </BlogSection>
 
-    <BlogSection id="the-five-questions-that-make-a-case-study-prove-itself" title="The five questions that make a case study prove itself">
-          <div className="max-w-3xl space-y-5 text-lg leading-8 text-[#465163]">
-            <p>
-              You do not need to be a marketer to interrogate a case study. You need five questions,
-              and you need to watch how comfortably they get answered. The first is the baseline. What
-              were the numbers before the agency started? A jump from 10 to 30 leads is a different
-              story from a jump from 300 to 320, and a good case study tells you which one it is.
-            </p>
-            <p>
-              The second is timeframe. Over what period did this happen? A result across a clean twelve
-              months is real. A result cherry-picked from the one strong month is a highlight reel. The
-              third is spend. What was the monthly budget behind the number, so you can judge whether it
-              maps to your own budget at all.
-            </p>
-            <p>
-              The fourth is quality. Were these qualified leads that the client&apos;s sales team accepted,
-              or just raw volume the platform reported? The fifth is the one that settles everything:
-              can I speak to that client? A short reference call cuts through every polished slide. An
-              agency confident in its work will make the introduction. If that door quietly closes,
-              you have your answer.
-            </p>
-          </div>
-        </BlogSection>
+      <BlogSection id={contents[3].id} title={contents[3].label}>
+        <p>There is no requirement for you to be a marketing expert to analyse a case study. Five key areas should be explored and the ease with which an agency can address them assessed. Firstly, what was the pre-agency situation? An increase in leads from 10 to 30 is a very different story to one of 300 to 320. Good case studies will clarify which is the situation.</p>
+        <p>Secondly, over what timescale did this occur? Ideally, this will be a clear 12-month period – representing authentic data. However, if data has been selectively taken from one particularly good month, then this is akin to a highlight reel. Thirdly, what was the monthly ad spend? This will allow you to assess whether this relates to your own budget.</p>
+        <p>Fourthly, were the leads qualified and accepted by the client’s sales function or were they simply raw lead volumes shown by a platform? Finally, and crucially, can you speak to the client? Following a highly professional presentation, a confident agency will proactively offer to set up a brief introductory meeting. Should this not then occur, you will have your answer.</p>
+      </BlogSection>
 
-    <BlogSection id="relevance-does-this-result-even-apply-to-you" title="Relevance: does this result even apply to you?">
-          <div className="max-w-3xl space-y-5 text-lg leading-8 text-[#465163]">
-            <p>
-              A case study can be completely honest and still be useless to you. The question is whether
-              the win transfers to your business, and that comes down to three checks. The first is
-              industry and buyer. Was the client selling to a buyer like yours, or is this a
-              low-consideration consumer product with nothing in common with your sales motion?
-            </p>
-            <p>
-              The second is deal size. A stunning result on a five thousand rupee product tells you very
-              little about whether the agency can generate qualified pipeline for a fifteen lakh
-              contract. The buying behaviour, the objections, and the sales support required are
-              different worlds. The third is sales cycle. A same-day purchase and a six-month B2B
-              evaluation need different strategies, and an agency that only has short-cycle wins may
-              never have run an account like yours.
-            </p>
-            <p>
-              This is why industry-adjacent proof matters more than a bigger headline from an unrelated
-              space. Read the discussion in{" "}
-              <Link href="/resources/blog/does-your-b2b-ads-agency-need-industry-experience" className="font-medium text-[#164E50] underline decoration-[#CDEECD] underline-offset-4 transition hover:text-[#103D3F]">
-                whether your B2B ads agency needs industry experience
-              </Link>
-              . Judge a case study on how close it sits to your reality, not on how big the number is.
-            </p>
-          </div>
-        </BlogSection>
+      <BlogSection id={contents[4].id} title={contents[4].label}>
+        <p>Even if a case study is fully transparent, it may still lack relevance to you. Assessing relevancy requires consideration of three areas. Initially, does the client’s target market mirror yours? Or is this for a low consideration, consumer-facing product which bears no relation to your sales process?</p>
+        <p>Next, consider contract value. Remarkable data for a 5 thousand rupee product will tell you little regarding an agency’s ability to produce qualified pipeline for a 15 lakh contract. Again, buying behaviours, client concerns and sales support will differ significantly. Finally, evaluate sales cycle duration. As mentioned, the sales process for an instant purchase differs greatly to that for a 6 month B2B evaluation. An agency with predominantly short sales cycle successes may have never managed an account of the type you run.</p>
+        <p>Whilst case studies from a related industry will often provide more relevant evidence, greater headline numbers from an unrelated sector are not necessarily better. Please see our blog on <Link href="/resources/blog/does-your-b2b-ads-agency-need-industry-experience" className={articleLink}>whether a B2B advertising agency should have industry expertise</Link> for further information. Assess the relevance of a case study, not simply its headline data.</p>
+      </BlogSection>
 
-    <BlogSection id="the-red-flags-that-tell-you-a-case-study-is-hiding-something" title="The red flags that tell you a case study is hiding something">
-          <div className="max-w-3xl space-y-5 text-lg leading-8 text-[#465163]">
-            <p>
-              A few patterns reliably mean the proof is thinner than it looks. No numbers at all, just
-              adjectives like massive growth and incredible results. Or numbers that stop at clicks and
-              cost per lead, never reaching pipeline or revenue. Both are ways of looking busy without
-              showing outcomes.
-            </p>
-            <p>
-              Next: no stated baseline, so you cannot tell what actually changed. A time window that is
-              suspiciously short or oddly specific, which usually means the rest of the timeline was
-              less flattering. And no client name plus no reference you can call, which removes the one
-              thing that would let you verify any of it.
-            </p>
-            <p>
-              The deepest red flag is results reported purely in platform metrics, with no link back to
-              the client&apos;s CRM or sales numbers. That tells you the agency optimised toward what the ad
-              platform counts, not toward what the business earns. These overlap with the warning signs
-              in{" "}
-              <Link href="/resources/blog/meta-ads-agency-red-flags" className="font-medium text-[#164E50] underline decoration-[#CDEECD] underline-offset-4 transition hover:text-[#103D3F]">
-                Meta ads agency red flags
-              </Link>
-              . One flag is a caution. Several together mean the case study is decoration.
-            </p>
-          </div>
-        </BlogSection>
+      <BlogSection id={contents[5].id} title={contents[5].label}>
+        <p>There are several common red flags which suggest that, despite a case study appearing robust, the evidence may in fact be lacking. Total absence of data is one. This is often accompanied by subjective language such as ‘huge growth’ and/or ‘phenomenal results’. Another red flag is data which does not extend beyond click-throughs and cost per lead – again failing to demonstrate results.</p>
+        <p>Further concerns include a lack of initial situation data, preventing you from establishing what had altered. An unusually brief or selectively extracted timescale is typically indicative of less favourable data in other periods. Additionally, the absence of a client name and point of contact negates the one means by which you could validate a case study.</p>
+        <p>Of the greatest concern is data which is wholly platform orientated and has no connection to the client’s CRM or sales data. Such data demonstrates that an agency has optimised for what a platform measures, not for what a business actually earns. These are also pertinent to the <Link href="/resources/blog/meta-ads-agency-red-flags" className={articleLink}>red flags around Meta advertising agencies</Link>. Individually, these are points for concern. However, in combination, they signify that a case study is largely ornamental.</p>
+      </BlogSection>
 
-    <BlogSection id="what-the-data-says-about-proof-and-outcomes" title="What the data says about proof and outcomes">
-          <div className="max-w-3xl space-y-5 text-lg leading-8 text-[#465163]">
-            <p>
-              The reason surface metrics mislead is structural. Gartner finds that B2B buyers spend only
-              about{" "}
-              <Cite href="https://www.gartner.com/en/sales/insights/b2b-buying-journey">
-                17 percent of their entire buying journey meeting with potential suppliers, and when
-                comparing several suppliers, just 5 to 6 percent of that time with any one sales rep
-              </Cite>
-              . Most of the buying happens out of sight, so a case study built on top-of-funnel activity
-              tells you almost nothing about whether real buyers moved toward a sale.
-            </p>
-            <p>
-              The metrics that survive scrutiny are the ones tied to money. Trade Press Services argues
-              that vanity numbers like impressions, likes, and lead volume{" "}
-              <Cite href="https://www.tradepressservices.com/vanity-metrics-are-killing-marketing-roi-what-to-measure-instead/">
-                rarely demonstrate how marketing impacts pipeline, revenue, or customer acquisition, and
-                should be replaced by conversion rate, cost per acquisition, return on ad spend, and
-                lead-to-opportunity conversion
-              </Cite>
-              . Those are exactly the numbers a strong case study will show, and the ones a weak one
-              quietly avoids. These are US and global figures, but the logic holds in India too.
-            </p>
-            <p>
-              You can see how we present our own numbers, with context rather than bare headlines, on our{" "}
-              <Link href="/results" className="font-medium text-[#164E50] underline decoration-[#CDEECD] underline-offset-4 transition hover:text-[#103D3F]">
-                results page
-              </Link>
-              .
-            </p>
-          </div>
-        </BlogSection>
+      <BlogSection id={contents[6].id} title={contents[6].label}>
+        <p>The misleading nature of vanity data is intrinsically connected to the B2B buying process. <Cite href={sources[0].href}>Research by Gartner</Cite> shows that clients only meet with prospective suppliers for around 17% of their total buying journey. Of this, just 5-6% is spent with any one sales person when researching more than one supplier. Predominantly, buying decisions are made behind the scenes. Consequently, case studies which centre upon top of funnel data provide practically no insight into whether genuine clients have indeed proceeded towards a sale.</p>
+        <p>Financially-linked data is more robust. <Cite href={sources[2].href}>Trade Press Services</Cite> claims that vanity metrics such as impressions, likes and lead volume are rarely conducive to analysing how well marketing affects pipeline generation, revenue and customer acquisition. They recommend that these should instead be supplanted by conversion rates, cost per acquisition, return on ad spend and lead to opportunity conversion. Exactly these data points will be highlighted in good case studies. Poorer case studies will tend to avoid them. Although the statistics referenced here relate to the US and global markets, the principles are also relevant in India.</p>
+        <p>See how we contextualise our data on our <Link href="/results" className={articleLink}>results page</Link>.</p>
+      </BlogSection>
 
-    <BlogSection id="a-quick-checklist-you-can-use-on-any-portfolio" title="A quick checklist you can use on any portfolio">
-          <div className="max-w-3xl space-y-5 text-lg leading-8 text-[#465163]">
-            <p>
-              Before your next agency call, run each case study through six questions. Does it show a
-              baseline you can see the change from? Does it state a real timeframe and the spend behind
-              the result? Does it report qualified leads or pipeline, not just clicks and cost per lead?
-            </p>
-            <p>
-              Then three more. Is the client similar to you in industry, deal size, and sales cycle? Is
-              there a name and a reference you could actually call? And does at least one number tie back
-              to revenue rather than a platform dashboard? If a case study fails three or more of these,
-              it is telling you a smaller story than the headline claims. For the wider view of judging
-              an agency once it starts work, read{" "}
-              <Link href="/resources/blog/how-to-measure-marketing-agency-performance" className="font-medium text-[#164E50] underline decoration-[#CDEECD] underline-offset-4 transition hover:text-[#103D3F]">
-                how to measure marketing agency performance
-              </Link>
-              .
-            </p>
-            <p>
-              If you would rather have a second pair of eyes, that is what our{" "}
-              <Link href="/free-audit" className="font-medium text-[#164E50] underline decoration-[#CDEECD] underline-offset-4 transition hover:text-[#103D3F]">
-                free audit
-              </Link>{" "}
-              is for. Send us the case studies you are weighing and we will tell you which numbers are
-              real and which are decoration.
-            </p>
-          </div>
-        </BlogSection>
+      <BlogSection id={contents[7].id} title={contents[7].label}>
+        <p>Ahead of your next agency meeting, analyse each case study against the following 6 points. Does it include valid pre-and-post data? Is there a defined timescale and associated expenditure? Does it display qualified leads or pipeline, as opposed to click-throughs and cost per lead?</p>
+        <p>Then, assess:</p>
+        <ul className={listClassName}>
+          <li>Whether the client is similar to you in terms of industry, target market and sales cycle;</li>
+          <li>Whether there is a named client and point of contact; and</li>
+          <li>Whether at least one data point relates to revenue, and not just to a platform dashboard. Should a case study score poorly against 3 or more of these, then it is conveying a less substantial message than its headline suggests. To further understand how to analyse an agency’s performance having engaged them, please see <Link href="/resources/blog/how-to-measure-marketing-agency-performance" className={articleLink}>our blog on this subject</Link>.</li>
+        </ul>
+        <p>Should you prefer, we can also undertake this analysis for you. Simply email us the case studies that you are analysing and we will identify which data is valid and which is ornamental.</p>
+      </BlogSection>
 
-    <BlogSection id="common-questions-about-evaluating-agency-case-studies" title="Common questions about evaluating agency case studies">
-          <FAQ faqs={faqs}/>
-        </BlogSection>
+      <BlogSection id={contents[8].id} title={contents[8].label}>
+        <FAQ faqs={faqs} />
+      </BlogSection>
 
-    <BlogSection id="sources" title="Sources">
-          <SourceList sources={[
-            {
-                label: "Gartner, The B2B Buying Journey [global]",
-                href: "https://www.gartner.com/en/sales/insights/b2b-buying-journey",
-            },
-            {
-                label: "Improvado, Vanity Metrics: Definition, Examples and What to Track Instead [US/global]",
-                href: "https://improvado.io/blog/what-is-a-vanity-metric",
-            },
-            {
-                label: "Trade Press Services, Vanity Metrics Are Killing Marketing ROI: What to Measure Instead [US/global]",
-                href: "https://www.tradepressservices.com/vanity-metrics-are-killing-marketing-roi-what-to-measure-instead/",
-            },
-            {
-                label: "Sopro, B2B Buyer Statistics and Insights [US/global]",
-                href: "https://sopro.io/resources/blog/b2b-buyer-statistics-and-insights/",
-            },
-        ]}/>
-        </BlogSection>
- </BlogArticle>);
+      <BlogSection id={contents[9].id} title={contents[9].label}>
+        <SourceList sources={sources} />
+      </BlogSection>
+    </BlogArticle>
+  );
 }
