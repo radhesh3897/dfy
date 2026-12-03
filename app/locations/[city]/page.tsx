@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { MumbaiLocationPage } from "@/components/MumbaiLocationPage";
 import { PuneLocationPage, punePage } from "@/components/PuneLocationPage";
 import Image from "next/image";
 import Link from "next/link";
@@ -83,7 +84,7 @@ export default async function CityLocationPage({ params }: LocationPageProps) {
 
   if (slug === "pune") return <PuneLocationPage />;
 
-  const isMumbai = slug === "mumbai";
+  if (slug === "mumbai") return <MumbaiLocationPage location={location} />;
   const keyword = `lead generation agency in ${location.city}`;
   const cityIndustries = [...new Set([...location.sectors, ...defaultIndustries])].slice(0, 8);
 
@@ -200,28 +201,14 @@ export default async function CityLocationPage({ params }: LocationPageProps) {
             placeholder="Meta Ads screenshot placeholder"
             imageSrc="/proof/meta-ads-account-snapshot.png"
             imageAlt="Meta Ads dashboard snapshot showing lead and qualification data"
-            metrics={[isMumbai ? "About 48% marked qualified" : "47% qualified leads", "159 qualified leads", "333 total leads"]}
-            context={isMumbai ? "This anonymised snapshot omits the campaign dates, industry, geography, and qualification rules." : undefined}
+            metrics={["47% qualified leads", "159 qualified leads", "333 total leads"]}
           />
-          {isMumbai ? (
-            <article className="rounded-[16px] border border-[#dfe9dc] bg-white p-5 shadow-[0_18px_45px_rgba(5,5,5,0.05)]">
-              <p className="text-xs font-black uppercase tracking-[0.16em] text-[#164E50]">Google Search + Meta Ads</p>
-              <h3 className="mt-4 text-xl font-black tracking-[-0.02em]">Reliance Animation enrolment campaign</h3>
-              <p className="mt-3 text-base leading-7 text-[#465163]">
-                In one month, this animation training campaign generated 100+ leads from 2,645 paid clicks. DFY used Google Search and Meta Ads together. The figures cover the combined campaign.
-              </p>
-              <Link href="/results/reliance-animation" className="mt-4 inline-block text-sm font-semibold text-[#164E50] underline underline-offset-4">
-                Read the Reliance Animation case study
-              </Link>
-            </article>
-          ) : (
-            <SnapshotCard
-              title="Google Ads Snapshot"
-              label="Google Ads + Search Intent Review"
-              placeholder="Google Ads screenshot placeholder"
-              metrics={["Lower CPL", "Higher-intent enquiries", "Better campaign visibility"]}
-            />
-          )}
+          <SnapshotCard
+            title="Google Ads Snapshot"
+            label="Google Ads + Search Intent Review"
+            placeholder="Google Ads screenshot placeholder"
+            metrics={["Lower CPL", "Higher-intent enquiries", "Better campaign visibility"]}
+          />
         </div>
       </Section>
 
@@ -290,7 +277,6 @@ function SnapshotCard({
   imageSrc,
   imageAlt,
   metrics,
-  context,
 }: {
   title: string;
   label: string;
@@ -298,7 +284,6 @@ function SnapshotCard({
   imageSrc?: string;
   imageAlt?: string;
   metrics: string[];
-  context?: string;
 }) {
   return (
     <article className="rounded-[16px] border border-[#dfe9dc] bg-white p-5 shadow-[0_18px_45px_rgba(5,5,5,0.05)]">
@@ -326,7 +311,6 @@ function SnapshotCard({
           </p>
         ))}
       </div>
-      {context && <p className="mt-4 text-sm leading-6 text-[#465163]">{context}</p>}
     </article>
   );
 }
