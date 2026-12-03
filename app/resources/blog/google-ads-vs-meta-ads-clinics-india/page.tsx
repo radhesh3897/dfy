@@ -12,7 +12,7 @@ const description =
   "For Indian clinics, which advertising channel should be analysed? Consider search intent, search terms, online booking and face-to-face consultation. Compare Google Search and Meta advertising.";
 const published = "2026-10-19";
 const updated = "2026-11-30";
-export const metadata: Metadata = pageMetadata({ title, description, path });
+export const metadata: Metadata = pageMetadata({ title: "Google Ads vs Meta Ads for Clinics in India", description, path });
 
 const contents = [
   { id: "channel-choice", label: "Which advertising channel should be analysed?" },

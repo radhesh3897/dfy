@@ -53,6 +53,13 @@ export default function LeadQualityChecklistPage() {
         </div>
       </Section>
 
+      <Section tone="white" title="Run the checklist on real enquiries">
+        <div className="max-w-3xl space-y-4 text-base leading-7 text-[#465163]">
+          <p>Pick a recent group of leads from one campaign. Ask sales to record the answers they have, mark missing information as unknown, and give a short reason for each disqualification. Use the same criteria for every lead in that group.</p>
+          <p>Look for the most common reason before changing the campaign. If many leads sit outside your service area, check the location settings and the ad copy. If qualified leads stop replying after the first message, review response times and the next step you ask them to take. Record one change and compare the next group using the same checklist.</p>
+        </div>
+      </Section>
+
       <CTASection
         title="Want DFY to review these gaps for you?"
         text="Book a call and we will review the paid acquisition path from first click to follow-up."

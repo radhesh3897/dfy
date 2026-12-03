@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/site";
 const path = "/resources/blog/interior-design-lead-generation-india";
 const description = "Interior design lead generation in India: how to attract higher-value project enquiries from Meta and Google Ads, qualify on budget, and win more consultations.";
 export const metadata: Metadata = pageMetadata({
-    title: "Interior Design Lead Generation in India: Better Project Leads",
+    title: "Interior Design Lead Generation in India",
     description,
     path,
     keywords: [

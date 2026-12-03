@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/site";
 const path = "/resources/blog/landing-page-conversion-rate-service-businesses";
 const description = "What conversion rate should your landing page hit? Here are the benchmarks for service businesses running paid ads in India, and how to close the gap if you are below them.";
 export const metadata: Metadata = pageMetadata({
-    title: "Landing Page Conversion Rate Benchmarks for Service Businesses India",
+    title: "Landing Page Conversion Rates for Service Businesses",
     description,
     path,
 });

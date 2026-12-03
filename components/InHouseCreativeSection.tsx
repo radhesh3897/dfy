@@ -142,9 +142,9 @@ function CreativeCard({
       <Image
         src={card.src}
         alt={card.title}
-        fill
-        sizes={size === "mobile" ? "42vw" : "(max-width: 1024px) 310px, 360px"}
-        className="object-cover transition duration-500 group-hover:scale-[1.02]"
+        width={size === "mobile" ? 168 : 360}
+        height={size === "mobile" ? 168 : 360}
+        className="size-full object-cover transition duration-500 group-hover:scale-[1.02]"
       />
       <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/20" />
     </article>

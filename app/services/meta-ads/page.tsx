@@ -34,32 +34,32 @@ const proofSlots = [
 const problemCards = [
   {
     title: "Poor quality leads",
-    text: "Too broad or indifferent targeting results in people signing up to forms, but they rarely then enter proper dialogue.",
+    text: "People fill in the form, but few are ready for a sales conversation. Your ad or form may be attracting the wrong audience.",
     icon: "filter",
   },
   {
     title: "Incorrect targeting",
-    text: "Ads do not reach the correct audience as the advertising platform fails to learn from actual sales.",
+    text: "Meta sees who fills in a form. Without sales feedback, it has less information about who goes on to buy.",
     icon: "target",
   },
   {
-    title: "Misalignment between creative and target audience",
-    text: "Although visually appealing, the advertising lacks relevance to your optimum client.",
+    title: "Creative misses the buyer",
+    text: "The ad may look good while giving the right buyer little reason to enquire.",
     icon: "message",
   },
   {
     title: "No CRM integration",
-    text: "As there is no tracking, Meta Ads seeks to maximise form sign ups, and does not optimise for good quality sales leads.",
+    text: "If your account only tracks form submissions, Meta can focus on getting more of them. CRM feedback helps it learn which leads qualify.",
     icon: "database",
   },
   {
     title: "Poor landing page",
-    text: "Slow loading, inadequate selling proposition, poor evidence and / or poor user experience can all silently affect your conversion rate.",
+    text: "A slow page, a vague offer, or a confusing form can put buyers off before they enquire.",
     icon: "window",
   },
   {
     title: "Unclear CAC",
-    text: "Without accurate knowledge of your cost per customer, it is difficult to effectively scale your investment.",
+    text: "If you cannot see what it costs to win a customer, it is hard to decide how much more to spend.",
     icon: "bars",
   },
 ];
@@ -68,25 +68,25 @@ const methodSteps = [
   {
     number: "01",
     title: "Discover & Strategy",
-    text: "We determine your selling proposition, audience and positioning and analyse your funnel and sales qualification processes.",
+    text: "We define your offer and audience. Then we review the steps from ad click to sales call.",
     icon: "target",
   },
   {
     number: "02",
     title: "Build & Deploy",
-    text: "We then design and deploy advertising, landing pages, test creative and set up the ideal lead generation process.",
+    text: "We build campaigns and landing pages, set up lead capture, and test ads with different messages.",
     icon: "pen",
   },
   {
     number: "03",
     title: "Track & Integrate",
-    text: "We integrate data on campaign effectiveness, CRM progression and sales information.",
+    text: "We connect campaign data to your CRM so you can see which leads progress to calls and sales.",
     icon: "database",
   },
   {
     number: "04",
     title: "Optimize & Scale",
-    text: "We intensify our focus on good quality information and minimise inefficiencies in order to then effectively scale investment.",
+    text: "We cut spend on weak campaigns and put more behind ads that bring qualified leads.",
     icon: "growth",
   },
 ];
@@ -94,22 +94,22 @@ const methodSteps = [
 const methodPillars = [
   {
     title: "Strategy & Positioning",
-    text: "Establish your ICP, refine your selling proposition and devise a Meta Ads strategy around good quality lead intent.",
+    text: "We define your ideal customer and refine the offer before choosing what to test on Meta.",
     icon: "target",
   },
   {
     title: "Effective Creative",
-    text: "Design relevant, engaging and evidential advertising to appeal to your optimum client.",
+    text: "We write and design ads that speak to the buyer’s problem and show what you can deliver.",
     icon: "video",
   },
   {
     title: "Tracking & CRM Integration",
-    text: "Integrate information regarding where leads originate, CRM progression and sales data to ensure decisions are data informed.",
+    text: "We track where leads came from and what happened after the first enquiry.",
     icon: "database",
   },
   {
     title: "Optimise and Scale Profitably",
-    text: "Minimise inefficiency, enhance the quality of conversions and scale investment in those areas shown to be effective.",
+    text: "We reduce wasted spend and grow campaigns that bring in qualified buyers at a workable cost.",
     icon: "growth",
   },
 ];
@@ -335,58 +335,6 @@ const whyItems = [
   },
 ];
 
-const metaAdsFaqPageSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "What Meta Ads budget does a B2B service business need in India?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text:
-          "A minimum of ₹50,000 per month ad spend is recommended for B2B service businesses running Meta Ads in India. Below this threshold the algorithm does not accumulate enough conversion data to exit the learning phase reliably. Done For You manages Meta Ads accounts from ₹50,000 to ₹5,00,000 per month.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How long before Meta Ads generate consistent leads for a service business?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text:
-          "Meta Ads for service businesses typically show initial lead flow within 2 to 3 weeks. Consistent, quality lead flow stabilises between 45 and 90 days as the algorithm learns which audiences convert downstream. The first 30 days should be treated as a data-collection phase, not a performance phase.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Should B2B service businesses use Lead Ads or website conversion campaigns on Meta?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text:
-          "Website conversion campaigns generally produce higher-quality leads for B2B service businesses because the visitor has to leave Meta and engage with your landing page before submitting. Lead Ads produce higher volume at lower CPL but lower intent. Done For You typically starts with website conversions for B2B and uses Lead Ads only with a strong qualification form.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "What is CBO vs ABO in Meta Ads and which should service businesses use?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text:
-          "CBO (Campaign Budget Optimisation) lets Meta distribute budget across ad sets automatically. ABO (Ad Set Budget Optimisation) gives manual control over each ad set's spend. Done For You uses ABO for testing new audiences and creatives, then moves proven combinations to CBO for scaling.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How does Done For You improve Meta Ads lead quality over time?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text:
-          "Done For You improves Meta Ads lead quality through three systems: tighter audience targeting using high-intent signals, landing pages built to qualify visitors before form submission, and a CRM feedback loop that sends downstream conversion data back to Meta via CAPI. This combination typically reduces poor-fit leads by 40 to 60 percent within 90 days.",
-      },
-    },
-  ],
-};
-
 export default function MetaAdsPage() {
   return (
     <>
@@ -413,7 +361,6 @@ export default function MetaAdsPage() {
           serviceType: "Meta Ads management",
         })}
       />
-      <JsonLd data={metaAdsFaqPageSchema} />
       <HeroSection />
       <CaseStudyHighlight slug="talentz" copy={talentzHighlight} />
       <ProblemSection />
@@ -439,10 +386,10 @@ function HeroSection() {
               Meta Ads
             </p>
             <h1 className="mt-7 max-w-[690px] text-[clamp(2.65rem,7vw,5.25rem)] font-medium leading-[0.98] tracking-[-0.06em]">
-              Develop a system which generates good quality leads from your Meta Ads.
+              Get more qualified leads from Meta Ads.
             </h1>
             <p className="mt-7 max-w-[650px] text-lg leading-8 tracking-[-0.01em] text-[#465163] sm:text-xl sm:leading-9">
-              Our Meta Ads service development process uses data from a service company’s CRM and lead quality information to continually attract, qualify and convert optimal leads.
+              We run Meta Ads for service businesses. We use your CRM and sales feedback to see which ads bring in buyers who are a good fit.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <ButtonLink href="/#free-audit-form" className="min-h-[58px] rounded-md px-7 text-base sm:text-lg">
@@ -454,6 +401,9 @@ function HeroSection() {
                 <span className="ml-3" aria-hidden="true">-&gt;</span>
               </ButtonLink>
             </div>
+            <p className="mt-6 max-w-xl text-sm leading-6 text-[#465163]">
+              Start with our <Link className="font-medium text-[#164E50] underline underline-offset-4" href="/resources/meta-ads-for-service-businesses">Meta Ads guide for service businesses</Link>. If you run a gym or studio, see our <Link className="font-medium text-[#164E50] underline underline-offset-4" href="/services/gym-lead-generation">gym lead generation service</Link> for trial bookings and membership enquiries.
+            </p>
           </div>
 
           <div className="grid gap-4 md:grid-cols-[1fr_0.52fr]">

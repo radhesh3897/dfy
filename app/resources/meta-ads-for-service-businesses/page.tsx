@@ -63,6 +63,13 @@ export default function MetaAdsGuidePage() {
         </div>
       </Section>
 
+      <Section tone="white" title="Test lead quality with a matched pair of ads">
+        <div className="max-w-3xl space-y-4 text-base leading-7 text-[#465163]">
+          <p>Pick one offer and keep the audience, form, and budget comparable. In one ad, describe the service broadly. In the other, call out who the offer is for and name a real constraint, such as the location you serve or the type of project you accept.</p>
+          <p>Give sales a shared definition of a qualified lead before the test starts. After follow-up, compare how many leads matched that definition, how many booked a call, and what each qualified lead cost. Review lead notes to see whether people understood the offer.</p>
+        </div>
+      </Section>
+
       <CTASection
         title="Want better signal from your Meta campaigns?"
         text="Start with a quick call. We will review the campaign, creative, landing page, tracking, and lead quality loop."

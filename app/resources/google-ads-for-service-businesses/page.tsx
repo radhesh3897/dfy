@@ -63,6 +63,13 @@ export default function GoogleAdsGuidePage() {
         </div>
       </Section>
 
+      <Section tone="white" title="Review your search terms before raising the budget">
+        <div className="max-w-3xl space-y-4 text-base leading-7 text-[#465163]">
+          <p>Pull the search terms for one service and group them into three buckets: people ready to hire, people comparing options, and people looking for something you do not sell. For example, a commercial cleaning company might keep “office cleaning quote” and exclude clear job-seeker phrases.</p>
+          <p>Check where each useful search leads. Someone asking for a quote should land on a page that explains the service area and how to request an estimate. Then compare the campaigns by qualified calls and booked appointments. Give recent leads time to progress before you judge the result.</p>
+        </div>
+      </Section>
+
       <CTASection
         title="Want to see which search leads are worth paying for?"
         text="Book a call and we will review campaigns, landing pages, tracking, CRM flow, and follow-up quality."

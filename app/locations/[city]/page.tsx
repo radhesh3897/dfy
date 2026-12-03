@@ -7,7 +7,7 @@ import { ButtonLink } from "@/components/ButtonLink";
 import { CTASection } from "@/components/CTASection";
 import { JsonLd } from "@/components/JsonLd";
 import { Section } from "@/components/Section";
-import { breadcrumbSchema, faqSchema, webPageSchema } from "@/lib/schema";
+import { breadcrumbSchema, faqSchema, serviceSchema, webPageSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/site";
 import { getLocationPage, locationPages, serviceLinks } from "@/data/locationPages";
 
@@ -85,24 +85,6 @@ export default async function CityLocationPage({ params }: LocationPageProps) {
 
   const keyword = `lead generation agency in ${location.city}`;
   const cityIndustries = [...new Set([...location.sectors, ...defaultIndustries])].slice(0, 8);
-  const localBusinessSchema = {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    name: "Done For You",
-    description: `B2B lead generation agency serving businesses in ${location.city} through Meta Ads and Google Ads management.`,
-    url: `https://www.doneforyou.in/locations/${location.slug}`,
-    email: "radhesh@doneforyou.in",
-    areaServed: {
-      "@type": "City",
-      name: location.city,
-    },
-    serviceType: ["Meta Ads Management", "Google Ads Management", "B2B Lead Generation"],
-    parentOrganization: {
-      "@type": "Organization",
-      name: "Done For You",
-      url: "https://www.doneforyou.in",
-    },
-  };
 
   return (
     <>
@@ -121,7 +103,15 @@ export default async function CityLocationPage({ params }: LocationPageProps) {
         ])}
       />
       <JsonLd data={faqSchema(location.faqs)} />
-      <JsonLd data={localBusinessSchema} />
+      <JsonLd
+        data={serviceSchema({
+          name: `B2B Lead Generation in ${location.city}`,
+          description: `Meta Ads and Google Ads management for service businesses in ${location.city}.`,
+          path: `/locations/${location.slug}`,
+          serviceType: "B2B lead generation",
+          areaServed: location.city,
+        })}
+      />
 
       <section className="bg-[#fbfbf8] py-16 text-[#050505] sm:py-24">
         <div className="container-wide grid gap-8 lg:grid-cols-[minmax(0,1fr)_390px] lg:items-center">
@@ -332,7 +322,7 @@ function FaqLinks({ question }: { question: string }) {
       : lowerQuestion.includes("crm") || lowerQuestion.includes("tracking") || lowerQuestion.includes("nurture")
         ? [{ label: "CRM, Tracking & Nurture", href: "/services/crm-tracking-nurture" }]
         : [
-            { label: "B2B Lead Generation", href: "/services/b2b-lead-generation" },
+            { label: "B2B Lead Generation", href: "/b2b-lead-generation-agency" },
             { label: "Free Audit", href: "/free-audit" },
           ];
 

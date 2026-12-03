@@ -14,24 +14,24 @@ type GoogleAdsServicePageProps = {
 
 const problemCards = [
   {
-    title: "Wastage via broad matching",
-    text: "Marketing is spent on too wide a match, along with irrelevant competitors and search terms which are not near to purchase point.",
+    title: "Spend on irrelevant searches",
+    text: "Broad targeting can spend your budget on searches from people who are unlikely to buy. Review the actual terms people used before they clicked.",
     icon: "money",
   },
   {
-    title: "Conversion monitoring ceases at the online form",
-    text: "Whilst the account may monitor leads, the business has no insight into which searches led to good discussions.",
+    title: "Tracking stops at the form",
+    text: "Your account tracks form fills, but your sales team needs to know which searches led to qualified conversations.",
     icon: "track",
     quote: "We know which keyword got the lead. We do not know if that lead was worth calling.",
   },
   {
-    title: "Campaigns deployed, but then… nothing!",
-    text: "There is often no refinement schedule, search term review or post-deployment plan in addition to the initial account set-up.",
+    title: "No plan after launch",
+    text: "After launch, someone needs to review search terms, check lead quality, and decide what to change.",
     icon: "launch",
   },
   {
-    title: "Account infrastructure is misaligned",
-    text: "Aspects such as budget, search interest, brand and service type are not correctly separated so the account is unable to effectively refine itself.",
+    title: "Campaigns are hard to compare",
+    text: "When brand searches and different services share one budget, it gets harder to see where your money goes and which campaigns work.",
     icon: "structure",
     quote: "The account spends every day, but no one can explain what is being learned.",
   },
@@ -42,7 +42,7 @@ const problemCards = [
   },
   {
     title: "We have seen this before",
-    text: "DFY re-engineers accounts to ensure search interest, landing page relevance and sales intelligence are optimally aligned and then increases investment.",
+    text: "We connect search terms, landing pages, and sales feedback. We increase spend once we can see which campaigns bring in qualified leads.",
     icon: "check",
     support: true,
   },
@@ -51,32 +51,32 @@ const problemCards = [
 const methodPhases = [
   {
     title: "Audit & foundations",
-    summary: "Before deploying investment we analyse the account, funnel, monitoring and search interest so decisions are based on fact rather than assumption.",
+    summary: "We check your account, landing pages, search terms, and tracking before spending more.",
     icon: "search",
   },
   {
     title: "Strategy & infrastructure",
-    summary: "An account is organised by search interest and service type, alongside budget management, to allow effective refinement.",
+    summary: "We group campaigns by service and what people are searching for. That makes it easier to see where the budget goes.",
     icon: "structure",
   },
   {
     title: "Advertising & landing pages",
-    summary: "Advertising, offer and landing page relevance is aligned so that high-interest searchers engage with a conversion-focused landing page.",
+    summary: "We match the ad and landing page to the search. The page explains the offer and gives the buyer a clear way to enquire.",
     icon: "page",
   },
   {
     title: "Deployment & refinement",
-    summary: "A defined refinement programme, initial intelligence gathering and controlled refinement all underpin our deployment approach – rather than a passive deployment model.",
+    summary: "We launch with a review plan. Once we see the first search terms and sales feedback, we adjust targeting, bids, and pages.",
     icon: "launch",
   },
   {
     title: "Refinement & reporting",
-    summary: "Investment is linked to quality leads and sales intelligence. Refinement is then undertaken based on factors influencing lead generation.",
+    summary: "We connect campaign spend to qualified leads and sales outcomes. The results guide the next changes.",
     icon: "chart",
   },
   {
     title: "Investment increase & diversification",
-    summary: "Following validation that a campaign is successfully generating quality leads, investment is increased and new search interest areas are entered in a controlled manner.",
+    summary: "When a campaign brings in qualified leads at a workable cost, we can increase its budget or test new searches.",
     icon: "rocket",
   },
 ];
@@ -292,7 +292,7 @@ function HeroSection() {
               Google Ads
             </h1>
             <p className="mt-7 max-w-[690px] text-lg leading-8 tracking-[-0.01em] text-[#465163] sm:text-xl sm:leading-9">
-              We develop, manage and refine Google Ads to create a service and B2B advertising solution that delivers quality leads and growth.
+              We manage Google Ads for B2B and service businesses. We connect search terms, landing pages, and sales feedback so you can see which campaigns drive qualified enquiries.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <ButtonLink href="/#free-audit-form" className="min-h-[58px] rounded-md px-7 text-base sm:text-lg">
