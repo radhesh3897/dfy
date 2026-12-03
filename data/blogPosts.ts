@@ -154,13 +154,13 @@ export const blogPosts: BlogPost[] = [
     updated: "2026-10-18",
   },
   {
-    title: "WhatsApp Lead Nurture for Service Businesses",
+    title: "WhatsApp lead nurturing for service providers",
     description:
-      "WhatsApp can support timely follow-up for service businesses in India. Here is how to build a nurture sequence that converts paid ad enquiries into booked calls.",
+      "WhatsApp can be used effectively by Indian service providers to help follow up with enquirers. Discover how to create a WhatsApp lead nurturing programme to turn advertising leads into appointments.",
     href: "/resources/blog/whatsapp-lead-nurture-service-businesses",
     category: "Lead nurture",
     date: "2026-06-20",
-    updated: "2026-10-18",
+    updated: "2026-12-03",
   },
   {
     title: "Landing Page Conversion Rate Benchmarks India",

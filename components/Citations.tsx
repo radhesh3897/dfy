@@ -29,12 +29,12 @@ export function PullQuote({ quote, attribution }: { quote: string; attribution: 
 
 type Source = { label: string; href: string };
 
-export function SourceList({ sources }: { sources: Source[] }) {
+export function SourceList({ sources, numberSuffix = "." }: { sources: Source[]; numberSuffix?: string }) {
   return (
     <ol className="max-w-3xl space-y-3 text-base leading-7 text-[#465163]">
       {sources.map((source, index) => (
         <li key={source.href} className="flex gap-3">
-          <span className="font-medium text-[#164E50]">{index + 1}.</span>
+          <span className="font-medium text-[#164E50]">{index + 1}{numberSuffix}</span>
           <Cite href={source.href}>{source.label}</Cite>
         </li>
       ))}
