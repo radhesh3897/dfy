@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ButtonLink";
@@ -362,7 +362,9 @@ export default function MetaAdsPage() {
         })}
       />
       <HeroSection />
-      <CaseStudyHighlight slug="talentz" copy={talentzHighlight} />
+      <div className="max-sm:[content-visibility:auto] max-sm:[contain-intrinsic-block-size:auto_950px]">
+        <CaseStudyHighlight slug="talentz" copy={talentzHighlight} />
+      </div>
       <ProblemSection />
       <MethodSection />
       <AdFormatsSection />
@@ -392,17 +394,17 @@ function HeroSection() {
               We run Meta Ads for service businesses. We use your CRM and sales feedback to see which ads bring in buyers who are a good fit.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href="/#free-audit-form" className="min-h-[58px] rounded-md px-7 text-base sm:text-lg">
+              <ButtonLink prefetch={false} href="/#free-audit-form" className="min-h-[58px] rounded-md px-7 text-base sm:text-lg">
                 Book a Call
                 <span className="ml-3" aria-hidden="true">-&gt;</span>
               </ButtonLink>
-              <ButtonLink href="#meta-method" variant="secondary" className="min-h-[58px] rounded-md border-[#164E50] px-7 text-base text-[#164E50] sm:text-lg">
+              <ButtonLink prefetch={false} href="#meta-method" variant="secondary" className="min-h-[58px] rounded-md border-[#164E50] px-7 text-base text-[#164E50] sm:text-lg">
                 View Services
                 <span className="ml-3" aria-hidden="true">-&gt;</span>
               </ButtonLink>
             </div>
             <p className="mt-6 max-w-xl text-sm leading-6 text-[#465163]">
-              Start with our <Link className="font-medium text-[#164E50] underline underline-offset-4" href="/resources/meta-ads-for-service-businesses">Meta Ads guide for service businesses</Link>. If you run a gym or studio, see our <Link className="font-medium text-[#164E50] underline underline-offset-4" href="/services/gym-lead-generation">gym lead generation service</Link> for trial bookings and membership enquiries.
+              Start with our <Link prefetch={false} className="font-medium text-[#164E50] underline underline-offset-4" href="/resources/meta-ads-for-service-businesses">Meta Ads guide for service businesses</Link>. If you run a gym or studio, see our <Link prefetch={false} className="font-medium text-[#164E50] underline underline-offset-4" href="/services/gym-lead-generation">gym lead generation service</Link> for trial bookings and membership enquiries.
             </p>
           </div>
 
@@ -421,7 +423,7 @@ function HeroSection() {
           ))}
         </div>
 
-        <article className="mt-8 rounded-[18px] border border-[#CDEECD] bg-white p-5 shadow-[0_22px_70px_rgba(22,78,80,0.08)] lg:p-8">
+        <article className="mt-8 max-sm:[content-visibility:auto] max-sm:[contain-intrinsic-block-size:auto_1450px] rounded-[18px] border border-[#CDEECD] bg-white p-5 shadow-[0_22px_70px_rgba(22,78,80,0.08)] lg:p-8">
           <div className="grid gap-8 xl:grid-cols-[0.9fr_1.1fr] xl:items-center">
             <div>
               <h2 className="inline-flex rounded-md bg-[#EEF8EE] px-4 py-2 text-sm font-medium uppercase tracking-[0.1em] text-[#164E50]">
@@ -457,7 +459,7 @@ function CampaignPerformanceCard() {
           </span>
           <div>
             <p className="text-lg font-medium">Campaigns</p>
-            <Link href="#meta-method" className="mt-1 inline-block text-sm text-[#164E50] underline">View Services</Link>
+            <Link prefetch={false} href="#meta-method" className="mt-1 inline-block text-sm text-[#164E50] underline">View Services</Link>
           </div>
         </div>
         <span className="inline-flex items-center gap-2 text-sm font-medium text-[#164E50]">
@@ -495,7 +497,7 @@ function CampaignPerformanceCard() {
 
 function AdPreviewCard() {
   return (
-    <article className="rounded-[18px] border border-[#dfe6df] bg-white p-5 shadow-[0_22px_70px_rgba(22,78,80,0.08)]">
+    <article className="max-sm:[content-visibility:auto] max-sm:[contain-intrinsic-block-size:auto_480px] rounded-[18px] border border-[#dfe6df] bg-white p-5 shadow-[0_22px_70px_rgba(22,78,80,0.08)]">
       <div className="flex items-center gap-3">
         <span className="grid size-11 place-items-center rounded-full bg-[#164E50] text-sm font-medium text-white">DFY</span>
         <div>
@@ -519,7 +521,7 @@ function AdPreviewCard() {
 
 function ProblemSection() {
   return (
-    <section className="bg-[#08111F] py-16 text-white sm:py-20 lg:py-24">
+    <section className="max-sm:[content-visibility:auto] max-sm:[contain-intrinsic-block-size:auto_2420px] bg-[#08111F] py-16 text-white sm:py-20 lg:py-24">
       <div className="container-wide">
         <header className="mx-auto max-w-[950px] text-center">
           <span className="mx-auto mt-5 block h-1 w-16 rounded-full bg-[#88DE7B]" />
@@ -548,7 +550,7 @@ function ProblemSection() {
 
 function MethodSection() {
   return (
-    <section id="meta-method" className="bg-white py-16 text-[#050505] sm:py-20 lg:py-24">
+    <section id="meta-method" className="scroll-mt-[86px] sm:scroll-mt-[104px] max-sm:[content-visibility:auto] max-sm:[contain-intrinsic-block-size:auto_3100px] bg-white py-16 text-[#050505] sm:py-20 lg:py-24">
       <div className="container-wide grid gap-8 xl:grid-cols-[310px_1fr_310px]">
         <aside className="rounded-[16px] border border-[#dfe6df] bg-white p-6 shadow-[0_18px_55px_rgba(22,78,80,0.06)]">
           <p className="text-center text-sm font-medium uppercase tracking-[0.16em] text-[#164E50]">DFY Meta Ads System</p>
@@ -616,7 +618,7 @@ function MethodSection() {
 
 function AdFormatsSection() {
   return (
-    <section className="bg-[#fbfbf8] py-16 text-[#050505] sm:py-20 lg:py-24">
+    <section className="max-sm:[content-visibility:auto] max-sm:[contain-intrinsic-block-size:auto_2900px] bg-[#fbfbf8] py-16 text-[#050505] sm:py-20 lg:py-24">
       <div className="container-wide">
         <header className="mx-auto max-w-[920px] text-center">
           <h2 className="mt-7 text-[clamp(2.25rem,6.5vw,4.4rem)] font-medium leading-[1.02] tracking-[-0.055em]">
@@ -649,7 +651,7 @@ function AdFormatsSection() {
 
 function FunnelSection() {
   return (
-    <section className="bg-white py-16 text-[#050505] sm:py-20 lg:py-24">
+    <section className="max-sm:[content-visibility:auto] max-sm:[contain-intrinsic-block-size:auto_2950px] bg-white py-16 text-[#050505] sm:py-20 lg:py-24">
       <div className="container-wide">
         <header className="mx-auto max-w-[950px] text-center">
           <h2 className="text-[clamp(2.35rem,6.5vw,4.55rem)] font-medium leading-[1.02] tracking-[-0.055em]">
@@ -689,7 +691,7 @@ function FunnelSection() {
 
 function CreativeShowcaseSection() {
   return (
-    <section className="overflow-x-clip bg-[#EEF8EE] py-16 text-[#050505] sm:py-20 lg:py-24">
+    <section className="max-sm:[content-visibility:auto] max-sm:[contain-intrinsic-block-size:auto_3150px] overflow-x-clip bg-[#EEF8EE] py-16 text-[#050505] sm:py-20 lg:py-24">
       <div className="container-wide text-center">
         <h2 className="mx-auto max-w-[850px] text-[clamp(2.25rem,6.5vw,4.1rem)] font-medium leading-[1.02] tracking-[-0.055em]">
           Advertising which targets real clients.
@@ -709,7 +711,7 @@ function CreativeShowcaseSection() {
 
 function LogoCloudCtaSection() {
   return (
-    <section className="overflow-hidden bg-[#EEF8EE] py-16 text-[#050505] sm:py-20 lg:py-24">
+    <section className="max-sm:[content-visibility:auto] max-sm:[contain-intrinsic-block-size:auto_620px] overflow-hidden bg-[#EEF8EE] py-16 text-[#050505] sm:py-20 lg:py-24">
       <div className="relative mx-auto max-w-[1500px]">
         <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-[#EEF8EE] to-transparent" />
         <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-[#EEF8EE] to-transparent" />
@@ -730,7 +732,7 @@ function LogoCloudCtaSection() {
           <p className="mt-5 text-lg leading-8 text-white/72">
             Book a call to establish a clear pathway to more profitably scale your Meta Ads.
           </p>
-          <ButtonLink href="/#free-audit-form" variant="light" className="mt-8 min-h-[58px] rounded-md px-8 text-base sm:text-lg">
+          <ButtonLink prefetch={false} href="/#free-audit-form" variant="light" className="mt-8 min-h-[58px] rounded-md px-8 text-base sm:text-lg">
             Book a call
             <span className="ml-3" aria-hidden="true">-&gt;</span>
           </ButtonLink>
@@ -742,7 +744,7 @@ function LogoCloudCtaSection() {
 
 function ResultsProofSection() {
   return (
-    <section className="bg-[#fbfbf8] py-16 text-[#050505] sm:py-20 lg:py-24">
+    <section className="max-sm:[content-visibility:auto] max-sm:[contain-intrinsic-block-size:auto_3150px] bg-[#fbfbf8] py-16 text-[#050505] sm:py-20 lg:py-24">
       <div className="container-wide">
         <header className="mx-auto max-w-[850px] text-center">
           <p className="mx-auto w-fit rounded-full border border-[#164E50] px-5 py-2 text-sm font-medium uppercase tracking-[0.12em] text-[#164E50]">
@@ -779,7 +781,7 @@ function ResultsProofSection() {
                     </div>
                   ))}
                 </div>
-                <ButtonLink href="/results/talentz" className="mt-8 min-h-[56px] rounded-md px-7 text-base">
+                <ButtonLink prefetch={false} href="/results/talentz" className="mt-8 min-h-[56px] rounded-md px-7 text-base">
                   Read the TalentZ case study
                   <span className="ml-3" aria-hidden="true">-&gt;</span>
                 </ButtonLink>
@@ -817,7 +819,7 @@ function ResultsProofSection() {
 
 function WhyChooseSection() {
   return (
-    <section className="bg-white py-16 text-[#050505] sm:py-20 lg:py-24">
+    <section className="max-sm:[content-visibility:auto] max-sm:[contain-intrinsic-block-size:auto_2800px] bg-white py-16 text-[#050505] sm:py-20 lg:py-24">
       <div className="container-wide">
         <header className="mx-auto max-w-[920px] text-center">
           <h2 className="mt-6 text-[clamp(2.4rem,6.5vw,4.6rem)] font-medium leading-[1.02] tracking-[-0.055em]">
@@ -853,7 +855,7 @@ function WhyChooseSection() {
         </div>
 
         <div className="mt-12 flex justify-center">
-          <ButtonLink href="/#free-audit-form" className="min-h-[58px] rounded-md px-10 text-lg">
+          <ButtonLink prefetch={false} href="/#free-audit-form" className="min-h-[58px] rounded-md px-10 text-lg">
             Book a Call
           </ButtonLink>
         </div>
@@ -908,9 +910,19 @@ function FunnelNode({ title, text, icon, tint }: { title: string; text: string; 
 
 function CreativeTile({ card, compact = false }: { card: CreativeCard; compact?: boolean }) {
   const copy = compact && card.featured ? card.featured : card;
+  const { props: { alt, ...imageProps } } = getImageProps({
+    src: card.image,
+    alt: copy.imageAlt ?? "",
+    width: 384,
+    height: 384,
+    fetchPriority: "low",
+    className: "absolute inset-0 size-full object-cover opacity-72 transition duration-500 group-hover:scale-[1.02]",
+  });
+
   return (
     <article className={`group relative grid grid-cols-1 overflow-hidden rounded-[14px] border border-[#dfe6df] bg-white shadow-[0_18px_55px_rgba(22,78,80,0.08)] before:aspect-square before:w-full before:[grid-area:1/1] ${compact ? "min-h-[210px]" : ""}`}>
-      <Image src={card.image} alt={copy.imageAlt ?? ""} fill sizes="(max-width: 768px) 50vw, 25vw" className="object-cover opacity-72 transition duration-500 group-hover:scale-[1.02]" />
+      {/* eslint-disable-next-line @next/next/no-img-element -- Next.js generates optimized srcsets on the server. */}
+      <img {...imageProps} alt={alt} />
       <div className="absolute inset-0 bg-gradient-to-br from-[#164E50]/92 via-[#164E50]/70 to-transparent" />
       <div className="relative flex min-w-0 flex-col justify-between gap-5 p-5 text-white [grid-area:1/1]">
         <div>
