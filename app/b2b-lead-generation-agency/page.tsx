@@ -19,57 +19,57 @@ const buildItems = [
   {
     title: "Paid media",
     description:
-      "Create Meta, Google and LinkedIn campaigns around your ideal customer profile and use CRM data to assess which leads fit.",
+      "Produce Meta, Google and LinkedIn ads that match your target market. Use CRM data to establish which leads are appropriate.",
   },
   {
     title: "Web pages",
     description:
-      "Build concise pages that explain the offer, answer buyer concerns and direct suitable enquiries to the right next step.",
+      "Develop snappy web pages that highlight your proposition, address customer concerns and correctly route leads.",
   },
   {
     title: "Lead qualification",
     description:
-      "Use form questions, qualification criteria and routing to identify suitable enquiries before sales follows up.",
+      "Use forms, qualification rules and redirection to recognise appropriate leads and then sales can follow up.",
   },
   {
     title: "CRM",
     description:
-      "Record lead progression, source and quality in the CRM to see which media generate qualified leads.",
+      "Log a lead’s development, origin and quality within CRM to ascertain which media are producing good quality leads.",
   },
   {
-    title: "Nurturing",
+    title: "Nurture",
     description:
-      "Follow up through WhatsApp, email and SMS based on buyer fit, readiness and your team’s response times.",
+      "Use WhatsApp, email and SMS to further engage leads according to their market suitability, preparedness to buy and in line with your team’s response speed.",
   },
   {
     title: "Sales intelligence",
     description:
-      "Apply what the sales team learns to improve campaigns, landing pages and lead qualification.",
+      "Use information learnt by the sales team to refine media, web pages and lead qualification.",
   },
 ];
 
-const audiences = ["EdTech", "SaaS", "Coaching", "B2B services", "Training institutes", "Finance and services"];
+const audiences = ["EdTech", "SaaS", "Coaching", "B2B services", "Training institutes", "Finance and Services"];
 
 const process = [
   {
     title: "Analyse",
     description:
-      "Review the buyer journey from the first ad interaction to the CRM. Identify where lead quality, tracking or follow-up can improve.",
+      "Trace a customer’s journey from initial media engagement to CRM. Assess areas for enhancement regarding lead quality, tracking and nurturing.",
   },
   {
     title: "Build",
     description:
-      "Build campaigns, pages, qualification criteria and CRM fields for the leads you want to generate.",
+      "Construct media, web pages, qualification rules and CRM attributes to create the desired leads.",
   },
   {
     title: "Deploy",
     description:
-      "Launch campaigns with focused targeting, source tracking and a path to enquiry that fits the offer and sales process.",
+      "Run media campaigns with specific targeting, source tracking and enquiry routing that is relevant to your proposition and sales process.",
   },
   {
     title: "Optimise",
     description:
-      "Use sales feedback and funnel data to improve campaigns, pages, qualification and follow-up, and to reallocate budget.",
+      "Further refine media, web pages, lead qualification and nurture utilising sales insights and funnel analysis. Budget can again be re-allocated.",
   },
 ];
 
@@ -80,22 +80,22 @@ const faqs = [
       "A strong B2B lead generation agency builds the system that creates, qualifies, tracks, and improves demand. For DFY, that includes paid ads, landing pages, CRM setup, nurture flows, and sales feedback loops.",
   },
   {
-    question: "Is your scope solely B2B?",
+    question: "Is DFY purely B2B focused?",
     answer:
       "DFY is focused on B2B and service-based businesses where enquiry quality, sales readiness, and follow-up matter. This includes EdTech, SaaS, coaching, training, finance, and B2B services.",
   },
   {
-    question: "Can you optimise existing media?",
+    question: "Can DFY enhance current media?",
     answer:
       "Yes. We can review live or recent campaigns, diagnose where lead quality is breaking down, and improve the pieces that matter before rebuilding anything unnecessary.",
   },
   {
-    question: "Which media types do you work with?",
+    question: "Which media does DFY utilise?",
     answer:
       "DFY can work across Meta Ads, Google Ads, and LinkedIn Ads. Channel choice depends on buyer intent, offer, budget, market maturity, and follow-up capacity.",
   },
   {
-    question: "Do you offer guarantees on leads or sales?",
+    question: "Do you give any lead or sales guarantees?",
     answer:
       "No. DFY does not promise guaranteed results. The work is focused on building a better acquisition system and improving decisions with cleaner data and lead quality feedback.",
   },
@@ -103,34 +103,42 @@ const faqs = [
 
 const heroProofCopy = {
   label: "Solution",
-  title: "Good quality leads",
-  text: "Connect paid media and CRM data with lead nurturing and sales conversations.",
+  title: "Quality leads",
+  text: "Combine paid media and CRM with lead nurturing and sales dialogue.",
   items: [
-    { label: "Quality", title: "Good sales conversations", text: "Tailor lead qualification to the customers your sales team is best placed to help." },
-    { label: "Sales intelligence", title: "Shape the media mix", text: "Use sales conversations to improve campaign and landing page performance." },
-    { label: "Analysis", title: "Clear customer acquisition cost", text: "Connect media and CRM data to see which campaigns generate qualified leads and what it costs to win customers." },
+    { label: "Quality", title: "Targeted sales dialogue", text: "Customise lead qualification to the customers best suited to your sales team." },
+    { label: "Sales Intelligence", title: "Refine media strategy", text: "Utilise sales dialogue to refine media and landing page performance." },
+    { label: "Analysis", title: "Understand customer acquisition costs", text: "Using media and CRM data, analyse which media produce good quality leads and calculate the cost of acquiring customers." },
   ],
 };
 
 const relianceExample = {
-  eyebrow: "Case study",
-  title: "Reliance Animation – ₹1L in, ₹14.5L out (14x ROAS)",
+  eyebrow: "Case Study",
+  title: "Reliance Animation – 14x ROAS",
   summary:
-    "Within one month, Reliance Animation recorded 2,645 paid clicks and 100+ enrolment leads from Google and Meta. The campaign generated ₹14.5L in revenue on ₹1L of ad spend.",
+    "Reliance Animation saw 2,645 paid media clicks and more than 100 enrolment leads from their Google and Meta Ads in just one month. The campaign went on to achieve revenue of ₹14.5L having only spent ₹1L on advertising.",
   metrics: [
-    { value: "≈14x", label: "Return on ad spend" },
+    { value: "≈14x", label: "Ad ROAS" },
     { value: "₹14.5L", label: "Revenue from ₹1L in ad spend" },
     { value: "100+", label: "Enrolment leads" },
   ],
-  linkLabel: "Review the Reliance Animation case study",
-  imageAlt: "Reliance Animation’s Meta and Google Ads dashboards for its enrolment campaign",
+  linkLabel: "Explore the Reliance Animation case study",
+  imageAlt: "Reliance Animation's Meta and Google Ads dashboards for their enrolment campaign",
 };
 
+const marchToJuneResults = [
+  { metric: "Enquiries", result: "372" },
+  { metric: "Qualification rate", result: "72%" },
+  { metric: "Sales calls", result: "103" },
+  { metric: "Clients onboarded", result: "17" },
+  { metric: "Average monthly retainer", result: "₹47,000" },
+];
+
 const weeklyReportStages = [
-  { stage: "Enquiries", count: 100, definition: "Unique enquiries from the campaigns covered by the report." },
-  { stage: "Qualified leads", count: 35, definition: "Enquiries that fit the target customer profile and passed the qualification checks agreed with sales." },
-  { stage: "Booked appointments", count: 20, definition: "Qualified leads with an appointment booked. Track attended appointments separately." },
-  { stage: "Sales opportunities", count: 8, definition: "Leads the sales team accepted as active opportunities in the CRM." },
+  { stage: "Enquiries", count: 100, definition: "Total unique leads from the media campaigns being analysed." },
+  { stage: "Qualified leads", count: 35, definition: "Leads that match the target market and have successfully passed agreed qualification rules." },
+  { stage: "Appointments", count: 20, definition: "Qualified leads that have an appointment. Monitor attendance at appointments too." },
+  { stage: "Sales prospects", count: 8, definition: "Leads recognised by sales as live prospects within CRM." },
 ];
 
 export default function B2BLeadGenerationAgencyPage() {
@@ -162,14 +170,14 @@ export default function B2BLeadGenerationAgencyPage() {
       <section className="b2b-hero">
         <div className="container-wide b2b-hero-grid">
           <div>
-            <p className="eyebrow eyebrow-default">B2B lead generation</p>
-            <h1>Generate leads your sales team can turn into conversations</h1>
+            <p className="eyebrow eyebrow-default">B2B Lead Generation</p>
+            <h1>Convert B2B leads into sales dialogue</h1>
             <p className="b2b-hero-intro">
-              We enable B2B and service businesses to attract, qualify, nurture and track leads through to the sales conversation.
+              We help B2B and service sector companies to attract, qualify, nurture and monitor B2B leads so they can be converted into sales dialogue.
             </p>
             <div className="b2b-actions">
               <Link href="/#free-audit-form" className="b2b-button">Book a Call</Link>
-              <Link href="/results" className="b2b-button b2b-button-light">See Our Results</Link>
+              <Link href="/results" className="b2b-button b2b-button-light">View Performance</Link>
             </div>
           </div>
           <aside className="b2b-hero-proof">
@@ -195,21 +203,21 @@ export default function B2BLeadGenerationAgencyPage() {
 
       <LeadSection
         eyebrow="Challenge"
-        title="Why doesn’t increased B2B lead generation always add value?"
-        intro="Whilst additional B2B leads may be generated, if these are poorly aligned and sales dialogues are still ineffective then lead quality becomes an issue. Poor lead quality is unhelpful for sales. Paid media, pages, CRM and post-enquiry processes should all be integrated to allow marketing to analyse which media is driving good leads."
+        title="Why doesn’t enhanced B2B lead generation always provide good value?"
+        intro="Although extra leads can be acquired, if there is poor cohesion between them and the sales dialogue continues to be under-effective then lead quality can suffer. Low quality leads are not favourable for sales. Marketing must integrate media, web pages and CRM along with post-enquiry procedures in order to analyse which media are producing good quality leads."
       >
         <ol className="b2b-cards b2b-three">
           <li>
-            <h3>More leads, poor sales conversations</h3>
-            <p>Campaigns optimised for cheap form fills can attract people who don’t fit the target customer profile.</p>
+            <h3>Greater leads but sub-standard sales dialogue</h3>
+            <p>Ads can be configured to encourage quick form completion but this can result in leads which are not representative of your target market.</p>
           </li>
           <li>
-            <h3>Pages attract interest without qualifying enquiries</h3>
-            <p>A form that captures contact details alone gives sales little information about how suitable an enquiry is.</p>
+            <h3>Web pages attract attention but do not filter leads</h3>
+            <p>Sales have limited information about lead suitability if a form is used solely for contact information gathering.</p>
           </li>
           <li>
-            <h3>CRM records don’t support media decisions</h3>
-            <p>Without lead source, qualification status and sales outcomes, it’s hard to tell which campaigns deserve more budget.</p>
+            <h3>CRM does not inform media strategy</h3>
+            <p>Without knowledge of where leads are coming from, how well they have been qualified and the associated sales success, it can be difficult to determine which media campaigns should receive greater investment.</p>
           </li>
         </ol>
       </LeadSection>
@@ -217,8 +225,8 @@ export default function B2BLeadGenerationAgencyPage() {
       <LeadSection
         tone="light"
         eyebrow="Our solution"
-        title="How does Done For You generate leads that are ready for sales?"
-        intro="Done For You brings together paid media, web pages, lead qualification, CRM, nurturing and sales intelligence."
+        title="How does DFY produce sales-ready leads?"
+        intro="DFY integrates paid media, web pages, lead qualification, CRM and sales intelligence."
       >
         <ol className="b2b-cards b2b-three">
           {buildItems.map((item) => (
@@ -232,8 +240,8 @@ export default function B2BLeadGenerationAgencyPage() {
 
       <LeadSection
         eyebrow="Best for"
-        title="Which businesses benefit most from lead-quality-focused B2B lead generation?"
-        intro="This approach is especially useful for businesses that value productive sales conversations and need to know which enquiries turn into them."
+        title="What types of business reap the greatest benefits from DFY’s lead quality-driven B2B lead generation?"
+        intro="Those which place importance on good quality sales dialogue and wish to understand which leads develop into such dialogues will particularly benefit."
       >
         <ul className="b2b-audiences">
           {audiences.map((audience) => <li key={audience}>{audience}</li>)}
@@ -242,9 +250,9 @@ export default function B2BLeadGenerationAgencyPage() {
 
       <LeadSection
         tone="dark"
-        eyebrow="Process"
-        title="How does DFY optimise ongoing B2B lead generation?"
-        intro="DFY uses sales feedback, CRM records and funnel data to improve campaigns, pages, qualification and nurturing. We reallocate budget based on results. For planning, illustrative ranges for Indian B2B services are ₹800–₹2,500 per qualified Meta Ads lead and ₹600–₹2,000 per Google Ads enquiry on high-intent B2B searches. Actual costs depend on the campaign, industry and average deal value. We also track how many leads become sales conversations."
+        eyebrow="Our process"
+        title="How does DFY further enhance B2B lead generation?"
+        intro="DFY leverages sales insights, CRM data and funnel analytics to refine media, web pages, lead qualification and nurture. Budget is then re-allocated accordingly. As a planning guide for Indian B2B service sector businesses, use ₹800–₹2,500 per qualified Meta Ads lead and ₹600–₹2,000 per Google Ads enquiry from high-intent B2B searches. Actual expenditure levels vary by media campaign, business sector and mean contract value. We also monitor how many leads are converted into sales dialogue."
       >
         <ol className="b2b-cards b2b-four">
           {process.map((item) => (
@@ -257,21 +265,53 @@ export default function B2BLeadGenerationAgencyPage() {
       </LeadSection>
 
       <LeadSection
+        id="march-to-june-results"
+        title="How does DFY track qualified leads and sales opportunities?"
+        intro="We record where each enquiry came from and whether it met the criteria agreed with your sales team. We track sales calls and opportunities as separate stages in the CRM, so you can see which campaigns produce leads that move forward."
+      >
+        <div className="b2b-report">
+          <table>
+            <caption>DFY results from March to June</caption>
+            <thead>
+              <tr>
+                <th scope="col">Metric</th>
+                <th scope="col">Result</th>
+              </tr>
+            </thead>
+            <tbody>
+              {marchToJuneResults.map(({ metric, result }) => (
+                <tr key={metric}>
+                  <th scope="row">{metric}</th>
+                  <td>{result}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p>
+            See how we set up{" "}
+            <Link href="/services/crm-tracking-nurture" className="b2b-text-link">
+              CRM and lead tracking
+            </Link>.
+          </p>
+        </div>
+      </LeadSection>
+
+      <LeadSection
         id="weekly-lead-generation-report"
         tone="light"
-        title="What should a weekly B2B lead generation report include?"
-        intro="For each channel or campaign, report spend, enquiries, qualified leads, booked appointments and sales opportunities. Use the same group of leads at every stage and note the CRM follow-up period so you can compare weeks fairly."
+        title="What to include in a weekly B2B lead generation performance report?"
+        intro="For each media type or campaign, provide details of expenditure, leads, qualified leads, appointments and sales prospects. Ensure the same set of leads are analysed at each report stage. Include information on CRM follow-up duration so that reports can be effectively compared from week to week."
       >
         <div className="b2b-report">
           <table>
             <caption>
-              Sample report for a week with ₹20,000 in ad spend and 30 days of CRM follow-up
+              Example report for a week involving ad expenditure of ₹20,000 and a 30 day CRM follow-up period.
             </caption>
             <thead>
               <tr>
                 <th scope="col">Stage</th>
-                <th scope="col">Quantity</th>
-                <th scope="col">Definition</th>
+                <th scope="col">Number</th>
+                <th scope="col">Description</th>
               </tr>
             </thead>
             <tbody>
@@ -285,29 +325,29 @@ export default function B2BLeadGenerationAgencyPage() {
             </tbody>
           </table>
           <p>
-            In this example, each enquiry cost ₹200 and each qualified lead cost about ₹571. Compare those costs and the number of sales opportunities across campaigns before moving budget.
+            Within this instance, each enquiry had cost ₹200 and each qualified lead had cost around ₹571. Evaluate both these costs and the sales prospect numbers for differing campaigns to inform future budget allocation.
           </p>
           <p>
-            For help setting a baseline, see our{" "}
+            Refer to our{" "}
             <Link href="/resources/blog/b2b-lead-generation-benchmarks-india" className="b2b-text-link">
-              B2B lead generation benchmarks guide
-            </Link>.
+              B2B lead generation benchmarking guide
+            </Link>{" "}for assistance in establishing a baseline.
           </p>
         </div>
       </LeadSection>
 
       <LeadSection
         eyebrow="FAQ"
-        title="What do B2B businesses usually ask before working with DFY?"
-        intro="B2B teams usually ask whether DFY is a good fit, which channels it will use, how it will improve campaigns, and how it measures lead quality."
+        title="What commonly do B2B businesses wish to know about DFY?"
+        intro="Typically, B2B businesses want to know if DFY is appropriate for them, which media DFY will use, how DFY will enhance media and how lead quality will be analysed."
       >
         <FAQ faqs={faqs} />
       </LeadSection>
 
       <LeadSection
-        eyebrow="Next steps"
+        eyebrow="Next Steps"
         title="How can you analyse your B2B lead generation?"
-        intro="A lead quality review shows where your current funnel loses suitable enquiries and what to improve first."
+        intro="A lead quality review allows you to establish where your present funnel is failing to attract suitable leads and enables you to prioritise areas for improvement."
         tone="dark"
       >
         <Link href="/#free-audit-form" className="b2b-button b2b-button-light">Book a Call</Link>
