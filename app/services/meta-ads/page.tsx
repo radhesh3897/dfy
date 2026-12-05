@@ -244,14 +244,14 @@ const logoRows = [
 ];
 
 const talentzHighlight = {
-  eyebrow: "Evidence – genuine client outcome",
-  title: "TalentZ – good quality lead levels raised to 63% (from 23%) and entry into new international markets.",
+  eyebrow: "Client case study",
+  title: "How TalentZ raised its qualified lead rate from 23% to 63%",
   summary:
-    "TalentZ wanted to enter new international markets (for example Canada). However, only 23% of their existing leads were of good quality. We created and fine-tuned good quality lead definitions and put in place a real time system to monitor new international leads. Investment of ₹1.34L was successfully transformed into revenue of ₹6.45L - delivering a 4.8x return on investment.",
+    "TalentZ wanted to reach new markets, including Canada. We adapted the ads for international prospects, refined how TalentZ qualified leads and logged each new enquiry in a shared WhatsApp tracker so the team could follow up promptly.",
   metrics: [
-    { value: "23% → 63%", label: "Good quality leads" },
-    { value: "4.8x", label: "Return on investment" },
-    { label: "Revenue of ₹6.45L for investment of ₹1.34L" },
+    { value: "23% → 63%", label: "Qualified lead rate" },
+    { value: "4.8x", label: "Return on ad spend" },
+    { label: "₹6.45L in revenue on ₹1.34L in ad spend" },
   ],
   linkLabel: "Read the TalentZ case study",
   imageAlt: "TalentZ introduced a real time WhatsApp logging system to log new international leads.",
@@ -380,10 +380,16 @@ function HeroSection() {
               How can service businesses improve the quality of Meta Ads leads?
             </h2>
             <p className="mt-4 max-w-[600px] text-base leading-7 text-[#465163]">
-              Define with sales what makes a lead suitable for a sales call. Obtain from a lead key qualifying data and log which leads are suitable in your CRM. This will enable you to analyse cost per qualified lead for each of your Meta Ads campaigns.
+              Agree with your sales team on what makes an enquiry worth a call. Ask for that information on the form and record the sales team’s decision in the CRM. Then compare the cost per qualified lead across your campaigns.
             </p>
             <p className="mt-3 max-w-[600px] text-base leading-7 text-[#465163]">
-              As TalentZ sought to enter new international markets (including Canada), DFY re-framed their message and fine-tuned their lead qualifying processes. Furthermore, a shared real time WhatsApp lead logging process was introduced so that leads could swiftly be followed up. Qualified lead levels increased to 63% (from 23%).
+              Use the same follow-up window for each campaign. If enquiries cost less but few qualify, check where leads stall. Form answers can reveal a mismatch with the offer, and slow follow-up can leave good enquiries unreviewed. See how we{" "}
+              <Link prefetch={false} className="font-medium text-[#164E50] underline underline-offset-4" href="/services/crm-tracking-nurture">
+                connect ad leads to your CRM
+              </Link>.
+            </p>
+            <p className="mt-3 max-w-[600px] text-base leading-7 text-[#465163]">
+              TalentZ’s qualified lead rate rose from 23% to 63% after we revised how the team screened and followed up with overseas enquiries.
             </p>
             <Link prefetch={false} className="mt-4 inline-block text-sm font-medium text-[#164E50] underline underline-offset-4" href="/results/talentz">
               Read the TalentZ case study
