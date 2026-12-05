@@ -173,7 +173,7 @@ export default function B2BLeadGenerationAgencyPage() {
             <p className="eyebrow eyebrow-default">B2B Lead Generation</p>
             <h1>Convert B2B leads into sales dialogue</h1>
             <p className="b2b-hero-intro">
-              We help B2B and service sector companies to attract, qualify, nurture and monitor B2B leads so they can be converted into sales dialogue.
+              Done For You (DFY) helps B2B and service businesses in India generate and qualify leads through paid campaigns. We track which enquiries turn into sales calls and opportunities in your CRM.
             </p>
             <div className="b2b-actions">
               <Link href="/#free-audit-form" className="b2b-button">Book a Call</Link>

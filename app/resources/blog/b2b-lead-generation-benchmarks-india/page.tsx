@@ -10,7 +10,7 @@ const path = "/resources/blog/b2b-lead-generation-benchmarks-india";
 const title = "B2B lead generation benchmarks – India 2026";
 const description = "What is considered a good cost per lead and conversion rate for B2B lead generation? Which costs are relevant in different sectors and how can robust comparisons be made. A reference can be helpful, but will not dictate what a B2B campaign should aim to achieve in India.";
 const published = "2026-06-13";
-const updated = "2026-10-18";
+const updated = "2026-12-05";
 
 export const metadata: Metadata = pageMetadata({ title, description, path });
 
@@ -79,7 +79,7 @@ export default function B2BLeadGenerationBenchmarksIndiaArticle() {
           author: "Radhesh Agrawal",
           role: "Founder – Done For You",
           publishedDate: "13th June 2026",
-          updatedDate: "18th October 2026",
+          updatedDate: "5th December 2026",
           updatedLabel: "Last updated",
         },
       }}
@@ -118,7 +118,9 @@ export default function B2BLeadGenerationBenchmarksIndiaArticle() {
       <BlogSection id={contents[5].id} title={contents[5].label}>
         <p>Clarify if a call refers to initiation, connection, reservation or attendance. Then analyse this for the same lead flow over a defined post-engagement period.</p>
         <p>When a call rate varies, analyse address details, reply speed, qualification status and product alongside advertising to understand if this is solely due to advertising factors.</p>
-        <p>See our <Link href="/b2b-lead-generation-agency#weekly-lead-generation-report">sample weekly B2B lead generation report</Link> for a worked example from enquiry through sales opportunity.</p>
+        <h3 id="dfy-march-to-june-results">Done For You’s March–June results</h3>
+        <p>From March to June, Done For You recorded 372 enquiries, of which 72% qualified. We recorded 103 sales calls and onboarded 17 clients at an average monthly retainer of ₹47,000.</p>
+        <p>See the <Link href="/b2b-lead-generation-agency#march-to-june-results">March–June results on our B2B lead generation page</Link> and the <Link href="/b2b-lead-generation-agency#weekly-lead-generation-report">sample weekly report</Link> for how to track these stages week by week.</p>
       </BlogSection>
 
       <BlogSection id={contents[6].id} title={contents[6].label}>
